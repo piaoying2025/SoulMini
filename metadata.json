@@ -1,0 +1,6 @@
+{
+  "name": "直击灵魂的小游戏",
+  "description": "面向微信小游戏开发者、独立制作人与重度玩法观察者的高信息密度情报站与机制拆解库。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

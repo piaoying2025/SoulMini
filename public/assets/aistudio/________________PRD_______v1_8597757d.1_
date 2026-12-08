@@ -1,0 +1,246 @@
+﻿《直击灵魂的小游戏》产品需求文档（PRD）与系统设计（v1.1 完整定稿版）
+文档版本：v1.1（融合红队评审与架构重构）
+更新日期：2026年12月7日
+适用阶段：MVP 研发与首期内容冷启动
+第一部分：产品需求文档（PRD）
+1. 产品定位与核心价值
+* 产品名称（暂定）：直击灵魂的小游戏（SoulMini / 魂游小游戏情报局）
+* 核心定位：面向微信小游戏开发者、独立制作人与重度玩法观察者的高信息密度情报站与机制拆解库。不堆砌泛娱乐攻略，只聚焦"榜单为什么变、黑马凭什么跑出来、核心循环与留存/变现系统如何咬合、中小团队能否复用"。
+* 核心价值主张（UVP）：
+   * 快（日榜雷达）：每日自动追踪日榜异动与新品破冰，3 分钟看清市场风向。
+   * 准（双榜交叉）：结合畅销榜与人气榜双维数据，区分"纯买量冲榜"与"长线机制跑通"。
+   * 深（开发者视角）：拆解前 15 分钟心流卡点、核心循环、数值与变现闭环，提供可复用度评估与反面批判，并沉淀季度/半年度榜单变迁复盘。
+2. 目标用户画像
+用户类型
+	核心诉求
+	高频使用场景
+	独立 / 中小团队开发者与策划
+	寻找验证过的玩法原型、避开红海坑位、拆解商业化卡点
+	每日晨会扫新品榜单；立项前查阅黑马微拆解与可复用度打分
+	小游戏发行 / 投资 / 行业观察者
+	追踪新品起量速度、品类份额迁移与头部厂商格局变化
+	每周/每月阅读畅销榜与人气榜交叉报告；季度/半年复盘
+	硬核玩法玩家
+	了解热门小游戏的机制设计与流派构建逻辑
+	按标签浏览深度机制拆解与爆款盘点
+	3. 内容分层策略（解决产能与深度平衡）
+为避免"日榜数据同质化、深度文章断更"的运营瓶颈，内容体系按自动化程度与信息密度划分为三层金字塔：
+
+
+* L1 自动化日更（每日 09:00，零人工）：
+   * 日榜异动雷达、新品上榜追踪卡片，以及基于榜单事实由 AI 自动生成的 100 字异动快评（严格限定事实描述，不虚构玩法细节）。
+* L2 轻量化微拆解（每周 2–3 篇，单篇 30–45 分钟）：
+   * 针对本周冲榜黑马，输出**"前 15 分钟体验实录"**——聚焦前 3 分钟钩子、首次正反馈、第 1 个付费/激励视频卡点与核心爽点截图，快速验证立项价值。
+* L3 深度机制拆解与周期复盘（每月 2–4 篇，核心壁垒）：
+   * 针对长线留存跑通的头部黑马，做完整的核心循环、局外养成、数值结构与商业化深度拆解；按季度（Q1–Q4）和半年度（H1–H2）发布结构性榜单变迁报告。
+4. 核心功能模块与需求明细
+模块一：榜单追踪与新品雷达（Daily Radar）
+* 日榜变动监测：
+   * 支持畅销榜、人气榜切换，展示当日排名、较昨日升降幅度（+12 / -5 / 新晋）、连续在榜天数（streak_days）及连涨/连跌标识。
+   * 支持按日期、榜单类型、品类标签（Roguelike、塔防、模拟经营、消除、搜打撤等）、变现模式（IAA / IAP / 混合变现）多维筛选。
+* 量化黑马与新品判定规则：
+   * 新游破冰（NEW_ENTRY）：过去 30 天未在榜，首次进入畅销榜 Top 100 或人气榜 Top 50。
+   * 异动黑马（SURGE）：在榜游戏单日排名跃升 >= 25 名，或连续 3 日累计上升 >= 40 名且进入 Top 50。
+   * 双榜背离信号：人气榜 Top 30 但畅销榜未进 Top 100（标记为"高流量/待深挖变现"）；畅销榜 Top 30 但人气榜在 80 名以外（标记为"高 ARPU/核心洗量型"）。
+   * 触发上述规则的游戏自动进入"黑马拆解选题池"。
+模块二：开发者视角机制拆解库（Developer Teardown）
+每篇机制拆解严格采用标准化开发者模板，包含以下核心模块：
+
+
+* 一句话灵魂诊断（Soul Hook）：提炼该游戏最核心的差异化抓手或反套路设计。
+* 前 15 分钟心流与卡点时间轴：按 0–1 分钟、1–5 分钟、5–15 分钟拆解新手引导、首次正反馈与首次商业化弹窗/广告点位。
+* 核心玩法循环（Core Loop）：单局操作、反馈节奏、局内成长与风险博弈。
+* 系统架构与商业化闭环：局外养成线、资源投放与消耗结构、广告点位与内购设计（首充/战令/抽卡/礼包）及数值平滑度评估。
+* 中小团队可复用度评估矩阵（1–5 分制）：从美术资产门槛、玩法原型复杂度、买量素材吸量度、长线数值深度四个维度打分并附一句话理由，直接回答"中小团队能否借鉴或微创新"。
+* 反面批判（Kill Factors）：明确指出致命短板（如中后期数值崩坏、过度依赖买量、次留陷阱等）。
+模块三：畅销榜 / 人气榜分析报告与周期变迁（Ranking Analytics）
+* 双榜交叉分析视图：展示畅销榜与人气榜 Top 榜单的品类分布、新游占比、头部集中度及双榜重合度变化。
+* 统一周期报告体系：覆盖周报、月报、季报（Q1–Q4）与半年报（H1–H2）。
+   * 周/月报侧重近期冲榜黑马盘点与短期买量/流量异动。
+   * 季/半年报侧重宏观品类份额迁移、长青产品生命周期跟踪、新玩法原型兴起与淘汰规律。
+* 阅读闭环：每份周期报告强制关联该周期内发布的单品机制拆解文章，实现"宏观趋势 -> 单品实证"的无缝跳转。
+模块四：多维检索、标签联动与采编后台
+* 聚合实体页：支持按游戏名、关键词、玩法机制标签、变现标签检索；点击任一游戏可查看其历史排名曲线、双榜异动记录及关联的拆解文章/分析报告。
+* Human-in-the-Loop 采编工作流：支持草稿管理、结构化区块编辑、AI 辅助生成初稿（榜单数据自动填充 + 试玩笔记结构化整理）、人工精修与发布。
+5. 非功能需求与 MVP 边界
+* MVP 阶段（Phase 1，周期 3–4 周）：
+   * 完成每日榜单抓取、校验入库、别名对齐、日榜差量与黑马规则计算。
+   * 上线 Web 端三大核心页面：今日榜单与新品雷达、畅销/人气分析报告页、开发者机制拆解库。
+   * 跑通 AI 辅助采编流程，首期沉淀 10 篇高质量拆解（L2 微拆解为主 + 2–3 篇 L3 深度拆解）与 1 份周期榜单分析报告。
+* Phase 2 演进方向：历史排名趋势可视化图表、多渠道（抖音小游戏等）榜单交叉、邮件/RSS/微信订阅推送、开发者评论讨论区。
+* 数据合规与透明度：严格控制公开页面采集频次并遵循限流退避；非官方公开的商业化或变现模式推断需明确标注"观测估算"。
+第二部分：系统架构与技术设计
+1. 整体架构设计
+采用**"采集容错层 + 实体对齐与规则计算管线 + 核心数据存储层 + AI 辅助采编管线 + SSR Web 应用层"**的解耦架构。通过 raw_snapshots 与正式表隔离，保证线上榜单绝对稳定不断档。
+
+
++-----------------------------------------------------------------------+
+|                     定时调度与人工补录层 (Cron / Admin)                 |
+|  - 每日定时触发抓取              - 异常告警 & 手动上传 CSV/JSON 补录    |
++-----------------------------------+-----------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|                  数据采集与容错层 (Fetcher -> Staging)                 |
+|  - 原始报文落盘 (crawl_runs)     - 完整性校验 (条数/空值拦截)          |
++-----------------------------------+-----------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|                实体对齐与异动计算引擎 (Parser & Rule Engine)            |
+|  - 游戏别名/马甲包合并 (game_aliases)                                  |
+|  - 日榜差量、连榜天数、新游破冰、黑马跃升与双榜背离计算                |
++-----------------------------------+-----------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|                     核心数据存储层 (PostgreSQL)                        |
+|  - games / game_aliases         - crawl_runs / daily_rankings         |
+|  - new_game_events              - teardown_articles / ranking_reports |
++-----------------------------------+-----------------------------------+
+                                    |
+                  +-----------------+-----------------+
+                  v                                   v
++-----------------------------------+ +---------------------------------+
+|   AI 辅助采编管线 (Editorial)      | |    Web 展示层 (Next.js / Astro) |
+| - 黑马选题简报自动生成             | | - 日榜与新品雷达页              |
+| - 试玩笔记转 v1.1 模板初稿         | | - 畅销/人气分析与季半年报告页   |
+| - 人工精修与审核发布               | | - 机制拆解库与游戏历史详情页    |
++-----------------------------------+ +---------------------------------+
+2. 关键技术难点与解决方案
+1. 采集稳定性与防断档机制：
+   * 将抓取拆分为独立的 Fetcher（获取原始响应并写入 crawl_runs.raw_payload）和 Parser（解析清洗）。
+   * 校验机制：若当日抓取条数低于阈值（如 Top 100 实际仅抓到不足 80 条）或核心字段大面积为空，则标记批次为 PARTIAL 或 FAILED，阻断写入正式榜单并触发告警，同时允许运营在后台通过 CSV/JSON 手动补录并重跑 Parser。
+2. 实体漂移解决（改名、活动后缀与马甲包）：
+   * 引入 game_aliases 别名映射表。优先以微信 appid（如可获取）作为强锚点；若无 appid，在入库前先去除常见活动后缀（如"周年庆版""新春版"等）进行归一化匹配，无法自动归并的新名称进入待人工合并队列，避免老游戏改名后被误判为"新晋黑马"。
+3. 消除内容双写冗余与路由统一：
+   * teardown_articles 不再同时存储分字段 Markdown 与完整 body_md，改为统一存储结构化的 sections_json 数组（包含各模块 key、标题与 Markdown 正文），前端据此自动生成目录锚点与折叠卡片。
+   * 明确区分"单品机制拆解（teardown_articles）"与"周期榜单分析与变迁（ranking_reports）"，通过 related_teardown_ids 建立强关联。
+3. 核心数据库 Schema 设计（PostgreSQL）
+-- 1. 游戏主档表
+CREATE TABLE games (
+    id BIGSERIAL PRIMARY KEY,
+    canonical_name VARCHAR(255) NOT NULL,       -- 标准主名称
+    publisher VARCHAR(255),
+    genre VARCHAR(64),                          -- 品类标签
+    monetization_type VARCHAR(32) DEFAULT 'UNKNOWN', -- 'IAA' | 'IAP' | 'HYBRID' | 'UNKNOWN'
+    first_seen_date DATE,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+
+-- 2. 游戏别名与实体对齐表（解决改名/活动后缀/马甲包问题）
+CREATE TABLE game_aliases (
+    id BIGSERIAL PRIMARY KEY,
+    game_id BIGINT NOT NULL REFERENCES games(id),
+    alias_name VARCHAR(255) NOT NULL UNIQUE,
+    source_app_id VARCHAR(128),                 -- 优先对齐标识
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+
+-- 3. 采集批次与健康度监控表（Staging 容错与离线重跑）
+CREATE TABLE crawl_runs (
+    id BIGSERIAL PRIMARY KEY,
+    run_date DATE NOT NULL,
+    board_type VARCHAR(32) NOT NULL,            -- 'bestseller'(畅销榜) | 'popular'(人气榜)
+    source_type VARCHAR(32) NOT NULL,           -- 'AUTO_SCRAPER' | 'MANUAL_UPLOAD'
+    status VARCHAR(16) NOT NULL,                -- 'SUCCESS' | 'PARTIAL' | 'FAILED'
+    item_count INT DEFAULT 0,
+    error_log TEXT,
+    raw_payload JSONB,                          -- 原始快照报文
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+
+-- 4. 每日榜单快照表
+CREATE TABLE daily_rankings (
+    id BIGSERIAL PRIMARY KEY,
+    snapshot_date DATE NOT NULL,
+    board_type VARCHAR(32) NOT NULL,            -- 'bestseller' | 'popular'
+    game_id BIGINT NOT NULL REFERENCES games(id),
+    rank_num INT NOT NULL,
+    prev_rank_num INT,
+    rank_delta INT,                             -- 正数=上升，负数=下降
+    streak_days INT DEFAULT 1,                  -- 连续上榜天数
+    is_new_entry BOOLEAN DEFAULT FALSE,
+    raw_extra JSONB,                            -- 热度值/官方标签等扩展信息
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    UNIQUE (snapshot_date, board_type, game_id)
+);
+
+
+-- 5. 新品上榜与黑马异动事件表
+CREATE TABLE new_game_events (
+    id BIGSERIAL PRIMARY KEY,
+    event_date DATE NOT NULL,
+    board_type VARCHAR(32) NOT NULL,
+    game_id BIGINT NOT NULL REFERENCES games(id),
+    event_type VARCHAR(32) NOT NULL,            -- 'NEW_ENTRY' | 'SURGE' | 'BOARD_DIVERGENCE'
+    current_rank INT NOT NULL,
+    rank_jump INT,
+    is_candidate BOOLEAN DEFAULT FALSE,         -- 是否进入黑马拆解选题池
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+
+-- 6. 开发者机制拆解表（L2 微拆解与 L3 深度拆解）
+CREATE TABLE teardown_articles (
+    id BIGSERIAL PRIMARY KEY,
+    slug VARCHAR(255) UNIQUE NOT NULL,
+    tier VARCHAR(16) NOT NULL,                  -- 'MICRO_15MIN' | 'DEEP_DIVE'
+    game_id BIGINT NOT NULL REFERENCES games(id),
+    title VARCHAR(255) NOT NULL,
+    soul_hook TEXT NOT NULL,                    -- 一句话灵魂诊断
+    feasibility_scores JSONB,                   -- {"art": 2, "mechanic": 4, "ua": 5, "depth": 3}
+    sections_json JSONB NOT NULL,               -- [{"key":"first_15m","title":"前15分钟","md":"..."}]
+    tags JSONB DEFAULT '[]'::jsonb,
+    status VARCHAR(16) DEFAULT 'DRAFT',         -- 'DRAFT' | 'PUBLISHED'
+    published_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+
+-- 7. 周期榜单分析与变迁报告表（统一周/月/季/半年报告）
+CREATE TABLE ranking_reports (
+    id BIGSERIAL PRIMARY KEY,
+    report_code VARCHAR(64) UNIQUE NOT NULL,    -- 如 '2026-W49', '2026-Q4', '2026-H2'
+    period_type VARCHAR(16) NOT NULL,           -- 'WEEKLY' | 'MONTHLY' | 'QUARTERLY' | 'HALF_YEAR'
+    title VARCHAR(255) NOT NULL,
+    summary TEXT,
+    metrics_json JSONB NOT NULL,                -- 畅销/人气交叉指标、品类份额与黑马清单
+    related_teardown_ids BIGINT[] DEFAULT '{}', -- 强关联该周期内的单品拆解文章
+    body_md TEXT NOT NULL,
+    status VARCHAR(16) DEFAULT 'DRAFT',         -- 'DRAFT' | 'PUBLISHED'
+    published_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+
+-- 核心查询索引
+CREATE INDEX idx_rankings_date_board ON daily_rankings(snapshot_date DESC, board_type, rank_num);
+CREATE INDEX idx_rankings_game_history ON daily_rankings(game_id, board_type, snapshot_date DESC);
+CREATE INDEX idx_events_date_type ON new_game_events(event_date DESC, event_type);
+CREATE INDEX idx_teardowns_tier_status ON teardown_articles(tier, status, published_at DESC);
+CREATE INDEX idx_reports_period_status ON ranking_reports(period_type, status, published_at DESC);
+4. 推荐技术栈
+* 数据采集与定时任务：Python（httpx / playwright + pydantic + SQLAlchemy），通过 Linux Cron / Docker 或 GitHub Actions 定时调度。
+* 核心数据库：PostgreSQL（原生支持 JSONB、数组关联与全文检索，单机轻量部署即可支撑数年历史快照）。
+* Web 前端与服务端：Next.js（App Router）或 Astro + Tailwind CSS，采用 SSR/ISR 兼顾 SEO 收录与首屏加载速度。
+* AI 采编辅助：接入 LLM API 自动汇总黑马历史曲线并按 v1.1 模板整理试玩笔记初稿，人工把关终审。
+第三部分：MVP 落地计划与止损标准（Kill Criteria）
+1. 4 周分步落地节奏
+* 第 1 周（数据底座）：完成 PostgreSQL 建表、采集与容错脚本、别名对齐逻辑及黑马规则引擎，跑通连续 7 天榜单数据沉淀与手动补录通道。
+* 第 2 周（前端核心与采编流）：完成今日榜单与新品雷达页、机制拆解详情页、周期榜单分析页，搭建轻量化后台录入与 AI 辅助初稿工具。
+* 第 3 周（首批内容冷启动）：沉淀 10 篇高密度拆解（含 L2 前 15 分钟微拆解与 L3 深度拆解）及 1 份月度/季度畅销与人气榜交叉分析报告。
+* 第 4 周（上线验证与数据复盘）：正式上线并定向分发至独立游戏开发者社群、知乎与小红书，收集真实反馈。
+2. MVP 验收与止损标准（Kill Criteria）
+在投入精力开发复杂图表、账号体系或商业化功能前，以以下 3 项硬指标验证核心假设：
+
+
+* 数据稳定性门槛：连续 14 天日榜抓取与入库成功率 >= 95%，新品判定与排名异动计算零错位。
+* 内容生产效率门槛：借助 AI 辅助工作流，单篇 L2 微拆解 耗时 <= 45 分钟，单篇 L3 深度拆解 耗时 <= 3 小时；若持续超时，必须精简拆解模板字段。
+* 开发者价值验证：首批内容分发后，重点观察自然转发率与**"求拆解某款游戏"的精准留言数**。若读者只看榜单不看拆解，说明内容穿透力不足需优化观点与深度；若读者只看拆解不看榜单，则应果断将首页重心从"数据看板"调整为"开发者机制拆解库"。
