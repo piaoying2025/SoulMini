@@ -6,7 +6,6 @@ import type { BoardType, DailyRankingRow, RadarResponse } from '../lib/types';
 interface DailyRadarViewProps {
   onOpenGame: (gameId: number) => void;
   onOpenTeardown: (slug: string) => void;
-  onOpenEditorialForGame: (gameId: number) => void;
 }
 
 const GENRES = ['ALL', '塔防', 'Roguelike', '搜打撤', '模拟经营', '消除', 'SLG', '放置RPG', '益智解谜'];
@@ -23,7 +22,6 @@ export function formatMonetizationLabel(type: string): string {
 export function DailyRadarView({
   onOpenGame,
   onOpenTeardown,
-  onOpenEditorialForGame,
 }: DailyRadarViewProps) {
   const { locale, t, tGenre, tMonetization, tDivergence } = useI18n();
   const [boardType, setBoardType] = useState<BoardType>('bestseller');
@@ -515,10 +513,10 @@ export function DailyRadarView({
                         ) : (
                           <button
                             type="button"
-                            onClick={() => onOpenEditorialForGame(row.game_id)}
-                            className="text-xs text-slate-500 hover:text-[#0F172A] hover:underline cursor-pointer"
+                            onClick={() => onOpenGame(row.game_id)}
+                            className="text-xs text-slate-500 hover:text-[#1D4ED8] hover:underline cursor-pointer"
                           >
-                            {t('startDraft')}
+                            {t('viewTrend')}
                           </button>
                         )}
                       </td>

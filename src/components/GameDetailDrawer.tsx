@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, PenLine, Plus, X } from 'lucide-react';
+import { ArrowUpRight, Plus, X } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
 import type { GameDetailResponse } from '../lib/types';
 
@@ -8,7 +8,6 @@ interface GameDetailDrawerProps {
   onClose: () => void;
   onOpenTeardown: (slug: string) => void;
   onOpenReport: (reportCode: string) => void;
-  onStartTeardown: (gameId: number) => void;
 }
 
 export function GameDetailDrawer({
@@ -16,7 +15,6 @@ export function GameDetailDrawer({
   onClose,
   onOpenTeardown,
   onOpenReport,
-  onStartTeardown,
 }: GameDetailDrawerProps) {
   const { t, tGenre, tMonetization, tDivergence } = useI18n();
   const [detail, setDetail] = useState<GameDetailResponse | null>(null);
@@ -218,20 +216,6 @@ export function GameDetailDrawer({
             </h2>
           </div>
           <div className="flex items-center gap-2">
-            {detail && (
-              <button
-                type="button"
-                onClick={() => {
-                  const id = detail.game.id;
-                  onClose();
-                  onStartTeardown(id);
-                }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#0F172A] text-white rounded-md hover:bg-[#1E293B] cursor-pointer whitespace-nowrap"
-              >
-                <PenLine className="w-3.5 h-3.5" />
-                {t('drawerWriteTeardown')}
-              </button>
-            )}
             <button
               type="button"
               onClick={onClose}

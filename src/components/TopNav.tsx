@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
+import { recordBrandTap } from '../lib/editorial-auth';
 import type { StringTranslationKey } from '../lib/i18n';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
@@ -8,7 +9,9 @@ export type MainRoute = 'radar' | 'teardowns' | 'reports' | 'search' | 'editoria
 
 interface TopNavProps {
   activeRoute: MainRoute;
+  editorialUnlocked: boolean;
   onNavigate: (route: MainRoute) => void;
+  onTriggerEditorialGate: () => void;
 }
 
 const NAV_ITEMS: Array<{ id: Exclude<MainRoute, 'editorial'>; labelKey: StringTranslationKey }> = [
@@ -18,23 +21,42 @@ const NAV_ITEMS: Array<{ id: Exclude<MainRoute, 'editorial'>; labelKey: StringTr
   { id: 'search', labelKey: 'navSearch' },
 ];
 
-export function TopNav({ activeRoute, onNavigate }: TopNavProps) {
+export function TopNav({
+  activeRoute,
+  editorialUnlocked,
+  onNavigate,
+  onTriggerEditorialGate,
+}: TopNavProps) {
   const { t } = useI18n();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const brandTapTimesRef = useRef<number[]>([]);
 
   const handleSelect = (route: MainRoute) => {
     onNavigate(route);
     setMobileOpen(false);
   };
 
+  const handleBrandClick = () => {
+    const { nextTimestamps, triggered } = recordBrandTap(brandTapTimesRef.current, Date.now());
+    brandTapTimesRef.current = nextTimestamps;
+    if (triggered) {
+      setMobileOpen(false);
+      onTriggerEditorialGate();
+      return;
+    }
+    if (activeRoute !== 'radar') {
+      handleSelect('radar');
+    }
+  };
+
   return (
     <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-6">
-        {/* Zone 1: Single-line Brand Wordmark */}
+        {/* Zone 1: Single-line Brand Wordmark (5 rapid clicks unlocks editorial verification) */}
         <button
           type="button"
-          onClick={() => handleSelect('radar')}
-          className="font-editorial text-base sm:text-xl font-bold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 hover:text-[#1D4ED8] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8] cursor-pointer truncate max-w-[170px] sm:max-w-none"
+          onClick={handleBrandClick}
+          className="font-editorial text-base sm:text-xl font-bold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 hover:text-[#1D4ED8] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8] cursor-pointer truncate max-w-[170px] sm:max-w-none select-none"
         >
           {t('brandName')}
         </button>
@@ -62,20 +84,22 @@ export function TopNav({ activeRoute, onNavigate }: TopNavProps) {
           })}
         </nav>
 
-        {/* Zone 3: Language Switcher + Primary Action */}
+        {/* Zone 3: Language Switcher (+ Editorial Studio entry only after verified unlock) */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <LanguageSwitcher />
-          <button
-            type="button"
-            onClick={() => handleSelect('editorial')}
-            className={`hidden sm:inline-flex px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
-              activeRoute === 'editorial'
-                ? 'bg-[#1D4ED8] text-white'
-                : 'bg-[#0F172A] text-white hover:bg-[#1E293B]'
-            }`}
-          >
-            {t('navEditorial')}
-          </button>
+          {editorialUnlocked && (
+            <button
+              type="button"
+              onClick={() => handleSelect('editorial')}
+              className={`hidden sm:inline-flex px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
+                activeRoute === 'editorial'
+                  ? 'bg-[#1D4ED8] text-white'
+                  : 'bg-[#0F172A] text-white hover:bg-[#1E293B]'
+              }`}
+            >
+              {t('navEditorial')}
+            </button>
+          )}
 
           <button
             type="button"
@@ -109,15 +133,17 @@ export function TopNav({ activeRoute, onNavigate }: TopNavProps) {
               </button>
             );
           })}
-          <button
-            type="button"
-            onClick={() => handleSelect('editorial')}
-            className={`sm:hidden w-full text-left px-3 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
-              activeRoute === 'editorial' ? 'bg-blue-50 text-[#1D4ED8]' : 'text-[#0F172A] hover:bg-slate-50'
-            }`}
-          >
-            {t('navEditorial')}
-          </button>
+          {editorialUnlocked && (
+            <button
+              type="button"
+              onClick={() => handleSelect('editorial')}
+              className={`sm:hidden w-full text-left px-3 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+                activeRoute === 'editorial' ? 'bg-blue-50 text-[#1D4ED8]' : 'text-[#0F172A] hover:bg-slate-50'
+              }`}
+            >
+              {t('navEditorial')}
+            </button>
+          )}
         </nav>
       )}
     </header>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ChevronDown, ChevronUp, LineChart, PenLine } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ChevronUp, LineChart } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
 import { getGameVisualBySlugOrName, type GameVisualAsset } from '../lib/game-media';
 import type {
@@ -17,7 +17,6 @@ interface TeardownReaderViewProps {
   slug: string;
   onBack: () => void;
   onOpenGame: (gameId: number) => void;
-  onEditTeardown: (article: TeardownArticle) => void;
   onSelectTag: (tag: string) => void;
 }
 
@@ -25,7 +24,6 @@ export function TeardownReaderView({
   slug,
   onBack,
   onOpenGame,
-  onEditTeardown,
   onSelectTag,
 }: TeardownReaderViewProps) {
   const { locale, t, tGenre, tMonetization } = useI18n();
@@ -174,14 +172,6 @@ export function TeardownReaderView({
           >
             <LineChart className="w-3.5 h-3.5" />
             {t('viewRankCurve', { name: article.game_name || '' })}
-          </button>
-          <button
-            type="button"
-            onClick={() => onEditTeardown(article)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:text-[#0F172A] hover:border-slate-300 rounded-md cursor-pointer whitespace-nowrap"
-          >
-            <PenLine className="w-3.5 h-3.5" />
-            {t('editInStudio')}
           </button>
         </div>
       </div>

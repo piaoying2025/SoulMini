@@ -5,6 +5,7 @@ import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import { getDb } from './src/db/database';
 import { seedDatabaseIfEmpty } from './src/db/seed';
+import { seedRemainingTeardownsIfMissing } from './src/db/seed-teardowns-extra';
 import { composeLocalizedFallbackBrief, seedDemoTranslationsIfMissing } from './src/db/seed-translations';
 import { resolveLocale } from './src/lib/i18n';
 import {
@@ -44,6 +45,7 @@ function slugifyTitle(input: string): string {
 async function startServer() {
   const db = getDb();
   seedDatabaseIfEmpty(db);
+  seedRemainingTeardownsIfMissing(db);
   seedDemoTranslationsIfMissing(db);
 
   const app = express();

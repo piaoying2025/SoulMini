@@ -204,6 +204,14 @@ export interface LocaleDictionary {
   reportVisualsTitle: string;
   reportVisualsDesc: string;
 
+  // Public trend fallback & hidden editorial auth gate
+  viewTrend: string;
+  editorialAuthTitle: string;
+  editorialAuthSubmit: string;
+  editorialAuthCancel: string;
+  editorialAuthError: string;
+  editorialLockBtn: string;
+
   // Global Search View
   searchEyebrow: string;
   searchTitle: string;

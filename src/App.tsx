@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { DailyRadarView } from './components/DailyRadarView';
+import { EditorialAuthModal } from './components/EditorialAuthModal';
 import { EditorialStudioView } from './components/EditorialStudioView';
 import { GameDetailDrawer } from './components/GameDetailDrawer';
 import { GlobalSearchView } from './components/GlobalSearchView';
@@ -18,17 +19,45 @@ export default function App() {
   const [activeReportCode, setActiveReportCode] = useState<string | null>(null);
   const [drawerGameId, setDrawerGameId] = useState<number | null>(null);
 
+  // Hidden editorial studio auth state
+  const [editorialUnlocked, setEditorialUnlocked] = useState(false);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+
   // Editorial preselection handoffs
   const [editorialGameId, setEditorialGameId] = useState<number | null>(null);
   const [editorialArticle, setEditorialArticle] = useState<TeardownArticle | null>(null);
 
   const handleNavigate = (nextRoute: MainRoute) => {
-    setRoute(nextRoute);
-    if (nextRoute !== 'teardowns') {
-      setActiveTeardownSlug(null);
-    } else {
-      setActiveTeardownSlug(null);
+    if (nextRoute === 'editorial' && !editorialUnlocked) {
+      setAuthModalOpen(true);
+      return;
     }
+    setRoute(nextRoute);
+    setActiveTeardownSlug(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleTriggerEditorialGate = () => {
+    if (editorialUnlocked) {
+      handleNavigate('editorial');
+    } else {
+      setAuthModalOpen(true);
+    }
+  };
+
+  const handleEditorialVerified = () => {
+    setEditorialUnlocked(true);
+    setAuthModalOpen(false);
+    setRoute('editorial');
+    setActiveTeardownSlug(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLockEditorial = () => {
+    setEditorialUnlocked(false);
+    setEditorialGameId(null);
+    setEditorialArticle(null);
+    setRoute('radar');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -41,20 +70,6 @@ export default function App() {
   const handleOpenReport = (reportCode: string) => {
     setActiveReportCode(reportCode);
     setRoute('reports');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleOpenEditorialForGame = (gameId: number) => {
-    setEditorialArticle(null);
-    setEditorialGameId(gameId);
-    setRoute('editorial');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleEditTeardown = (article: TeardownArticle) => {
-    setEditorialGameId(null);
-    setEditorialArticle(article);
-    setRoute('editorial');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -72,14 +87,18 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
-      <TopNav activeRoute={route} onNavigate={handleNavigate} />
+      <TopNav
+        activeRoute={route}
+        editorialUnlocked={editorialUnlocked}
+        onNavigate={handleNavigate}
+        onTriggerEditorialGate={handleTriggerEditorialGate}
+      />
 
       <main className="flex-1 w-full max-w-[1280px] mx-auto px-4 sm:px-6 py-8 sm:py-10">
         {route === 'radar' && (
           <DailyRadarView
             onOpenGame={(gid) => setDrawerGameId(gid)}
             onOpenTeardown={handleOpenTeardown}
-            onOpenEditorialForGame={handleOpenEditorialForGame}
           />
         )}
 
@@ -96,7 +115,6 @@ export default function App() {
             slug={activeTeardownSlug}
             onBack={() => setActiveTeardownSlug(null)}
             onOpenGame={(gid) => setDrawerGameId(gid)}
-            onEditTeardown={handleEditTeardown}
             onSelectTag={handleSelectTagFromReader}
           />
         )}
@@ -116,13 +134,14 @@ export default function App() {
           />
         )}
 
-        {route === 'editorial' && (
+        {route === 'editorial' && editorialUnlocked && (
           <EditorialStudioView
             preselectedGameId={editorialGameId}
             editingArticle={editorialArticle}
             onClearPreselect={handleClearEditorialPreselect}
             onOpenTeardown={handleOpenTeardown}
             onOpenGame={(gid) => setDrawerGameId(gid)}
+            onLockEditorial={handleLockEditorial}
           />
         )}
       </main>
@@ -154,10 +173,10 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => handleNavigate('editorial')}
+              onClick={() => handleNavigate('search')}
               className="hover:text-[#0F172A] cursor-pointer"
             >
-              {t('navEditorial')}
+              {t('navSearch')}
             </button>
           </div>
         </div>
@@ -168,7 +187,12 @@ export default function App() {
         onClose={() => setDrawerGameId(null)}
         onOpenTeardown={handleOpenTeardown}
         onOpenReport={handleOpenReport}
-        onStartTeardown={handleOpenEditorialForGame}
+      />
+
+      <EditorialAuthModal
+        open={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+        onVerified={handleEditorialVerified}
       />
     </div>
   );

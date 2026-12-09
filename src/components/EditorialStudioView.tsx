@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   CheckCircle2,
   FileUp,
+  Lock,
   PenLine,
   Plus,
   RefreshCw,
@@ -48,6 +49,7 @@ interface EditorialStudioViewProps {
   onClearPreselect: () => void;
   onOpenTeardown: (slug: string) => void;
   onOpenGame: (gameId: number) => void;
+  onLockEditorial?: () => void;
 }
 
 const DEFAULT_SECTIONS: TeardownSection[] = [
@@ -103,6 +105,7 @@ export function EditorialStudioView({
   onClearPreselect,
   onOpenTeardown,
   onOpenGame,
+  onLockEditorial,
 }: EditorialStudioViewProps) {
   const { locale, t, tGenre, tDivergence } = useI18n();
   const [tab, setTab] = useState<StudioTab>('pool');
@@ -437,31 +440,44 @@ export function EditorialStudioView({
           </h1>
         </div>
 
-        <div
-          role="tablist"
-          aria-label={t('editorialTitle')}
-          className="inline-flex flex-wrap items-center p-1 bg-slate-100 rounded-lg"
-        >
-          {[
-            { id: 'pool' as StudioTab, label: t('tabPool') },
-            { id: 'editor' as StudioTab, label: editId ? t('tabEditing') : t('tabEditor') },
-            { id: 'ingestion' as StudioTab, label: t('tabIngestion') },
-          ].map((item) => (
+        <div className="flex flex-wrap items-center gap-3">
+          <div
+            role="tablist"
+            aria-label={t('editorialTitle')}
+            className="inline-flex flex-wrap items-center p-1 bg-slate-100 rounded-lg"
+          >
+            {[
+              { id: 'pool' as StudioTab, label: t('tabPool') },
+              { id: 'editor' as StudioTab, label: editId ? t('tabEditing') : t('tabEditor') },
+              { id: 'ingestion' as StudioTab, label: t('tabIngestion') },
+            ].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={tab === item.id}
+                onClick={() => setTab(item.id)}
+                className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  tab === item.id
+                    ? 'bg-white text-[#0F172A] shadow-xs'
+                    : 'text-slate-600 hover:text-[#0F172A]'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          {onLockEditorial && (
             <button
-              key={item.id}
               type="button"
-              role="tab"
-              aria-selected={tab === item.id}
-              onClick={() => setTab(item.id)}
-              className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                tab === item.id
-                  ? 'bg-white text-[#0F172A] shadow-xs'
-                  : 'text-slate-600 hover:text-[#0F172A]'
-              }`}
+              onClick={onLockEditorial}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-slate-200 bg-white text-slate-600 hover:text-[#0F172A] hover:border-slate-300 rounded-md cursor-pointer whitespace-nowrap"
             >
-              {item.label}
+              <Lock className="w-3.5 h-3.5" />
+              {t('editorialLockBtn')}
             </button>
-          ))}
+          )}
         </div>
       </section>
 
