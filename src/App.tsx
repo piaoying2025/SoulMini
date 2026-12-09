@@ -7,9 +7,11 @@ import { RankingReportsView } from './components/RankingReportsView';
 import { TeardownLibraryView } from './components/TeardownLibraryView';
 import { TeardownReaderView } from './components/TeardownReaderView';
 import { TopNav, type MainRoute } from './components/TopNav';
+import { useI18n } from './context/I18nContext';
 import type { TeardownArticle } from './lib/types';
 
 export default function App() {
+  const { t } = useI18n();
   const [route, setRoute] = useState<MainRoute>('radar');
   const [activeTeardownSlug, setActiveTeardownSlug] = useState<string | null>(null);
   const [teardownTagFilter, setTeardownTagFilter] = useState<string>('ALL');
@@ -127,37 +129,35 @@ export default function App() {
 
       <footer className="border-t border-slate-200 bg-white mt-12">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
-          <p>
-            直击灵魂的小游戏 · 面向微信小游戏开发者的情报站与机制拆解库 · 非官方公开之变现推断均标注为「观测估算」
-          </p>
+          <p>{t('footerDisclaimer')}</p>
           <div className="flex items-center gap-5">
             <button
               type="button"
               onClick={() => handleNavigate('radar')}
               className="hover:text-[#0F172A] cursor-pointer"
             >
-              今日雷达
+              {t('navRadar')}
             </button>
             <button
               type="button"
               onClick={() => handleNavigate('teardowns')}
               className="hover:text-[#0F172A] cursor-pointer"
             >
-              机制拆解
+              {t('navTeardowns')}
             </button>
             <button
               type="button"
               onClick={() => handleNavigate('reports')}
               className="hover:text-[#0F172A] cursor-pointer"
             >
-              双榜报告
+              {t('navReports')}
             </button>
             <button
               type="button"
               onClick={() => handleNavigate('editorial')}
               className="hover:text-[#0F172A] cursor-pointer"
             >
-              采编后台
+              {t('navEditorial')}
             </button>
           </div>
         </div>

@@ -5,6 +5,8 @@ import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import { getDb } from './src/db/database';
 import { seedDatabaseIfEmpty } from './src/db/seed';
+import { composeLocalizedFallbackBrief, seedDemoTranslationsIfMissing } from './src/db/seed-translations';
+import { resolveLocale } from './src/lib/i18n';
 import {
   computeBoardDivergenceEvents,
   computeDailyMetricsAndEvents,
@@ -17,8 +19,9 @@ import {
 } from './src/lib/rules';
 import type { BoardType, ReportPeriodType, TeardownTier } from './src/lib/types';
 import { generateRadarBriefWithAI, generateTeardownDraftWithAI } from './src/server/ai';
+import { registerTranslationRoutes } from './src/server/translation-routes';
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 function safeJsonParse<T>(raw: string | null | undefined, fallback: T): T {
   if (!raw) return fallback;
@@ -41,9 +44,11 @@ function slugifyTitle(input: string): string {
 async function startServer() {
   const db = getDb();
   seedDatabaseIfEmpty(db);
+  seedDemoTranslationsIfMissing(db);
 
   const app = express();
   app.use(express.json({ limit: '2mb' }));
+  registerTranslationRoutes(app, db);
 
   // =========================================================================
   // 1. DAILY RADAR API
@@ -168,16 +173,54 @@ async function startServer() {
         );
       }
 
-      const briefRow = db
-        .prepare('SELECT snapshot_date, content, generated_by, updated_at FROM radar_briefs WHERE snapshot_date = ?')
-        .get(requestedDate) as
-        | { snapshot_date: string; content: string; generated_by: string; updated_at: string }
-        | undefined;
-
+      const locale = resolveLocale(typeof req.query.locale === 'string' ? req.query.locale : 'zh-CN');
       const normalizedEvents = dayEvents.map((ev) => ({
         ...ev,
         is_candidate: Boolean(ev.is_candidate),
       }));
+
+      let briefRow:
+        | { snapshot_date: string; locale?: string; content: string; generated_by: string; updated_at: string }
+        | undefined;
+
+      if (locale === 'zh-CN') {
+        briefRow = db
+          .prepare('SELECT snapshot_date, content, generated_by, updated_at FROM radar_briefs WHERE snapshot_date = ?')
+          .get(requestedDate) as typeof briefRow;
+      } else {
+        briefRow = db
+          .prepare(
+            'SELECT snapshot_date, locale, content, generated_by, updated_at FROM radar_brief_translations WHERE snapshot_date = ? AND locale = ?'
+          )
+          .get(requestedDate, locale) as typeof briefRow;
+      }
+
+      let fallbackBriefContent = `${requestedDate} 榜单数据已入库，共监测到 ${normalizedEvents.length} 条异动与双榜背离信号。`;
+      if (!briefRow && locale !== 'zh-CN') {
+        const bestTop3 = (
+          db
+            .prepare(
+              `SELECT g.canonical_name FROM daily_rankings dr JOIN games g ON g.id = dr.game_id
+               WHERE dr.snapshot_date = ? AND dr.board_type = 'bestseller' ORDER BY dr.rank_num ASC LIMIT 3`
+            )
+            .all(requestedDate) as Array<{ canonical_name: string }>
+        ).map((r) => r.canonical_name);
+        const popTop3 = (
+          db
+            .prepare(
+              `SELECT g.canonical_name FROM daily_rankings dr JOIN games g ON g.id = dr.game_id
+               WHERE dr.snapshot_date = ? AND dr.board_type = 'popular' ORDER BY dr.rank_num ASC LIMIT 3`
+            )
+            .all(requestedDate) as Array<{ canonical_name: string }>
+        ).map((r) => r.canonical_name);
+        fallbackBriefContent = composeLocalizedFallbackBrief({
+          locale,
+          snapshotDate: requestedDate,
+          eventCount: normalizedEvents.length,
+          bestsellerTop3: bestTop3,
+          popularTop3: popTop3,
+        });
+      }
 
       res.json({
         snapshot_date: requestedDate,
@@ -187,7 +230,8 @@ async function startServer() {
         events: normalizedEvents,
         brief: briefRow ?? {
           snapshot_date: requestedDate,
-          content: `${requestedDate} 榜单数据已入库，共监测到 ${normalizedEvents.length} 条异动与双榜背离信号。`,
+          locale,
+          content: fallbackBriefContent,
           generated_by: 'RULE_ENGINE',
           updated_at: new Date().toISOString(),
         },
@@ -248,21 +292,31 @@ async function startServer() {
         divergence_label: string | null;
       }>;
 
+      const locale = resolveLocale(typeof req.body?.locale === 'string' ? req.body.locale : 'zh-CN');
       const aiContent = await generateRadarBriefWithAI({
         snapshotDate,
+        locale,
         bestsellerTop5: bestTop5,
         popularTop5: popTop5,
         events,
       });
 
       const now = new Date().toISOString();
-      db.prepare(
-        `INSERT OR REPLACE INTO radar_briefs (snapshot_date, content, generated_by, updated_at)
-         VALUES (?, ?, 'GEMINI_AI', ?)`
-      ).run(snapshotDate, aiContent, now);
+      if (locale === 'zh-CN') {
+        db.prepare(
+          `INSERT OR REPLACE INTO radar_briefs (snapshot_date, content, generated_by, updated_at)
+           VALUES (?, ?, 'GEMINI_AI', ?)`
+        ).run(snapshotDate, aiContent, now);
+      } else {
+        db.prepare(
+          `INSERT OR REPLACE INTO radar_brief_translations (snapshot_date, locale, content, generated_by, updated_at)
+           VALUES (?, ?, ?, 'GEMINI_AI', ?)`
+        ).run(snapshotDate, locale, aiContent, now);
+      }
 
       res.json({
         snapshot_date: snapshotDate,
+        locale,
         content: aiContent,
         generated_by: 'GEMINI_AI',
         updated_at: now,
@@ -805,6 +859,7 @@ async function startServer() {
               .join('；')
           : '近期暂无榜单历史记录';
 
+      const locale = resolveLocale(typeof req.body?.locale === 'string' ? req.body.locale : 'zh-CN');
       const draft = await generateTeardownDraftWithAI({
         gameName: game.canonical_name,
         publisher: game.publisher,
@@ -813,6 +868,7 @@ async function startServer() {
         tier,
         rankingSummary,
         playtestNotes,
+        locale,
       });
 
       res.json(draft);
@@ -1308,7 +1364,12 @@ async function startServer() {
   // =========================================================================
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        allowedHosts: true,
+        hmr: process.env.DISABLE_HMR !== 'true',
+        watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);

@@ -179,9 +179,38 @@ export interface RankingReport {
 
 export interface RadarBrief {
   snapshot_date: string;
+  locale?: string;
   content: string;
-  generated_by: 'RULE_ENGINE' | 'GEMINI_AI';
+  generated_by: 'RULE_ENGINE' | 'GEMINI_AI' | 'PRE_SEEDED';
   updated_at: string;
+}
+
+export interface TranslatedTeardownPayload {
+  title: string;
+  soul_hook: string;
+  feasibility_reasons: {
+    art: string;
+    mechanic: string;
+    ua: string;
+    depth: string;
+  };
+  sections_json: TeardownSection[];
+  tags: string[];
+}
+
+export interface TranslatedReportPayload {
+  title: string;
+  summary: string;
+  body_md: string;
+  dark_horse_highlights?: Record<string, string>;
+}
+
+export interface TranslationApiResponse<T> {
+  cached: boolean;
+  locale: string;
+  translation: T | null;
+  generated_by?: string;
+  updated_at?: string;
 }
 
 export interface RadarResponse {

@@ -196,6 +196,13 @@ export interface LocaleDictionary {
   relatedTeardownsDesc: string;
   jumpToTeardown: string;
   emptyReports: string;
+  visualShowcaseTitle: string;
+  toggleAnnotations: string;
+  zoomImage: string;
+  closeLightbox: string;
+  figLabel: string;
+  reportVisualsTitle: string;
+  reportVisualsDesc: string;
 
   // Global Search View
   searchEyebrow: string;

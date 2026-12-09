@@ -130,6 +130,27 @@ function initSchema(db: Database.Database): void {
       updated_at TEXT DEFAULT (datetime('now'))
     );
 
+    -- 按语种缓存的每日异动快评表
+    CREATE TABLE IF NOT EXISTS radar_brief_translations (
+      snapshot_date TEXT NOT NULL,
+      locale TEXT NOT NULL,
+      content TEXT NOT NULL,
+      generated_by TEXT DEFAULT 'RULE_ENGINE',
+      updated_at TEXT DEFAULT (datetime('now')),
+      PRIMARY KEY (snapshot_date, locale)
+    );
+
+    -- 拆解正文与周期报告多语种译文缓存表
+    CREATE TABLE IF NOT EXISTS content_translations (
+      entity_type TEXT NOT NULL,
+      entity_key TEXT NOT NULL,
+      locale TEXT NOT NULL,
+      payload_json TEXT NOT NULL,
+      generated_by TEXT DEFAULT 'GEMINI_AI',
+      updated_at TEXT DEFAULT (datetime('now')),
+      PRIMARY KEY (entity_type, entity_key, locale)
+    );
+
     -- 核心查询索引
     CREATE INDEX IF NOT EXISTS idx_rankings_date_board
       ON daily_rankings(snapshot_date DESC, board_type, rank_num);
@@ -141,5 +162,7 @@ function initSchema(db: Database.Database): void {
       ON teardown_articles(tier, status, published_at DESC);
     CREATE INDEX IF NOT EXISTS idx_reports_period_status
       ON ranking_reports(period_type, status, published_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_translations_lookup
+      ON content_translations(entity_type, entity_key, locale);
   `);
 }

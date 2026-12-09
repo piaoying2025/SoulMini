@@ -1,5 +1,13 @@
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
-import type { BoardType, FeasibilityScores, TeardownSection, TeardownTier } from '../lib/types';
+import { getLocaleMeta, resolveLocale, type LocaleCode } from '../lib/i18n';
+import type {
+  BoardType,
+  FeasibilityScores,
+  TeardownSection,
+  TeardownTier,
+  TranslatedReportPayload,
+  TranslatedTeardownPayload,
+} from '../lib/types';
 
 function getAiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -18,6 +26,7 @@ function getAiClient(): GoogleGenAI {
 
 export async function generateRadarBriefWithAI(params: {
   snapshotDate: string;
+  locale?: LocaleCode;
   bestsellerTop5: Array<{ rank: number; name: string; delta: number | null; genre: string }>;
   popularTop5: Array<{ rank: number; name: string; delta: number | null; genre: string }>;
   events: Array<{
@@ -30,13 +39,16 @@ export async function generateRadarBriefWithAI(params: {
   }>;
 }): Promise<string> {
   const ai = getAiClient();
+  const locale = resolveLocale(params.locale);
+  const meta = getLocaleMeta(locale);
+
   const response = await ai.models.generateContent({
     model: 'gemini-4-hydrogen',
     contents: JSON.stringify(params),
     config: {
       thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
       systemInstruction:
-        '你是《直击灵魂的小游戏》的 L1 自动化日榜雷达播报员。请严格根据提供的 JSON 榜单事实数据，用中文输出一段 90–120 字的高信息密度异动快评。严格禁止虚构未提供的玩法细节、流水金额或开发商背景；只描述排名变化、新游破冰、黑马跃升与双榜背离事实，直接输出正文，不要标题和项目符号。',
+        `You are the L1 automated daily radar briefer for SoulMini Intelligence. Write ONE concise, high-density factual movement brief (about 90-140 words/characters) strictly in ${meta.englishName} (${meta.nativeName}) based ONLY on the provided JSON ranking facts. Never invent gameplay details, revenue numbers, or studio claims. Output plain prose with no heading or bullet points.`,
     },
   });
 
@@ -63,58 +75,33 @@ export async function generateTeardownDraftWithAI(params: {
   tier: TeardownTier;
   rankingSummary: string;
   playtestNotes: string;
+  locale?: LocaleCode;
 }): Promise<GeneratedTeardownDraft> {
   const ai = getAiClient();
-  const tierLabel = params.tier === 'DEEP_DIVE' ? 'L3 深度机制拆解' : 'L2 前15分钟轻量化微拆解';
+  const locale = resolveLocale(params.locale);
+  const meta = getLocaleMeta(locale);
+  const tierLabel = params.tier === 'DEEP_DIVE' ? 'L3 Deep-Dive Teardown' : 'L2 First-15m Micro Teardown';
 
   const response = await ai.models.generateContent({
     model: 'gemini-4-hydrogen',
-    contents: `游戏名：${params.gameName}\n发行商：${params.publisher}\n品类：${params.genre}\n变现模式（观测估算）：${params.monetizationType}\n目标分层：${tierLabel}\n近期双榜表现事实：${params.rankingSummary}\n\n开发者原始试玩笔记：\n${params.playtestNotes}`,
+    contents: `Game: ${params.gameName}\nPublisher: ${params.publisher}\nGenre: ${params.genre}\nMonetization (observed): ${params.monetizationType}\nTarget Tier: ${tierLabel}\nRecent Dual-Board Facts: ${params.rankingSummary}\n\nDeveloper Raw Playtest Notes:\n${params.playtestNotes}`,
     config: {
       thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },
       systemInstruction:
-        '你是资深微信小游戏制作人兼《直击灵魂的小游戏》主编。请将开发者提供的原始试玩笔记与榜单事实，整理为严格符合 v1.1 模板的开发者视角机制拆解初稿。不要编造试玩笔记中完全矛盾的设定；如果某方面笔记信息较少，请以「待实测补充：...」形式标出以便人工精修。必须输出符合 schema 的 JSON。',
+        `You are a senior WeChat Mini Game producer and chief editor. Transform the developer's raw playtest notes and ranking facts into a structured developer teardown draft written entirely in ${meta.englishName} (${meta.nativeName}). Do not fabricate facts contradicting the notes; mark missing details as TODO placeholders in ${meta.englishName}. Return valid JSON matching the schema.`,
       responseMimeType: 'application/json',
       responseSchema: {
         type: Type.OBJECT,
         properties: {
-          title: { type: Type.STRING, description: '高信息密度开发者向文章标题' },
-          soul_hook: { type: Type.STRING, description: '一句话灵魂诊断（提炼最核心差异化抓手或反套路设计）' },
+          title: { type: Type.STRING },
+          soul_hook: { type: Type.STRING },
           feasibility_scores: {
             type: Type.OBJECT,
             properties: {
-              art: {
-                type: Type.OBJECT,
-                properties: {
-                  score: { type: Type.INTEGER, description: '1-5分，分数越高代表中小团队越容易复用' },
-                  reason: { type: Type.STRING, description: '一句话评估理由' },
-                },
-                required: ['score', 'reason'],
-              },
-              mechanic: {
-                type: Type.OBJECT,
-                properties: {
-                  score: { type: Type.INTEGER },
-                  reason: { type: Type.STRING },
-                },
-                required: ['score', 'reason'],
-              },
-              ua: {
-                type: Type.OBJECT,
-                properties: {
-                  score: { type: Type.INTEGER },
-                  reason: { type: Type.STRING },
-                },
-                required: ['score', 'reason'],
-              },
-              depth: {
-                type: Type.OBJECT,
-                properties: {
-                  score: { type: Type.INTEGER },
-                  reason: { type: Type.STRING },
-                },
-                required: ['score', 'reason'],
-              },
+              art: { type: Type.OBJECT, properties: { score: { type: Type.INTEGER }, reason: { type: Type.STRING } }, required: ['score', 'reason'] },
+              mechanic: { type: Type.OBJECT, properties: { score: { type: Type.INTEGER }, reason: { type: Type.STRING } }, required: ['score', 'reason'] },
+              ua: { type: Type.OBJECT, properties: { score: { type: Type.INTEGER }, reason: { type: Type.STRING } }, required: ['score', 'reason'] },
+              depth: { type: Type.OBJECT, properties: { score: { type: Type.INTEGER }, reason: { type: Type.STRING } }, required: ['score', 'reason'] },
             },
             required: ['art', 'mechanic', 'ua', 'depth'],
           },
@@ -123,18 +110,15 @@ export async function generateTeardownDraftWithAI(params: {
             items: {
               type: Type.OBJECT,
               properties: {
-                key: { type: Type.STRING, description: '如 first_15m, core_loop, monetization, kill_factors' },
+                key: { type: Type.STRING },
                 title: { type: Type.STRING },
                 subtitle: { type: Type.STRING },
-                md: { type: Type.STRING, description: '结构化 Markdown 内容' },
+                md: { type: Type.STRING },
               },
               required: ['key', 'title', 'md'],
             },
           },
-          tags: {
-            type: Type.ARRAY,
-            items: { type: Type.STRING },
-          },
+          tags: { type: Type.ARRAY, items: { type: Type.STRING } },
         },
         required: ['title', 'soul_hook', 'feasibility_scores', 'sections_json', 'tags'],
       },
@@ -142,9 +126,114 @@ export async function generateTeardownDraftWithAI(params: {
   });
 
   const rawText = (response.text ?? '').trim();
-  if (!rawText) {
-    throw new Error('AI 未返回有效拆解初稿，请稍后重试。');
-  }
-  const parsed = JSON.parse(rawText) as GeneratedTeardownDraft;
-  return parsed;
+  if (!rawText) throw new Error('AI 未返回有效拆解初稿，请稍后重试。');
+  return JSON.parse(rawText) as GeneratedTeardownDraft;
+}
+
+export async function translateTeardownWithAI(params: {
+  locale: LocaleCode;
+  title: string;
+  soul_hook: string;
+  feasibility_scores: FeasibilityScores;
+  sections_json: TeardownSection[];
+  tags: string[];
+}): Promise<TranslatedTeardownPayload> {
+  const ai = getAiClient();
+  const meta = getLocaleMeta(params.locale);
+
+  const response = await ai.models.generateContent({
+    model: 'gemini-4-hydrogen',
+    contents: JSON.stringify({
+      title: params.title,
+      soul_hook: params.soul_hook,
+      feasibility_reasons: {
+        art: params.feasibility_scores.art?.reason ?? '',
+        mechanic: params.feasibility_scores.mechanic?.reason ?? '',
+        ua: params.feasibility_scores.ua?.reason ?? '',
+        depth: params.feasibility_scores.depth?.reason ?? '',
+      },
+      sections_json: params.sections_json,
+      tags: params.tags,
+    }),
+    config: {
+      thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+      systemInstruction:
+        `Translate this WeChat Mini Game developer teardown JSON accurately into natural, industry-idiomatic ${meta.englishName} (${meta.nativeName}) for mobile game developers. Preserve every section key, Markdown formatting (headings, bold, bullets), and exact numbers. Keep game titles clear. Output strict JSON matching the schema.`,
+      responseMimeType: 'application/json',
+      responseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          title: { type: Type.STRING },
+          soul_hook: { type: Type.STRING },
+          feasibility_reasons: {
+            type: Type.OBJECT,
+            properties: {
+              art: { type: Type.STRING },
+              mechanic: { type: Type.STRING },
+              ua: { type: Type.STRING },
+              depth: { type: Type.STRING },
+            },
+            required: ['art', 'mechanic', 'ua', 'depth'],
+          },
+          sections_json: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                key: { type: Type.STRING },
+                title: { type: Type.STRING },
+                subtitle: { type: Type.STRING },
+                md: { type: Type.STRING },
+              },
+              required: ['key', 'title', 'md'],
+            },
+          },
+          tags: { type: Type.ARRAY, items: { type: Type.STRING } },
+        },
+        required: ['title', 'soul_hook', 'feasibility_reasons', 'sections_json', 'tags'],
+      },
+    },
+  });
+
+  const rawText = (response.text ?? '').trim();
+  if (!rawText) throw new Error('AI translation returned empty content.');
+  return JSON.parse(rawText) as TranslatedTeardownPayload;
+}
+
+export async function translateReportWithAI(params: {
+  locale: LocaleCode;
+  title: string;
+  summary: string;
+  body_md: string;
+}): Promise<TranslatedReportPayload> {
+  const ai = getAiClient();
+  const meta = getLocaleMeta(params.locale);
+
+  const response = await ai.models.generateContent({
+    model: 'gemini-4-hydrogen',
+    contents: JSON.stringify({
+      title: params.title,
+      summary: params.summary,
+      body_md: params.body_md,
+    }),
+    config: {
+      thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+      systemInstruction:
+        `Translate this periodic WeChat Mini Game market report JSON into natural, professional ${meta.englishName} (${meta.nativeName}) for game producers and analysts. Preserve Markdown formatting, percentages, and ranking numbers accurately. Return strict JSON.`,
+      responseMimeType: 'application/json',
+      responseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          title: { type: Type.STRING },
+          summary: { type: Type.STRING },
+          body_md: { type: Type.STRING },
+        },
+        required: ['title', 'summary', 'body_md'],
+      },
+    },
+  });
+
+  const rawText = (response.text ?? '').trim();
+  if (!rawText) throw new Error('AI translation returned empty content.');
+  return JSON.parse(rawText) as TranslatedReportPayload;
 }

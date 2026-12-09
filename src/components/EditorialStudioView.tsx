@@ -17,6 +17,7 @@ import type {
   TeardownSection,
   TeardownTier,
 } from '../lib/types';
+import { useI18n } from '../context/I18nContext';
 
 interface CandidateItem {
   id: number;
@@ -103,6 +104,7 @@ export function EditorialStudioView({
   onOpenTeardown,
   onOpenGame,
 }: EditorialStudioViewProps) {
+  const { locale, t, tGenre, tDivergence } = useI18n();
   const [tab, setTab] = useState<StudioTab>('pool');
   const [games, setGames] = useState<GameOption[]>([]);
   const [teardowns, setTeardowns] = useState<TeardownArticle[]>([]);
@@ -240,6 +242,7 @@ export function EditorialStudioView({
           game_id: gameId,
           tier,
           playtest_notes: playtestNotes.trim(),
+          locale,
         }),
       });
       const json = await res.json();
@@ -427,22 +430,22 @@ export function EditorialStudioView({
       <section className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-slate-200">
         <div className="space-y-2 max-w-2xl">
           <p className="text-xs font-medium text-slate-500">
-            Human-in-the-Loop 采编工作流与采集容错控制台
+            {t('editorialEyebrow')}
           </p>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
-            采编与数据入库工作台
+            {t('editorialTitle')}
           </h1>
         </div>
 
         <div
           role="tablist"
-          aria-label="采编后台功能分区"
+          aria-label={t('editorialTitle')}
           className="inline-flex flex-wrap items-center p-1 bg-slate-100 rounded-lg"
         >
           {[
-            { id: 'pool' as StudioTab, label: '选题池与稿件' },
-            { id: 'editor' as StudioTab, label: editId ? '正在精修稿件' : 'v1.1 拆解编辑器' },
-            { id: 'ingestion' as StudioTab, label: '采集健康与手动补录' },
+            { id: 'pool' as StudioTab, label: t('tabPool') },
+            { id: 'editor' as StudioTab, label: editId ? t('tabEditing') : t('tabEditor') },
+            { id: 'ingestion' as StudioTab, label: t('tabIngestion') },
           ].map((item) => (
             <button
               key={item.id}
@@ -469,9 +472,9 @@ export function EditorialStudioView({
           <section className="lg:col-span-6 bg-white border border-slate-200 rounded-lg overflow-hidden">
             <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-semibold text-[#0F172A]">黑马拆解选题池（规则引擎自动触发）</h2>
+                <h2 className="text-sm font-semibold text-[#0F172A]">{t('candidatePoolTitle')}</h2>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  命中新游破冰、单日/3日跃升或双榜背离的游戏自动进入此队列。
+                  {t('candidatePoolDesc')}
                 </p>
               </div>
             </div>
@@ -480,7 +483,7 @@ export function EditorialStudioView({
               <div className="p-6 h-48 animate-pulse bg-slate-50" />
             ) : candidates.length === 0 ? (
               <div className="p-8 text-center text-xs text-slate-500">
-                当前选题池已全部处理完毕。
+                {t('candidatePoolEmpty')}
               </div>
             ) : (
               <div className="divide-y divide-slate-100">
@@ -496,10 +499,14 @@ export function EditorialStudioView({
                           {cand.canonical_name}
                         </button>
                         <span className="text-slate-400">·</span>
-                        <span className="text-slate-600">{cand.genre}</span>
+                        <span className="text-slate-600">{tGenre(cand.genre)}</span>
                         <span className="text-slate-400">·</span>
                         <span className="font-mono text-slate-500 tabular-nums">
-                          {cand.event_date} {cand.board_type === 'bestseller' ? '畅销' : '人气'} #{cand.current_rank}
+                          {cand.event_date}{' '}
+                          {cand.board_type === 'bestseller'
+                            ? t('bestsellerShort')
+                            : t('popularShort')}{' '}
+                          #{cand.current_rank}
                         </span>
                       </div>
                       <p
@@ -511,9 +518,15 @@ export function EditorialStudioView({
                               : 'text-[#B45309]'
                         }`}
                       >
-                        {cand.event_type === 'NEW_ENTRY' && '触发规则：30日未在榜新游破冰'}
-                        {cand.event_type === 'SURGE' && `触发规则：黑马跃升 +${cand.rank_jump ?? 0} 位`}
-                        {cand.event_type === 'BOARD_DIVERGENCE' && `触发规则：双榜背离（${cand.divergence_label}）`}
+                        {cand.event_type === 'NEW_ENTRY' && t('ruleNewEntry')}
+                        {cand.event_type === 'SURGE' &&
+                          t('ruleSurge', { n: cand.rank_jump ?? 0 })}
+                        {cand.event_type === 'BOARD_DIVERGENCE' &&
+                          t('ruleDivergence', {
+                            label: cand.divergence_label
+                              ? tDivergence(cand.divergence_label)
+                              : '',
+                          })}
                       </p>
                     </div>
 
@@ -526,15 +539,15 @@ export function EditorialStudioView({
                         }}
                         className="px-2.5 py-1.5 text-xs font-medium bg-[#0F172A] text-white hover:bg-[#1E293B] rounded-md cursor-pointer whitespace-nowrap"
                       >
-                        接单拆解
+                        {t('claimTeardown')}
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDismissCandidate(cand.id)}
-                        aria-label={`移出选题池：${cand.canonical_name}`}
+                        aria-label={`${t('ignoreCandidate')}: ${cand.canonical_name}`}
                         className="px-2 py-1.5 text-xs text-slate-500 hover:text-[#BE123C] cursor-pointer whitespace-nowrap"
                       >
-                        忽略
+                        {t('ignoreCandidate')}
                       </button>
                     </div>
                   </div>
@@ -548,9 +561,9 @@ export function EditorialStudioView({
             <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-sm font-semibold text-[#0F172A]">
-                  拆解稿件库（草稿与已发布 · {teardowns.length} 篇）
+                  {t('manuscriptListTitle', { n: teardowns.length })}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">支持随时编辑、发布上下线与结构化精修。</p>
+                <p className="text-xs text-slate-500 mt-0.5">{t('manuscriptListDesc')}</p>
               </div>
               <button
                 type="button"
@@ -561,7 +574,7 @@ export function EditorialStudioView({
                 className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium bg-[#1D4ED8] text-white hover:bg-[#1E40AF] rounded-md cursor-pointer whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
-                新建拆解
+                {t('newTeardownBtn')}
               </button>
             </div>
 
@@ -576,11 +589,11 @@ export function EditorialStudioView({
                             art.status === 'PUBLISHED' ? 'text-[#15803D]' : 'text-[#B45309]'
                           }`}
                         >
-                          {art.status === 'PUBLISHED' ? '已发布' : '草稿箱'}
+                          {art.status === 'PUBLISHED' ? t('statusPublished') : t('statusDraft')}
                         </span>
                         <span className="text-slate-400">·</span>
                         <span className="text-slate-600">
-                          {art.tier === 'DEEP_DIVE' ? 'L3 深度' : 'L2 15分微拆解'}
+                          {art.tier === 'DEEP_DIVE' ? t('tierL3Short') : t('tierL2Short')}
                         </span>
                         <span className="text-slate-400">·</span>
                         <span className="text-slate-700 font-medium">{art.game_name}</span>
@@ -599,14 +612,14 @@ export function EditorialStudioView({
                       className="inline-flex items-center gap-1 text-[#1D4ED8] hover:underline cursor-pointer"
                     >
                       <PenLine className="w-3.5 h-3.5" />
-                      编辑精修
+                      {t('editBtn')}
                     </button>
                     <button
                       type="button"
                       onClick={() => handleTogglePublish(art)}
                       className="text-slate-600 hover:text-[#0F172A] hover:underline cursor-pointer"
                     >
-                      {art.status === 'PUBLISHED' ? '撤回草稿' : '审核发布'}
+                      {art.status === 'PUBLISHED' ? t('unpublishBtn') : t('publishBtn')}
                     </button>
                     {art.status === 'PUBLISHED' && (
                       <button
@@ -614,17 +627,17 @@ export function EditorialStudioView({
                         onClick={() => onOpenTeardown(art.slug)}
                         className="text-slate-600 hover:text-[#0F172A] hover:underline cursor-pointer"
                       >
-                        查看前台成文
+                        {t('viewLiveBtn')}
                       </button>
                     )}
                     <button
                       type="button"
                       onClick={() => handleDeleteArticle(art)}
-                      aria-label={`删除文章：${art.title}`}
+                      aria-label={`${t('deleteBtn')}: ${art.title}`}
                       className="ml-auto inline-flex items-center gap-1 text-slate-400 hover:text-[#BE123C] cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
-                      删除
+                      {t('deleteBtn')}
                     </button>
                   </div>
                 </div>
@@ -640,22 +653,22 @@ export function EditorialStudioView({
           {/* Left: AI Playtest-to-Template Panel */}
           <aside className="lg:col-span-4 bg-white border border-slate-200 rounded-lg p-5 space-y-4 lg:sticky lg:top-24">
             <div className="space-y-1">
-              <h2 className="text-sm font-semibold text-[#0F172A]">AI 辅助采编管线（试玩笔记 → v1.1 初稿）</h2>
+              <h2 className="text-sm font-semibold text-[#0F172A]">{t('aiDraftPanelTitle')}</h2>
               <p className="text-xs text-slate-500 leading-relaxed">
-                粘贴你的前 15 分钟真实试玩零散笔记，系统会自动拉取该游戏的近期双榜历史数据，并按 v1.1 模板结构化生成初稿供人工精修。
+                {t('aiDraftPanelDesc')}
               </p>
             </div>
 
             <div className="space-y-2">
               <label htmlFor="ai-playtest-notes" className="block text-xs font-medium text-slate-700">
-                原始试玩观察笔记
+                {t('aiNotesLabel')}
               </label>
               <textarea
                 id="ai-playtest-notes"
                 rows={8}
                 value={playtestNotes}
                 onChange={(e) => setPlaytestNotes(e.target.value)}
-                placeholder="例如：0-1分钟开局直接单手操作合成炮台，第3分钟解锁冰火联动满屏清怪；第8分钟第5关Boss卡血量，弹出看广告免费刷新技能与6元首充礼包；美术2D卡通门槛不高，但后期数值膨胀较快..."
+                placeholder={t('aiNotesPlaceholder')}
                 className="w-full p-3 text-xs leading-relaxed border border-slate-200 rounded-md bg-slate-50/70 focus:bg-white focus:border-[#1D4ED8] focus:outline-none"
               />
             </div>
@@ -671,11 +684,11 @@ export function EditorialStudioView({
               ) : (
                 <Sparkles className="w-3.5 h-3.5" />
               )}
-              {aiDrafting ? '正在整理结构化初稿...' : 'AI 生成 v1.1 模板初稿'}
+              {aiDrafting ? t('aiDraftingBtn') : t('aiDraftBtn')}
             </button>
 
             <div className="pt-3 border-t border-slate-100 text-[11px] text-slate-500 space-y-1">
-              <p>质量红线：AI 仅整理你输入的试玩事实与库内榜单快照，未提及的数值卡点将标注「待实测补充」。</p>
+              <p>{t('aiQualityRule')}</p>
             </div>
           </aside>
 
@@ -683,7 +696,7 @@ export function EditorialStudioView({
           <section className="lg:col-span-8 bg-white border border-slate-200 rounded-lg p-6 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
               <h2 className="text-base font-bold text-[#0F172A]">
-                {editId ? `精修拆解文章 #${editId}` : '新建开发者视角机制拆解'}
+                {editId ? t('editorEditTitle', { id: editId }) : t('editorNewTitle')}
               </h2>
               {editId && (
                 <button
@@ -691,7 +704,7 @@ export function EditorialStudioView({
                   onClick={() => resetEditor()}
                   className="text-xs text-slate-500 hover:text-[#0F172A] hover:underline cursor-pointer"
                 >
-                  切换为新建空白稿件
+                  {t('switchNewBlank')}
                 </button>
               )}
             </div>
@@ -717,7 +730,7 @@ export function EditorialStudioView({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <label htmlFor="editor-game" className="block text-xs font-medium text-slate-700">
-                  关联游戏实体
+                  {t('fieldGame')}
                 </label>
                 <select
                   id="editor-game"
@@ -727,7 +740,7 @@ export function EditorialStudioView({
                 >
                   {games.map((g) => (
                     <option key={g.id} value={g.id}>
-                      {g.canonical_name}（{g.genre} · {g.publisher}）
+                      {g.canonical_name} ({tGenre(g.genre)} · {g.publisher})
                     </option>
                   ))}
                 </select>
@@ -735,7 +748,7 @@ export function EditorialStudioView({
 
               <div className="space-y-1.5">
                 <label htmlFor="editor-tier" className="block text-xs font-medium text-slate-700">
-                  内容分层
+                  {t('fieldTier')}
                 </label>
                 <select
                   id="editor-tier"
@@ -743,50 +756,50 @@ export function EditorialStudioView({
                   onChange={(e) => setTier(e.target.value as TeardownTier)}
                   className="w-full px-3 py-2 text-sm border border-slate-200 rounded-md bg-white focus:border-[#1D4ED8] focus:outline-none"
                 >
-                  <option value="MICRO_15MIN">L2 前 15 分钟轻量化微拆解</option>
-                  <option value="DEEP_DIVE">L3 深度机制拆解</option>
+                  <option value="MICRO_15MIN">{t('tierL2')}</option>
+                  <option value="DEEP_DIVE">{t('tierL3')}</option>
                 </select>
               </div>
             </div>
 
             <div className="space-y-1.5">
               <label htmlFor="editor-title" className="block text-xs font-medium text-slate-700">
-                文章标题
+                {t('fieldTitle')}
               </label>
               <input
                 id="editor-title"
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="如：《XX》前 15 分钟体验实录：把 XXX 机制做成单手局的微创新"
+                placeholder={t('fieldTitlePlaceholder')}
                 className="w-full px-3 py-2 text-sm border border-slate-200 rounded-md focus:border-[#1D4ED8] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
               <label htmlFor="editor-soul-hook" className="block text-xs font-medium text-slate-700">
-                一句话灵魂诊断（Soul Hook）
+                {t('fieldSoulHook')}
               </label>
               <textarea
                 id="editor-soul-hook"
                 rows={2}
                 value={soulHook}
                 onChange={(e) => setSoulHook(e.target.value)}
-                placeholder="提炼该游戏最核心的差异化抓手或反套路设计..."
+                placeholder={t('fieldSoulHookPlaceholder')}
                 className="w-full px-3 py-2 text-sm border border-slate-200 rounded-md focus:border-[#1D4ED8] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
               <label htmlFor="editor-tags" className="block text-xs font-medium text-slate-700">
-                玩法机制标签（用逗号或空格分隔）
+                {t('fieldTags')}
               </label>
               <input
                 id="editor-tags"
                 type="text"
                 value={tagsText}
                 onChange={(e) => setTagsText(e.target.value)}
-                placeholder="如：搜打撤，混合变现，单手竖屏，低美术门槛"
+                placeholder={t('fieldTagsPlaceholder')}
                 className="w-full px-3 py-2 text-sm border border-slate-200 rounded-md focus:border-[#1D4ED8] focus:outline-none"
               />
             </div>
@@ -794,15 +807,15 @@ export function EditorialStudioView({
             {/* 4-Dimension Feasibility Score Editor */}
             <div className="space-y-3 pt-4 border-t border-slate-100">
               <h3 className="text-xs font-semibold text-slate-700">
-                中小团队可复用度评估矩阵（1–5 分制 + 一句话理由）
+                {t('fieldFeasibilityTitle')}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {(
                   [
-                    { key: 'art', label: '美术资产门槛' },
-                    { key: 'mechanic', label: '玩法原型复杂度' },
-                    { key: 'ua', label: '买量素材吸量度' },
-                    { key: 'depth', label: '长线数值深度' },
+                    { key: 'art', label: t('dimArt') },
+                    { key: 'mechanic', label: t('dimMechanic') },
+                    { key: 'ua', label: t('dimUa') },
+                    { key: 'depth', label: t('dimDepth') },
                   ] as const
                 ).map(({ key, label }) => (
                   <div key={key} className="p-3.5 border border-slate-200 rounded-md space-y-2">
@@ -825,10 +838,10 @@ export function EditorialStudioView({
                     />
                     <input
                       type="text"
-                      aria-label={`${label}评估理由`}
+                      aria-label={label}
                       value={scores[key].reason}
                       onChange={(e) => updateScore(key, 'reason', e.target.value)}
-                      placeholder={`一句话说明${label}...`}
+                      placeholder={t('fieldReasonPlaceholder', { label })}
                       className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded focus:border-[#1D4ED8] focus:outline-none"
                     />
                   </div>
@@ -840,7 +853,7 @@ export function EditorialStudioView({
             <div className="space-y-4 pt-4 border-t border-slate-100">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold text-slate-700">
-                  结构化拆解章节（存储为 sections_json，自动生成前台目录锚点）
+                  {t('fieldSectionsTitle')}
                 </h3>
                 <button
                   type="button"
@@ -849,7 +862,7 @@ export function EditorialStudioView({
                       ...prev,
                       {
                         key: `section_${Date.now().toString(36)}`,
-                        title: '补充分析模块',
+                        title: t('addSectionBtn'),
                         subtitle: '',
                         md: '',
                       },
@@ -858,7 +871,7 @@ export function EditorialStudioView({
                   className="inline-flex items-center gap-1 text-xs font-medium text-[#1D4ED8] hover:underline cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
-                  新增章节
+                  {t('addSectionBtn')}
                 </button>
               </div>
 
@@ -868,17 +881,17 @@ export function EditorialStudioView({
                     <span className="font-mono text-xs text-slate-400">0{idx + 1}.</span>
                     <input
                       type="text"
-                      aria-label={`第 ${idx + 1} 节标题`}
+                      aria-label={`${t('sectionTitlePlaceholder')} #${idx + 1}`}
                       value={sec.title}
                       onChange={(e) => updateSection(idx, 'title', e.target.value)}
-                      placeholder="章节标题"
+                      placeholder={t('sectionTitlePlaceholder')}
                       className="flex-1 px-2.5 py-1.5 text-sm font-medium border border-slate-200 rounded focus:border-[#1D4ED8] focus:outline-none"
                     />
                     {sections.length > 1 && (
                       <button
                         type="button"
                         onClick={() => setSections((prev) => prev.filter((_, i) => i !== idx))}
-                        aria-label={`删除第 ${idx + 1} 节`}
+                        aria-label={`${t('deleteBtn')} #${idx + 1}`}
                         className="p-1.5 text-slate-400 hover:text-[#BE123C] cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -887,18 +900,18 @@ export function EditorialStudioView({
                   </div>
                   <input
                     type="text"
-                    aria-label={`第 ${idx + 1} 节副标题`}
+                    aria-label={`${t('sectionSubtitlePlaceholder')} #${idx + 1}`}
                     value={sec.subtitle || ''}
                     onChange={(e) => updateSection(idx, 'subtitle', e.target.value)}
-                    placeholder="可选章节要点副标题"
+                    placeholder={t('sectionSubtitlePlaceholder')}
                     className="w-full px-2.5 py-1 text-xs text-slate-600 border border-slate-200 rounded focus:border-[#1D4ED8] focus:outline-none"
                   />
                   <textarea
                     rows={5}
-                    aria-label={`第 ${idx + 1} 节 Markdown 正文`}
+                    aria-label={`${t('sectionMdPlaceholder')} #${idx + 1}`}
                     value={sec.md}
                     onChange={(e) => updateSection(idx, 'md', e.target.value)}
-                    placeholder="支持 ### 子标题、- 要点列表与 **重点加粗**..."
+                    placeholder={t('sectionMdPlaceholder')}
                     className="w-full p-2.5 text-xs font-mono leading-relaxed border border-slate-200 rounded focus:border-[#1D4ED8] focus:outline-none"
                   />
                 </div>
@@ -912,7 +925,7 @@ export function EditorialStudioView({
                 onClick={() => handleSaveTeardown('DRAFT')}
                 className="px-4 py-2 text-sm font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 rounded-md cursor-pointer disabled:opacity-50"
               >
-                保存为草稿
+                {t('saveDraftBtn')}
               </button>
               <button
                 type="button"
@@ -920,7 +933,7 @@ export function EditorialStudioView({
                 onClick={() => handleSaveTeardown('PUBLISHED')}
                 className="px-5 py-2 text-sm font-medium bg-[#0F172A] text-white hover:bg-[#1E293B] rounded-md cursor-pointer disabled:opacity-50"
               >
-                {saving ? '保存中...' : '审核并发布至前台'}
+                {saving ? t('savingBtn') : t('savePublishBtn')}
               </button>
             </div>
           </section>
@@ -933,9 +946,9 @@ export function EditorialStudioView({
           {/* Manual Snapshot Upload & Rule-Engine Re-run */}
           <section className="lg:col-span-6 bg-white border border-slate-200 rounded-lg p-6 space-y-5">
             <div className="space-y-1">
-              <h2 className="text-base font-bold text-[#0F172A]">手动 CSV / JSON 榜单补录与重算通道</h2>
+              <h2 className="text-base font-bold text-[#0F172A]">{t('uploadTitle')}</h2>
               <p className="text-xs text-slate-500 leading-relaxed">
-                当定时采集发生异常（PARTIAL / FAILED）时，可在此上传原始快照。系统将先经过完整性校验（低于阈值自动拦截），通过后自动执行别名/后缀归并、日榜差量与黑马规则重算。
+                {t('uploadDesc')}
               </p>
             </div>
 
@@ -943,7 +956,7 @@ export function EditorialStudioView({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1">
                   <label htmlFor="upload-date" className="block text-xs font-medium text-slate-700">
-                    快照日期
+                    {t('uploadDateLabel')}
                   </label>
                   <input
                     id="upload-date"
@@ -955,7 +968,7 @@ export function EditorialStudioView({
                 </div>
                 <div className="space-y-1">
                   <label htmlFor="upload-board" className="block text-xs font-medium text-slate-700">
-                    目标榜单
+                    {t('uploadBoardLabel')}
                   </label>
                   <select
                     id="upload-board"
@@ -963,13 +976,13 @@ export function EditorialStudioView({
                     onChange={(e) => setUploadBoard(e.target.value as BoardType)}
                     className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md bg-white focus:border-[#1D4ED8] focus:outline-none"
                   >
-                    <option value="bestseller">畅销榜 (bestseller)</option>
-                    <option value="popular">人气榜 (popular)</option>
+                    <option value="bestseller">{t('boardBestseller')} (bestseller)</option>
+                    <option value="popular">{t('boardPopular')} (popular)</option>
                   </select>
                 </div>
                 <div className="space-y-1">
                   <label htmlFor="upload-threshold" className="block text-xs font-medium text-slate-700">
-                    最小完整性阈值
+                    {t('uploadThresholdLabel')}
                   </label>
                   <input
                     id="upload-threshold"
@@ -986,7 +999,7 @@ export function EditorialStudioView({
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label htmlFor="upload-payload" className="text-xs font-medium text-slate-700">
-                    快照报文（支持 CSV 或 JSON 数组）
+                    {t('uploadPayloadLabel')}
                   </label>
                   <div className="flex items-center gap-3 text-[11px]">
                     <button
@@ -994,14 +1007,14 @@ export function EditorialStudioView({
                       onClick={() => setUploadPayload(SAMPLE_CSV_GOOD)}
                       className="text-[#1D4ED8] hover:underline cursor-pointer"
                     >
-                      载入合规示例 CSV
+                      {t('loadGoodCsv')}
                     </button>
                     <button
                       type="button"
                       onClick={() => setUploadPayload(SAMPLE_CSV_PARTIAL)}
                       className="text-[#B45309] hover:underline cursor-pointer"
                     >
-                      载入残缺批次（测试拦截）
+                      {t('loadPartialCsv')}
                     </button>
                   </div>
                 </div>
@@ -1020,7 +1033,7 @@ export function EditorialStudioView({
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium bg-[#0F172A] text-white hover:bg-[#1E293B] disabled:opacity-50 rounded-md cursor-pointer"
               >
                 <FileUp className="w-4 h-4" />
-                {uploading ? '正在校验并重算规则引擎...' : '校验并提交补录快照'}
+                {uploading ? t('submittingUploadBtn') : t('submitUploadBtn')}
               </button>
             </form>
 
@@ -1037,16 +1050,16 @@ export function EditorialStudioView({
                 {uploadResult.details?.alias_merged &&
                   uploadResult.details.alias_merged.length > 0 && (
                     <p className="text-slate-700">
-                      自动归一化别名：
+                      {t('aliasPrefix')}
                       {uploadResult.details.alias_merged
                         .map((a) => `${a.raw} → ${a.canonical}`)
-                        .join('；')}
+                        .join('; ')}
                     </p>
                   )}
                 {uploadResult.details?.new_games_created &&
                   uploadResult.details.new_games_created.length > 0 && (
                     <p className="text-slate-700">
-                      识别新游实体并建档：{uploadResult.details.new_games_created.join('、')}
+                      + {uploadResult.details.new_games_created.join(', ')}
                     </p>
                   )}
               </div>
@@ -1057,10 +1070,10 @@ export function EditorialStudioView({
           <section className="lg:col-span-6 bg-white border border-slate-200 rounded-lg overflow-hidden">
             <div className="px-5 py-4 border-b border-slate-200">
               <h2 className="text-sm font-semibold text-[#0F172A]">
-                采集批次与健康度日志（crawl_runs Staging 审计）
+                {t('crawlRunsTitle')}
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                原始报文先落盘校验再写入正式表，保障线上日榜不断档、不脏写。
+                {t('crawlRunsDesc')}
               </p>
             </div>
 
@@ -1068,12 +1081,12 @@ export function EditorialStudioView({
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-slate-100 bg-slate-50/70 text-slate-500">
-                    <th className="py-2.5 px-3">日期</th>
-                    <th className="py-2.5 px-3">榜单</th>
-                    <th className="py-2.5 px-3">来源</th>
-                    <th className="py-2.5 px-3">状态</th>
-                    <th className="py-2.5 px-3 text-right">条数</th>
-                    <th className="py-2.5 px-3">校验说明</th>
+                    <th className="py-2.5 px-3">{t('colDate')}</th>
+                    <th className="py-2.5 px-3">{t('colBoard')}</th>
+                    <th className="py-2.5 px-3">{t('colSource')}</th>
+                    <th className="py-2.5 px-3">{t('colStatus')}</th>
+                    <th className="py-2.5 px-3 text-right">{t('colCount')}</th>
+                    <th className="py-2.5 px-3">{t('colLog')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -1083,10 +1096,14 @@ export function EditorialStudioView({
                         {run.run_date}
                       </td>
                       <td className="py-2.5 px-3 text-slate-700 whitespace-nowrap">
-                        {run.board_type === 'bestseller' ? '畅销榜' : '人气榜'}
+                        {run.board_type === 'bestseller'
+                          ? t('boardBestseller')
+                          : t('boardPopular')}
                       </td>
                       <td className="py-2.5 px-3 text-slate-500 whitespace-nowrap">
-                        {run.source_type === 'MANUAL_UPLOAD' ? '人工补录' : '自动采集'}
+                        {run.source_type === 'MANUAL_UPLOAD'
+                          ? t('sourceManual')
+                          : t('sourceAuto')}
                       </td>
                       <td className="py-2.5 px-3 font-mono font-semibold whitespace-nowrap">
                         <span
@@ -1105,7 +1122,7 @@ export function EditorialStudioView({
                         {run.item_count}
                       </td>
                       <td className="py-2.5 px-3 text-slate-500 max-w-[220px] truncate" title={run.error_log || ''}>
-                        {run.error_log || '校验通过'}
+                        {run.error_log || t('logPassed')}
                       </td>
                     </tr>
                   ))}

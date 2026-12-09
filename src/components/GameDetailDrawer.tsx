@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, PenLine, Plus, X } from 'lucide-react';
+import { useI18n } from '../context/I18nContext';
 import type { GameDetailResponse } from '../lib/types';
-import { formatMonetizationLabel } from './DailyRadarView';
 
 interface GameDetailDrawerProps {
   gameId: number | null;
@@ -18,6 +18,7 @@ export function GameDetailDrawer({
   onOpenReport,
   onStartTeardown,
 }: GameDetailDrawerProps) {
+  const { t, tGenre, tMonetization, tDivergence } = useI18n();
   const [detail, setDetail] = useState<GameDetailResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -64,7 +65,7 @@ export function GameDetailDrawer({
   const handleAddAlias = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!aliasInput.trim()) {
-      setAliasStatus('请输入需要绑定的马甲包或活动后缀名称。');
+      setAliasStatus(t('drawerAliasRequired'));
       return;
     }
     setAliasStatus(null);
@@ -78,15 +79,13 @@ export function GameDetailDrawer({
         }),
       });
       const json = await res.json();
-      if (!res.ok) throw new Error(json.error || '新增别名失败');
-      setDetail((prev) =>
-        prev ? { ...prev, aliases: [...prev.aliases, json] } : prev
-      );
+      if (!res.ok) throw new Error(json.error || 'Failed to add alias');
+      setDetail((prev) => (prev ? { ...prev, aliases: [...prev.aliases, json] } : prev));
       setAliasInput('');
       setAliasAppId('');
-      setAliasStatus('已成功写入实体别名映射表。');
+      setAliasStatus(t('drawerAliasSuccess'));
     } catch (err) {
-      setAliasStatus(err instanceof Error ? err.message : '新增别名失败');
+      setAliasStatus(err instanceof Error ? err.message : 'Failed to add alias');
     }
   };
 
@@ -135,14 +134,14 @@ export function GameDetailDrawer({
 
     return (
       <div className="space-y-3">
-        <div className="flex items-center justify-between text-xs text-slate-500">
-          <span>近 14 日双榜排名曲线（越靠上排名越高）</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span>{t('chart14dTitle')}</span>
           <div className="flex items-center gap-4">
             <span className="inline-flex items-center gap-1.5 text-[#1D4ED8] font-medium">
-              <span className="w-3 h-0.5 bg-[#1D4ED8] inline-block" /> 畅销榜
+              <span className="w-3 h-0.5 bg-[#1D4ED8] inline-block" /> {t('chartBestseller')}
             </span>
             <span className="inline-flex items-center gap-1.5 text-[#0F172A] font-medium">
-              <span className="w-3 h-0.5 bg-[#0F172A] border-b border-dashed inline-block" /> 人气榜
+              <span className="w-3 h-0.5 bg-[#0F172A] border-b border-dashed inline-block" /> {t('chartPopular')}
             </span>
           </div>
         </div>
@@ -150,7 +149,7 @@ export function GameDetailDrawer({
           viewBox={`0 0 ${width} ${height}`}
           className="w-full h-48 bg-slate-50/60 border border-slate-200 rounded-md"
           role="img"
-          aria-label={`${detail.game.canonical_name} 14日双榜排名曲线`}
+          aria-label={`${detail.game.canonical_name} ${t('chart14dTitle')}`}
         >
           {yTicks.map((tick) => {
             const y = yFor(tick);
@@ -164,13 +163,7 @@ export function GameDetailDrawer({
             );
           })}
 
-          <path
-            d={buildPath('bestseller_rank')}
-            fill="none"
-            stroke="#1D4ED8"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
+          <path d={buildPath('bestseller_rank')} fill="none" stroke="#1D4ED8" strokeWidth="2" strokeLinejoin="round" />
           <path
             d={buildPath('popular_rank')}
             fill="none"
@@ -183,32 +176,17 @@ export function GameDetailDrawer({
           {detail.history.map((h, i) => (
             <g key={h.snapshot_date}>
               {h.bestseller_rank !== null && (
-                <circle
-                  cx={xFor(i)}
-                  cy={yFor(h.bestseller_rank)}
-                  r="3"
-                  fill="#1D4ED8"
-                >
-                  <title>{`${h.snapshot_date} 畅销榜 #${h.bestseller_rank}`}</title>
+                <circle cx={xFor(i)} cy={yFor(h.bestseller_rank)} r="3" fill="#1D4ED8">
+                  <title>{`${h.snapshot_date} ${t('chartBestseller')} #${h.bestseller_rank}`}</title>
                 </circle>
               )}
               {h.popular_rank !== null && (
-                <circle
-                  cx={xFor(i)}
-                  cy={yFor(h.popular_rank)}
-                  r="3"
-                  fill="#0F172A"
-                >
-                  <title>{`${h.snapshot_date} 人气榜 #${h.popular_rank}`}</title>
+                <circle cx={xFor(i)} cy={yFor(h.popular_rank)} r="3" fill="#0F172A">
+                  <title>{`${h.snapshot_date} ${t('chartPopular')} #${h.popular_rank}`}</title>
                 </circle>
               )}
               {(i === 0 || i === detail.history.length - 1 || i === Math.floor(detail.history.length / 2)) && (
-                <text
-                  x={xFor(i)}
-                  y={height - 8}
-                  textAnchor="middle"
-                  className="fill-slate-400 text-[10px] font-mono"
-                >
+                <text x={xFor(i)} y={height - 8} textAnchor="middle" className="fill-slate-400 text-[10px] font-mono">
                   {h.snapshot_date.slice(5)}
                 </text>
               )}
@@ -229,14 +207,14 @@ export function GameDetailDrawer({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={detail ? `${detail.game.canonical_name} 实体情报档案` : '游戏实体档案'}
+        aria-label={detail ? `${detail.game.canonical_name} — ${t('drawerSubtitle')}` : t('drawerSubtitle')}
         className="w-full max-w-2xl bg-white h-full overflow-y-auto border-l border-slate-200 flex flex-col"
       >
         <div className="sticky top-0 z-10 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between gap-4">
           <div>
-            <p className="text-xs text-slate-500">游戏实体主档与历史曲线</p>
+            <p className="text-xs text-slate-500">{t('drawerSubtitle')}</p>
             <h2 className="text-xl font-bold text-[#0F172A]">
-              {detail?.game.canonical_name || '加载中...'}
+              {detail?.game.canonical_name || '...'}
             </h2>
           </div>
           <div className="flex items-center gap-2">
@@ -251,13 +229,13 @@ export function GameDetailDrawer({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#0F172A] text-white rounded-md hover:bg-[#1E293B] cursor-pointer whitespace-nowrap"
               >
                 <PenLine className="w-3.5 h-3.5" />
-                撰写拆解
+                {t('drawerWriteTeardown')}
               </button>
             )}
             <button
               type="button"
               onClick={onClose}
-              aria-label="关闭游戏档案抽屉"
+              aria-label={t('drawerClose')}
               className="p-2 rounded-md text-slate-500 hover:bg-slate-100 hover:text-[#0F172A] cursor-pointer"
             >
               <X className="w-5 h-5" />
@@ -277,47 +255,42 @@ export function GameDetailDrawer({
             </p>
           ) : detail ? (
             <>
-              {/* Entity Core Metadata */}
               <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-6 border-b border-slate-200 text-sm">
                 <div>
-                  <dt className="text-xs text-slate-500">发行主体</dt>
+                  <dt className="text-xs text-slate-500">{t('metaPublisher')}</dt>
                   <dd className="mt-1 font-medium text-[#0F172A]">{detail.game.publisher}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-slate-500">品类归属</dt>
-                  <dd className="mt-1 font-medium text-[#0F172A]">{detail.game.genre}</dd>
+                  <dt className="text-xs text-slate-500">{t('metaGenre')}</dt>
+                  <dd className="mt-1 font-medium text-[#0F172A]">{tGenre(detail.game.genre)}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-slate-500">变现模式（观测估算）</dt>
+                  <dt className="text-xs text-slate-500">{t('metaMonetization')}</dt>
                   <dd className="mt-1 font-medium text-[#0F172A]">
-                    {formatMonetizationLabel(detail.game.monetization_type)}
+                    {tMonetization(detail.game.monetization_type)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-slate-500">首次观测日期</dt>
+                  <dt className="text-xs text-slate-500">{t('metaFirstSeen')}</dt>
                   <dd className="mt-1 font-mono text-xs text-slate-700 tabular-nums">
                     {detail.game.first_seen_date}
                   </dd>
                 </div>
               </dl>
 
-              {/* 14-day Dual-Board Trajectory */}
               <section>{renderRankChart()}</section>
 
-              {/* Linked Teardowns & Reports */}
               <section className="space-y-3">
-                <h3 className="text-sm font-semibold text-[#0F172A]">关联机制拆解与周期报告</h3>
+                <h3 className="text-sm font-semibold text-[#0F172A]">{t('drawerLinkedTitle')}</h3>
                 {detail.teardowns.length === 0 && detail.reports.length === 0 ? (
-                  <p className="text-xs text-slate-500">
-                    尚未沉淀单品机制拆解。点击右上角「撰写拆解」可基于其榜单历史一键生成 v1.1 初稿。
-                  </p>
+                  <p className="text-xs text-slate-500">{t('drawerNoLinked')}</p>
                 ) : (
                   <div className="divide-y divide-slate-100 border border-slate-200 rounded-md">
                     {detail.teardowns.map((td) => (
                       <div key={td.id} className="p-4 flex items-start justify-between gap-4">
                         <div className="space-y-1">
                           <p className="text-xs text-[#1D4ED8] font-medium">
-                            {td.tier === 'DEEP_DIVE' ? 'L3 深度机制拆解' : 'L2 前15分钟微拆解'}
+                            {td.tier === 'DEEP_DIVE' ? t('tierL3') : t('tierL2')}
                             {td.published_at ? ` · ${td.published_at.slice(0, 10)}` : ''}
                           </p>
                           <button
@@ -338,7 +311,7 @@ export function GameDetailDrawer({
                             onClose();
                             onOpenTeardown(td.slug);
                           }}
-                          aria-label={`阅读拆解：${td.title}`}
+                          aria-label={td.title}
                           className="shrink-0 p-1.5 text-slate-400 hover:text-[#1D4ED8] cursor-pointer"
                         >
                           <ArrowUpRight className="w-4 h-4" />
@@ -348,7 +321,7 @@ export function GameDetailDrawer({
                     {detail.reports.map((rep) => (
                       <div key={rep.id} className="p-4 flex items-center justify-between gap-4 bg-slate-50/50">
                         <div>
-                          <p className="text-xs text-slate-500 font-mono">{rep.report_code} · 关联周期报告</p>
+                          <p className="text-xs text-slate-500 font-mono">{rep.report_code} · {t('navReports')}</p>
                           <button
                             type="button"
                             onClick={() => {
@@ -367,11 +340,10 @@ export function GameDetailDrawer({
                 )}
               </section>
 
-              {/* Anomaly Event Timeline */}
               <section className="space-y-3">
-                <h3 className="text-sm font-semibold text-[#0F172A]">异动与黑马规则触发记录</h3>
+                <h3 className="text-sm font-semibold text-[#0F172A]">{t('drawerEventsTitle')}</h3>
                 {detail.events.length === 0 ? (
-                  <p className="text-xs text-slate-500">近 14 日内走势平稳，未触发破冰/跃升/背离信号。</p>
+                  <p className="text-xs text-slate-500">{t('drawerNoEvents')}</p>
                 ) : (
                   <ul className="divide-y divide-slate-100 border border-slate-200 rounded-md text-xs">
                     {detail.events.slice(0, 8).map((ev) => (
@@ -380,7 +352,7 @@ export function GameDetailDrawer({
                           <span className="font-mono text-slate-500 tabular-nums">{ev.event_date}</span>
                           <span aria-hidden="true">·</span>
                           <span className="text-slate-700">
-                            {ev.board_type === 'bestseller' ? '畅销榜' : '人气榜'} #{ev.current_rank}
+                            {ev.board_type === 'bestseller' ? t('chartBestseller') : t('chartPopular')} #{ev.current_rank}
                           </span>
                         </div>
                         <span
@@ -392,9 +364,9 @@ export function GameDetailDrawer({
                                 : 'text-[#B45309]'
                           }`}
                         >
-                          {ev.event_type === 'NEW_ENTRY' && '新游破冰'}
-                          {ev.event_type === 'SURGE' && `黑马跃升 +${ev.rank_jump ?? 0}`}
-                          {ev.event_type === 'BOARD_DIVERGENCE' && ev.divergence_label}
+                          {ev.event_type === 'NEW_ENTRY' && t('kpiNewEntry')}
+                          {ev.event_type === 'SURGE' && `${t('kpiSurge')} +${ev.rank_jump ?? 0}`}
+                          {ev.event_type === 'BOARD_DIVERGENCE' && tDivergence(ev.divergence_label)}
                         </span>
                       </li>
                     ))}
@@ -402,44 +374,41 @@ export function GameDetailDrawer({
                 )}
               </section>
 
-              {/* Entity Alias Alignment (PRD §2.2.2) */}
               <section className="space-y-3 pt-4 border-t border-slate-200">
                 <div>
-                  <h3 className="text-sm font-semibold text-[#0F172A]">实体别名与马甲包对齐表</h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    用于归并活动后缀（如周年庆版、赛季版）与关联 AppID，防止老游戏改名误判为新游。
-                  </p>
+                  <h3 className="text-sm font-semibold text-[#0F172A]">{t('drawerAliasTitle')}</h3>
+                  <p className="text-xs text-slate-500 mt-0.5">{t('drawerAliasDesc')}</p>
                 </div>
                 <div className="divide-y divide-slate-100 border border-slate-200 rounded-md text-xs">
                   {detail.aliases.map((al) => (
                     <div key={al.id} className="px-3.5 py-2 flex items-center justify-between gap-2">
                       <span className="text-slate-800 font-medium">{al.alias_name}</span>
-                      <span className="font-mono text-slate-400">{al.source_app_id || '无 AppID'}</span>
+                      <span className="font-mono text-slate-400">{al.source_app_id || t('drawerNoAppId')}</span>
                     </div>
                   ))}
                 </div>
 
                 <form onSubmit={handleAddAlias} className="flex flex-wrap items-center gap-2 pt-1">
                   <label htmlFor="alias-name-input" className="sr-only">
-                    新增别名
+                    {t('drawerAliasPlaceholder')}
                   </label>
                   <input
                     id="alias-name-input"
                     type="text"
                     value={aliasInput}
                     onChange={(e) => setAliasInput(e.target.value)}
-                    placeholder="添加马甲名或活动后缀名..."
+                    placeholder={t('drawerAliasPlaceholder')}
                     className="flex-1 min-w-[180px] px-3 py-1.5 text-xs border border-slate-200 rounded-md focus:border-[#1D4ED8] focus:outline-none"
                   />
                   <label htmlFor="alias-appid-input" className="sr-only">
-                    可选微信 AppID
+                    {t('drawerAppIdPlaceholder')}
                   </label>
                   <input
                     id="alias-appid-input"
                     type="text"
                     value={aliasAppId}
                     onChange={(e) => setAliasAppId(e.target.value)}
-                    placeholder="可选 AppID"
+                    placeholder={t('drawerAppIdPlaceholder')}
                     className="w-32 px-3 py-1.5 text-xs font-mono border border-slate-200 rounded-md focus:border-[#1D4ED8] focus:outline-none"
                   />
                   <button
@@ -447,7 +416,7 @@ export function GameDetailDrawer({
                     className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium bg-slate-100 text-[#0F172A] hover:bg-slate-200 rounded-md cursor-pointer whitespace-nowrap"
                   >
                     <Plus className="w-3.5 h-3.5" />
-                    归并别名
+                    {t('drawerAliasSubmit')}
                   </button>
                 </form>
                 {aliasStatus && <p className="text-xs text-slate-600">{aliasStatus}</p>}
