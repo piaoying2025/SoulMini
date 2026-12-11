@@ -51,7 +51,7 @@ export function DailyRadarView({
     if (selectedDate) params.set('date', selectedDate);
     if (query.trim()) params.set('q', query.trim());
 
-    fetch(`/api/radar?${params.toString()}`, { signal: controller.signal })
+    fetch(`/api-soulmini/radar?${params.toString()}`, { signal: controller.signal })
       .then(async (res) => {
         const json = await res.json();
         if (!res.ok) throw new Error(json.error || 'Failed to load daily radar');
@@ -74,7 +74,7 @@ export function DailyRadarView({
     setAiRefreshing(true);
     setAiError(null);
     try {
-      const res = await fetch('/api/radar/brief', {
+      const res = await fetch('/api-soulmini/radar/brief', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ snapshot_date: data.snapshot_date, locale }),

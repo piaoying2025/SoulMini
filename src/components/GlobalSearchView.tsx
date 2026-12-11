@@ -43,8 +43,8 @@ export function GlobalSearchView({ onOpenGame, onOpenTeardown }: GlobalSearchVie
     if (query.trim()) tParams.set('q', query.trim());
 
     Promise.all([
-      fetch(`/api/games?${gParams.toString()}`, { signal: controller.signal }).then((r) => r.json()),
-      fetch(`/api/teardowns?${tParams.toString()}`, { signal: controller.signal }).then((r) => r.json()),
+      fetch(`/api-soulmini/games?${gParams.toString()}`, { signal: controller.signal }).then((r) => r.json()),
+      fetch(`/api-soulmini/teardowns?${tParams.toString()}`, { signal: controller.signal }).then((r) => r.json()),
     ])
       .then(([gJson, tJson]) => {
         setGames((gJson.games ?? []) as SearchGameRow[]);

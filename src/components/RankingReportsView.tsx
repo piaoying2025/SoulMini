@@ -64,7 +64,7 @@ export function RankingReportsView({
     const params = new URLSearchParams();
     if (periodFilter !== 'ALL') params.set('period_type', periodFilter);
 
-    fetch(`/api/reports?${params.toString()}`, { signal: controller.signal })
+    fetch(`/api-soulmini/reports?${params.toString()}`, { signal: controller.signal })
       .then(async (res) => {
         const json = await res.json();
         if (!res.ok) throw new Error(json.error || 'Failed to load reports');
@@ -98,7 +98,7 @@ export function RankingReportsView({
 
     const controller = new AbortController();
     fetch(
-      `/api/reports/${encodeURIComponent(activeReport.report_code)}/translation?locale=${encodeURIComponent(locale)}`,
+      `/api-soulmini/reports/${encodeURIComponent(activeReport.report_code)}/translation?locale=${encodeURIComponent(locale)}`,
       { signal: controller.signal }
     )
       .then((res) => (res.ok ? res.json() : null))
@@ -121,7 +121,7 @@ export function RankingReportsView({
     setTranslating(true);
     setTranslateError(null);
     try {
-      const res = await fetch(`/api/reports/${encodeURIComponent(activeReport.report_code)}/translate`, {
+      const res = await fetch(`/api-soulmini/reports/${encodeURIComponent(activeReport.report_code)}/translate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ locale }),

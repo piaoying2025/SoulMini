@@ -150,9 +150,9 @@ export function EditorialStudioView({
     setLoading(true);
     try {
       const [gRes, tRes, iRes] = await Promise.all([
-        fetch('/api/games').then((r) => r.json()),
-        fetch('/api/teardowns?status=ALL').then((r) => r.json()),
-        fetch('/api/ingestion/runs').then((r) => r.json()),
+        fetch('/api-soulmini/games').then((r) => r.json()),
+        fetch('/api-soulmini/teardowns?status=ALL').then((r) => r.json()),
+        fetch('/api-soulmini/ingestion/runs').then((r) => r.json()),
       ]);
       const gameList = (gRes.games ?? []) as GameOption[];
       setGames(gameList);
@@ -238,7 +238,7 @@ export function EditorialStudioView({
     setAiDrafting(true);
     setEditorMessage(null);
     try {
-      const res = await fetch('/api/ai/teardown-draft', {
+      const res = await fetch('/api-soulmini/ai/teardown-draft', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -301,7 +301,7 @@ export function EditorialStudioView({
         .map((t) => t.trim())
         .filter(Boolean);
 
-      const endpoint = editId ? `/api/teardowns/${editId}` : '/api/teardowns';
+      const endpoint = editId ? `/api-soulmini/teardowns/${editId}` : '/api-soulmini/teardowns';
       const method = editId ? 'PUT' : 'POST';
 
       const res = await fetch(endpoint, {
@@ -342,7 +342,7 @@ export function EditorialStudioView({
 
   const handleTogglePublish = async (art: TeardownArticle) => {
     const nextStatus = art.status === 'PUBLISHED' ? 'DRAFT' : 'PUBLISHED';
-    const res = await fetch(`/api/teardowns/${art.id}`, {
+    const res = await fetch(`/api-soulmini/teardowns/${art.id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status: nextStatus }),
@@ -351,7 +351,7 @@ export function EditorialStudioView({
   };
 
   const handleDeleteArticle = async (art: TeardownArticle) => {
-    const res = await fetch(`/api/teardowns/${art.id}`, { method: 'DELETE' });
+    const res = await fetch(`/api-soulmini/teardowns/${art.id}`, { method: 'DELETE' });
     if (res.ok) {
       if (editId === art.id) resetEditor();
       await fetchAllData();
@@ -359,7 +359,7 @@ export function EditorialStudioView({
   };
 
   const handleDismissCandidate = async (eventId: number) => {
-    const res = await fetch(`/api/ingestion/candidates/${eventId}/dismiss`, { method: 'POST' });
+    const res = await fetch(`/api-soulmini/ingestion/candidates/${eventId}/dismiss`, { method: 'POST' });
     if (res.ok) {
       setCandidates((prev) => prev.filter((c) => c.id !== eventId));
     }
@@ -375,7 +375,7 @@ export function EditorialStudioView({
 
     setUploading(true);
     try {
-      const res = await fetch('/api/ingestion/upload', {
+      const res = await fetch('/api-soulmini/ingestion/upload', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

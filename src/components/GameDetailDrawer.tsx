@@ -34,7 +34,7 @@ export function GameDetailDrawer({
     setError(null);
     setAliasStatus(null);
 
-    fetch(`/api/games/${gameId}`, { signal: controller.signal })
+    fetch(`/api-soulmini/games/${gameId}`, { signal: controller.signal })
       .then(async (res) => {
         const json = await res.json();
         if (!res.ok) throw new Error(json.error || '加载游戏档案失败');
@@ -68,7 +68,7 @@ export function GameDetailDrawer({
     }
     setAliasStatus(null);
     try {
-      const res = await fetch(`/api/games/${gameId}/aliases`, {
+      const res = await fetch(`/api-soulmini/games/${gameId}/aliases`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

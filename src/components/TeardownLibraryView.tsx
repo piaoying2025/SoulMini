@@ -49,7 +49,7 @@ export function TeardownLibraryView({
     if (selectedTag !== 'ALL') params.set('tag', selectedTag);
     if (query.trim()) params.set('q', query.trim());
 
-    fetch(`/api/teardowns?${params.toString()}`, { signal: controller.signal })
+    fetch(`/api-soulmini/teardowns?${params.toString()}`, { signal: controller.signal })
       .then(async (res) => {
         const json = await res.json();
         if (!res.ok) throw new Error(json.error || '加载拆解库失败');

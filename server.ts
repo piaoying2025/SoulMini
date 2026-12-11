@@ -55,7 +55,7 @@ async function startServer() {
   // =========================================================================
   // 1. DAILY RADAR API
   // =========================================================================
-  app.get('/api/radar', (req, res) => {
+  app.get('/api-soulmini/radar', (req, res) => {
     try {
       const boardType: BoardType = req.query.board_type === 'popular' ? 'popular' : 'bestseller';
       const genre = typeof req.query.genre === 'string' ? req.query.genre.trim() : '';
@@ -246,12 +246,12 @@ async function startServer() {
         },
       });
     } catch (error) {
-      console.error('GET /api/radar failed:', error);
+      console.error('GET /api-soulmini/radar failed:', error);
       res.status(500).json({ error: '读取每日榜单数据失败，请稍后重试。' });
     }
   });
 
-  app.post('/api/radar/brief', async (req, res) => {
+  app.post('/api-soulmini/radar/brief', async (req, res) => {
     try {
       const snapshotDate =
         typeof req.body?.snapshot_date === 'string' && req.body.snapshot_date.trim()
@@ -324,7 +324,7 @@ async function startServer() {
         updated_at: now,
       });
     } catch (error) {
-      console.error('POST /api/radar/brief failed:', error);
+      console.error('POST /api-soulmini/radar/brief failed:', error);
       const message = error instanceof Error ? error.message : 'AI 快评生成失败。';
       res.status(502).json({ error: message });
     }
@@ -333,7 +333,7 @@ async function startServer() {
   // =========================================================================
   // 2. GAME ENTITY & GLOBAL SEARCH API
   // =========================================================================
-  app.get('/api/games', (req, res) => {
+  app.get('/api-soulmini/games', (req, res) => {
     try {
       const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
       const genre = typeof req.query.genre === 'string' ? req.query.genre.trim() : '';
@@ -400,12 +400,12 @@ async function startServer() {
 
       res.json({ latest_date: latestDate, games: enriched });
     } catch (error) {
-      console.error('GET /api/games failed:', error);
+      console.error('GET /api-soulmini/games failed:', error);
       res.status(500).json({ error: '检索游戏档案失败。' });
     }
   });
 
-  app.get('/api/games/:id', (req, res) => {
+  app.get('/api-soulmini/games/:id', (req, res) => {
     try {
       const gameId = Number(req.params.id);
       if (!Number.isInteger(gameId) || gameId <= 0) {
@@ -523,12 +523,12 @@ async function startServer() {
         reports,
       });
     } catch (error) {
-      console.error('GET /api/games/:id failed:', error);
+      console.error('GET /api-soulmini/games/:id failed:', error);
       res.status(500).json({ error: '读取游戏详情失败。' });
     }
   });
 
-  app.post('/api/games/:id/aliases', (req, res) => {
+  app.post('/api-soulmini/games/:id/aliases', (req, res) => {
     try {
       const gameId = Number(req.params.id);
       const aliasName = typeof req.body?.alias_name === 'string' ? req.body.alias_name.trim() : '';
@@ -565,7 +565,7 @@ async function startServer() {
   // =========================================================================
   // 3. DEVELOPER TEARDOWN LIBRARY & EDITORIAL CRUD API
   // =========================================================================
-  app.get('/api/teardowns', (req, res) => {
+  app.get('/api-soulmini/teardowns', (req, res) => {
     try {
       const tier = typeof req.query.tier === 'string' ? req.query.tier.trim() : '';
       const status = typeof req.query.status === 'string' ? req.query.status.trim() : 'PUBLISHED';
@@ -628,12 +628,12 @@ async function startServer() {
 
       res.json({ teardowns: articles });
     } catch (error) {
-      console.error('GET /api/teardowns failed:', error);
+      console.error('GET /api-soulmini/teardowns failed:', error);
       res.status(500).json({ error: '读取机制拆解列表失败。' });
     }
   });
 
-  app.get('/api/teardowns/:slug', (req, res) => {
+  app.get('/api-soulmini/teardowns/:slug', (req, res) => {
     try {
       const slug = req.params.slug;
       const row = db
@@ -674,12 +674,12 @@ async function startServer() {
         updated_at: String(row.updated_at),
       });
     } catch (error) {
-      console.error('GET /api/teardowns/:slug failed:', error);
+      console.error('GET /api-soulmini/teardowns/:slug failed:', error);
       res.status(500).json({ error: '读取拆解详情失败。' });
     }
   });
 
-  app.post('/api/teardowns', (req, res) => {
+  app.post('/api-soulmini/teardowns', (req, res) => {
     try {
       const { game_id, tier, title, soul_hook, feasibility_scores, sections_json, tags, status } =
         req.body ?? {};
@@ -736,12 +736,12 @@ async function startServer() {
         tags: safeJsonParse<string[]>(String(created.tags), []),
       });
     } catch (error) {
-      console.error('POST /api/teardowns failed:', error);
+      console.error('POST /api-soulmini/teardowns failed:', error);
       res.status(500).json({ error: '保存拆解文章失败。' });
     }
   });
 
-  app.put('/api/teardowns/:id', (req, res) => {
+  app.put('/api-soulmini/teardowns/:id', (req, res) => {
     try {
       const id = Number(req.params.id);
       if (!Number.isInteger(id) || id <= 0) {
@@ -795,12 +795,12 @@ async function startServer() {
         tags: safeJsonParse<string[]>(String(updated.tags), []),
       });
     } catch (error) {
-      console.error('PUT /api/teardowns/:id failed:', error);
+      console.error('PUT /api-soulmini/teardowns/:id failed:', error);
       res.status(500).json({ error: '更新文章失败。' });
     }
   });
 
-  app.delete('/api/teardowns/:id', (req, res) => {
+  app.delete('/api-soulmini/teardowns/:id', (req, res) => {
     try {
       const id = Number(req.params.id);
       if (!Number.isInteger(id) || id <= 0) {
@@ -810,7 +810,7 @@ async function startServer() {
       if (info.changes === 0) return res.status(404).json({ error: '文章不存在。' });
       res.json({ deleted: true, id });
     } catch (error) {
-      console.error('DELETE /api/teardowns/:id failed:', error);
+      console.error('DELETE /api-soulmini/teardowns/:id failed:', error);
       res.status(500).json({ error: '删除文章失败。' });
     }
   });
@@ -818,7 +818,7 @@ async function startServer() {
   // =========================================================================
   // 4. AI EDITORIAL DRAFT ASSISTANT API
   // =========================================================================
-  app.post('/api/ai/teardown-draft', async (req, res) => {
+  app.post('/api-soulmini/ai/teardown-draft', async (req, res) => {
     try {
       const gameId = Number(req.body?.game_id);
       const tier: TeardownTier = req.body?.tier === 'DEEP_DIVE' ? 'DEEP_DIVE' : 'MICRO_15MIN';
@@ -875,7 +875,7 @@ async function startServer() {
 
       res.json(draft);
     } catch (error) {
-      console.error('POST /api/ai/teardown-draft failed:', error);
+      console.error('POST /api-soulmini/ai/teardown-draft failed:', error);
       const message = error instanceof Error ? error.message : 'AI 初稿生成失败。';
       res.status(502).json({ error: message });
     }
@@ -884,7 +884,7 @@ async function startServer() {
   // =========================================================================
   // 5. PERIODIC RANKING REPORTS API
   // =========================================================================
-  app.get('/api/reports', (req, res) => {
+  app.get('/api-soulmini/reports', (req, res) => {
     try {
       const periodType = typeof req.query.period_type === 'string' ? req.query.period_type.trim() : '';
       const rows = db
@@ -936,7 +936,7 @@ async function startServer() {
 
       res.json({ reports });
     } catch (error) {
-      console.error('GET /api/reports failed:', error);
+      console.error('GET /api-soulmini/reports failed:', error);
       res.status(500).json({ error: '读取周期分析报告失败。' });
     }
   });
@@ -944,7 +944,7 @@ async function startServer() {
   // =========================================================================
   // 6. INGESTION HEALTH, CANDIDATE POOL & MANUAL CSV/JSON UPLOAD API
   // =========================================================================
-  app.get('/api/ingestion/runs', (_req, res) => {
+  app.get('/api-soulmini/ingestion/runs', (_req, res) => {
     try {
       const runs = db
         .prepare(
@@ -974,12 +974,12 @@ async function startServer() {
 
       res.json({ runs, candidates });
     } catch (error) {
-      console.error('GET /api/ingestion/runs failed:', error);
+      console.error('GET /api-soulmini/ingestion/runs failed:', error);
       res.status(500).json({ error: '读取采集监控与黑马选题池失败。' });
     }
   });
 
-  app.post('/api/ingestion/candidates/:eventId/dismiss', (req, res) => {
+  app.post('/api-soulmini/ingestion/candidates/:eventId/dismiss', (req, res) => {
     try {
       const eventId = Number(req.params.eventId);
       if (!Number.isInteger(eventId) || eventId <= 0) {
@@ -993,7 +993,7 @@ async function startServer() {
     }
   });
 
-  app.post('/api/ingestion/upload', (req, res) => {
+  app.post('/api-soulmini/ingestion/upload', (req, res) => {
     try {
       const snapshotDate =
         typeof req.body?.snapshot_date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(req.body.snapshot_date)
@@ -1356,7 +1356,7 @@ async function startServer() {
 
       res.status(201).json(txResult);
     } catch (error) {
-      console.error('POST /api/ingestion/upload failed:', error);
+      console.error('POST /api-soulmini/ingestion/upload failed:', error);
       res.status(500).json({ error: '手动补录解析与入库失败。' });
     }
   });

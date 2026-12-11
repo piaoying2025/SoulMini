@@ -2,8 +2,8 @@ import type { LocaleDictionary } from './i18n-types';
 
 export const TIER1_DICTIONARIES: Record<'zh-CN' | 'zh-TW' | 'en' | 'ja' | 'ko', LocaleDictionary> = {
   'zh-CN': {
-    brandName: '直击灵魂的小游戏',
-    pageTitle: '直击灵魂的小游戏 — 微信小游戏开发者情报站与机制拆解库',
+    brandName: '魂游小游戏情报局',
+    pageTitle: '魂游小游戏情报局 — 微信小游戏开发者情报站与机制拆解库',
     navRadar: '今日雷达',
     navTeardowns: '机制拆解',
     navReports: '双榜报告',
@@ -14,7 +14,7 @@ export const TIER1_DICTIONARIES: Record<'zh-CN' | 'zh-TW' | 'en' | 'ja' | 'ko', 
     langTier2: '更多语种',
     openMenu: '打开导航菜单',
     closeMenu: '关闭导航菜单',
-    footerDisclaimer: '直击灵魂的小游戏 · 面向微信小游戏开发者的情报站与机制拆解库 · 非官方公开之变现推断均标注为「观测估算」',
+    footerDisclaimer: '魂游小游戏情报局 · 面向微信小游戏开发者的情报站与机制拆解库 · 非官方公开之变现推断均标注为「观测估算」',
 
     radarEyebrow: '每日日榜异动雷达 · 畅销与人气双榜交叉 · 严格基于事实快照',
     radarTitle: '今日微信小游戏榜单异动与黑马雷达',
@@ -294,8 +294,8 @@ export const TIER1_DICTIONARIES: Record<'zh-CN' | 'zh-TW' | 'en' | 'ja' | 'ko', 
   },
 
   'zh-TW': {
-    brandName: '直擊靈魂的小遊戲',
-    pageTitle: '直擊靈魂的小遊戲 — 微信小遊戲開發者情報站與機制拆解庫',
+    brandName: '魂遊小遊戲情報局',
+    pageTitle: '魂遊小遊戲情報局 — 微信小遊戲開發者情報站與機制拆解庫',
     navRadar: '今日雷達',
     navTeardowns: '機制拆解',
     navReports: '雙榜報告',
@@ -306,7 +306,7 @@ export const TIER1_DICTIONARIES: Record<'zh-CN' | 'zh-TW' | 'en' | 'ja' | 'ko', 
     langTier2: '更多語種',
     openMenu: '開啟導覽選單',
     closeMenu: '關閉導覽選單',
-    footerDisclaimer: '直擊靈魂的小遊戲 · 面向微信小遊戲開發者的情報站與機制拆解庫 · 非官方公開之變現推斷均標註為「觀測估算」',
+    footerDisclaimer: '魂遊小遊戲情報局 · 面向微信小遊戲開發者的情報站與機制拆解庫 · 非官方公開之變現推斷均標註為「觀測估算」',
 
     radarEyebrow: '每日日榜異動雷達 · 暢銷與人氣雙榜交叉 · 嚴格基於事實快照',
     radarTitle: '今日微信小遊戲榜單異動與黑馬雷達',

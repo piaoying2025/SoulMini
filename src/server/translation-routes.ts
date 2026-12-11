@@ -19,7 +19,7 @@ function safeJson<T>(raw: string | null | undefined, fallback: T): T {
 }
 
 export function registerTranslationRoutes(app: Express, db: Database.Database): void {
-  app.get('/api/teardowns/:slug/translation', (req, res) => {
+  app.get('/api-soulmini/teardowns/:slug/translation', (req, res) => {
     try {
       const slug = req.params.slug;
       const locale = resolveLocale(typeof req.query.locale === 'string' ? req.query.locale : 'zh-CN');
@@ -44,12 +44,12 @@ export function registerTranslationRoutes(app: Express, db: Database.Database): 
         updated_at: row.updated_at,
       });
     } catch (error) {
-      console.error('GET /api/teardowns/:slug/translation failed:', error);
+      console.error('GET /api-soulmini/teardowns/:slug/translation failed:', error);
       res.status(500).json({ error: 'Failed to read cached translation.' });
     }
   });
 
-  app.post('/api/teardowns/:slug/translate', async (req, res) => {
+  app.post('/api-soulmini/teardowns/:slug/translate', async (req, res) => {
     try {
       const slug = req.params.slug;
       const locale = resolveLocale(typeof req.body?.locale === 'string' ? req.body.locale : 'en');
@@ -107,12 +107,12 @@ export function registerTranslationRoutes(app: Express, db: Database.Database): 
 
       res.json({ cached: false, locale, translation, generated_by: 'GEMINI_AI', updated_at: now });
     } catch (error) {
-      console.error('POST /api/teardowns/:slug/translate failed:', error);
+      console.error('POST /api-soulmini/teardowns/:slug/translate failed:', error);
       res.status(502).json({ error: error instanceof Error ? error.message : 'AI translation failed.' });
     }
   });
 
-  app.get('/api/reports/:code/translation', (req, res) => {
+  app.get('/api-soulmini/reports/:code/translation', (req, res) => {
     try {
       const code = req.params.code;
       const locale = resolveLocale(typeof req.query.locale === 'string' ? req.query.locale : 'zh-CN');
@@ -136,12 +136,12 @@ export function registerTranslationRoutes(app: Express, db: Database.Database): 
         updated_at: row.updated_at,
       });
     } catch (error) {
-      console.error('GET /api/reports/:code/translation failed:', error);
+      console.error('GET /api-soulmini/reports/:code/translation failed:', error);
       res.status(500).json({ error: 'Failed to read cached report translation.' });
     }
   });
 
-  app.post('/api/reports/:code/translate', async (req, res) => {
+  app.post('/api-soulmini/reports/:code/translate', async (req, res) => {
     try {
       const code = req.params.code;
       const locale = resolveLocale(typeof req.body?.locale === 'string' ? req.body.locale : 'en');
@@ -190,7 +190,7 @@ export function registerTranslationRoutes(app: Express, db: Database.Database): 
 
       res.json({ cached: false, locale, translation, generated_by: 'GEMINI_AI', updated_at: now });
     } catch (error) {
-      console.error('POST /api/reports/:code/translate failed:', error);
+      console.error('POST /api-soulmini/reports/:code/translate failed:', error);
       res.status(502).json({ error: error instanceof Error ? error.message : 'AI report translation failed.' });
     }
   });

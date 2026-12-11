@@ -44,7 +44,7 @@ export function TeardownReaderView({
     setError(null);
     setCollapsedKeys({});
 
-    fetch(`/api/teardowns/${encodeURIComponent(slug)}`, { signal: controller.signal })
+    fetch(`/api-soulmini/teardowns/${encodeURIComponent(slug)}`, { signal: controller.signal })
       .then(async (res) => {
         const json = await res.json();
         if (!res.ok) throw new Error(json.error || 'Failed to load teardown');
@@ -67,7 +67,7 @@ export function TeardownReaderView({
     if (locale === 'zh-CN' || !slug) return;
 
     const controller = new AbortController();
-    fetch(`/api/teardowns/${encodeURIComponent(slug)}/translation?locale=${encodeURIComponent(locale)}`, {
+    fetch(`/api-soulmini/teardowns/${encodeURIComponent(slug)}/translation?locale=${encodeURIComponent(locale)}`, {
       signal: controller.signal,
     })
       .then((res) => (res.ok ? res.json() : null))
@@ -90,7 +90,7 @@ export function TeardownReaderView({
     setTranslating(true);
     setTranslateError(null);
     try {
-      const res = await fetch(`/api/teardowns/${encodeURIComponent(article.slug)}/translate`, {
+      const res = await fetch(`/api-soulmini/teardowns/${encodeURIComponent(article.slug)}/translate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ locale }),
