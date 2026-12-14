@@ -180,6 +180,16 @@ export default function App() {
             </button>
           </div>
         </div>
+        <div className="border-t border-slate-100 py-3 px-4 text-center text-xs text-slate-400">
+          <a
+            href="https://beian.miit.gov.cn/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-slate-600 transition-colors"
+          >
+            鄂ICP备2026064089号-3
+          </a>
+        </div>
       </footer>
 
       <GameDetailDrawer
