@@ -20,6 +20,7 @@ import {
 } from './src/lib/rules';
 import type { BoardType, ReportPeriodType, TeardownTier } from './src/lib/types';
 import { generateRadarBriefWithAI, generateTeardownDraftWithAI } from './src/server/ai';
+import { registerReportRoutes } from './src/server/report-routes';
 import { registerTranslationRoutes } from './src/server/translation-routes';
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -884,62 +885,7 @@ async function startServer() {
   // =========================================================================
   // 5. PERIODIC RANKING REPORTS API
   // =========================================================================
-  app.get('/api-soulmini/reports', (req, res) => {
-    try {
-      const periodType = typeof req.query.period_type === 'string' ? req.query.period_type.trim() : '';
-      const rows = db
-        .prepare(
-          `SELECT * FROM ranking_reports WHERE status = 'PUBLISHED' ORDER BY published_at DESC`
-        )
-        .all() as Array<Record<string, unknown>>;
-
-      const allTeardowns = db
-        .prepare(
-          `SELECT ta.id, ta.slug, ta.title, ta.tier, ta.soul_hook, g.canonical_name as game_name, g.genre as game_genre
-           FROM teardown_articles ta JOIN games g ON g.id = ta.game_id`
-        )
-        .all() as Array<{
-        id: number;
-        slug: string;
-        title: string;
-        tier: TeardownTier;
-        soul_hook: string;
-        game_name: string;
-        game_genre: string;
-      }>;
-      const tdMap = new Map(allTeardowns.map((t) => [t.id, t]));
-
-      let reports = rows.map((row) => {
-        const relatedIds = safeJsonParse<number[]>(String(row.related_teardown_ids), []);
-        return {
-          id: Number(row.id),
-          report_code: String(row.report_code),
-          period_type: String(row.period_type) as ReportPeriodType,
-          title: String(row.title),
-          summary: String(row.summary ?? ''),
-          metrics_json: safeJsonParse(String(row.metrics_json), {}),
-          related_teardown_ids: relatedIds,
-          related_teardowns: relatedIds
-            .map((id) => tdMap.get(id))
-            .filter((x): x is NonNullable<typeof x> => Boolean(x)),
-          body_md: String(row.body_md),
-          status: String(row.status),
-          published_at: row.published_at ? String(row.published_at) : null,
-          created_at: String(row.created_at),
-          updated_at: String(row.updated_at),
-        };
-      });
-
-      if (periodType && periodType !== 'ALL') {
-        reports = reports.filter((r) => r.period_type === periodType);
-      }
-
-      res.json({ reports });
-    } catch (error) {
-      console.error('GET /api-soulmini/reports failed:', error);
-      res.status(500).json({ error: '读取周期分析报告失败。' });
-    }
-  });
+  registerReportRoutes(app, db);
 
   // =========================================================================
   // 6. INGESTION HEALTH, CANDIDATE POOL & MANUAL CSV/JSON UPLOAD API
