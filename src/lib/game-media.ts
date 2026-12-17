@@ -10,6 +10,11 @@ import xundaoOfficialImg from '../assets/images/screenshot_xundao_official.jpg';
 import protectSunflowerOfficialImg from '../assets/images/screenshot_protect_sunflower_official.jpg';
 import minionBrawlOfficialImg from '../assets/images/screenshot_minion_brawl_official.jpg';
 import slackingCultivatorOfficialImg from '../assets/images/screenshot_slacking_cultivator_official.jpg';
+import swordsmanRefImg from '../assets/images/screenshot_swordsman_ref.jpg';
+import screwBattleRefImg from '../assets/images/screenshot_screw_battle_ref.jpg';
+import rhythmDungeonRefImg from '../assets/images/screenshot_rhythm_dungeon_ref.jpg';
+import paperBrideRefImg from '../assets/images/screenshot_paper_bride_ref.jpg';
+import alloyBreakoutRefImg from '../assets/images/screenshot_alloy_breakout_ref.jpg';
 import type { LocaleCode } from './i18n-types';
 import type { RankingReport } from './types';
 
@@ -425,36 +430,51 @@ export const GAME_VISUAL_ASSETS: GameVisualAsset[] = [
     key: 'screw_battle',
     gameName: '打螺丝大作战',
     slugs: ['screw-battle-micro-15m'],
+    imageUrl: screwBattleRefImg,
     schematicKind: 'screw_puzzle',
     accentColor: '#B45309',
     caption: {
-      zh: '机制结构图解：多层亚克力板物理重力坠落 × 顶部颜色收纳盒',
-      en: 'Gameplay schematic: Multi-layer acrylic plate gravity drop paired with color-matched screw boxes.',
-      ja: 'ゲーム構造図解：多層アクリル板の物理落下×上部カラーボックス収納。',
+      zh: '同类拧螺丝小游戏实机参考（原作/同类玩法参考）：多孔木板表面通过十字金属螺丝固定多层彩色交叉板条，需按压叠顺序依次拧下螺丝使板条脱落。',
+      en: 'Similar unscrew puzzle gameplay reference: Phillips-head screws pin multi-layer colored wooden bars onto a perforated board; removing screws in overlap order drops the bars.',
+      ja: '同類ネジ外しミニゲーム実機参考（原作/同類システム参考）：穴あき木板に十字ネジで多層のカラー板が固定され、重なり順に外して落下させる。',
     },
     subcaption: {
-      zh: '架构示意 · 2D 物理拆解消除与卡槽 IAA 变现闭环',
-      en: 'Architecture Schematic · 2D Physics Unscrew & Slot IAA Loop',
+      zh: '同类拧螺丝小游戏实机参考（原作/同类玩法参考）· 图源：TapTap《打螺丝模拟器》（https://www.taptap.cn/app/754853），按 4:3 裁切核心拆板盘面；非《打螺丝大作战》官方实机，非前 15 分钟实录。',
+      en: 'Similar unscrew puzzle reference (source: TapTap 打螺丝模拟器, https://www.taptap.cn/app/754853), 4:3-cropped to the board. Not official footage of 打螺丝大作战; not first-15-minute footage.',
+      ja: '同類ネジ外し実機参考（原作/同類システム参考）· 出典：TapTap『打螺丝模拟器』（https://www.taptap.cn/app/754853）盤面4:3トリミング。『打螺丝大作战』公式実機ではなく、冒頭15分の実録でもない。',
     },
     annotations: [
       {
         id: '01',
         x: 50,
-        y: 52,
-        label: { zh: '物理重力坠落解压爽点', en: 'Gravity Drop Payoff' },
+        y: 34,
+        label: { zh: '顶部圆盘枢纽螺丝', en: 'Center-hub anchor screw', ja: '中央円盤の要ネジ' },
         detail: {
-          zh: '拧下最后一颗固定螺丝瞬间玻璃板自由坠落，形成强烈解压正反馈。',
-          en: 'Removing the final bolt drops the acrylic plate with crisp tactile feedback.',
+          zh: '固定多根斜向交叉木条的中心螺丝，拆解顺序受周边板条压叠制约。',
+          en: 'Pins multiple diagonal bars together; removal sequence depends on overlapping layers.',
+          ja: '複数の斜め木板を留める中心ネジで、周囲の重なり順により外せる順番が決まる。',
         },
       },
       {
         id: '02',
         x: 72,
-        y: 22,
-        label: { zh: '5 孔暂存区激励视频卡点', en: '5-Hole Buffer IAA Gate' },
+        y: 42,
+        label: { zh: '多层彩色交叉板条', en: 'Layered colored wooden bars', ja: '多層のカラー交差板' },
         detail: {
-          zh: '颜色不匹配螺丝被迫占满暂存孔，高频触发「加孔/清空」激励广告。',
-          en: 'Mismatched screws fill the buffer holes, triggering high-frequency ad unlocks.',
+          zh: '黄、橙、绿、蓝、紫板条在木板下层互相压叠；孔位颜色收纳盒位于顶部裁切之外。',
+          en: 'Yellow, orange, green, blue, and purple bars overlap underneath; top color boxes sit outside this crop.',
+          ja: '黄・橙・緑・青・紫の板が重なり合う。上部のカラー収納ボックスはこのトリミング外。',
+        },
+      },
+      {
+        id: '03',
+        x: 50,
+        y: 65,
+        label: { zh: '下方双颗垂直螺丝', en: 'Lower vertical screw pair', ja: '下部縦並びのペアネジ' },
+        detail: {
+          zh: '上下成对锁住底部多条交叉彩板，底部道具栏位于本次 4:3 裁切之外。',
+          en: 'Vertical pair securing lower bars; bottom power-up dock lies outside this 4:3 crop.',
+          ja: '下側の複数板を上下で固定するネジ。下部のアイテム欄は4:3トリミング外。',
         },
       },
     ],
@@ -501,25 +521,51 @@ export const GAME_VISUAL_ASSETS: GameVisualAsset[] = [
     key: 'rhythm_dungeon',
     gameName: '节奏地牢：节拍斩',
     slugs: ['rhythm-dungeon-micro-15m'],
+    imageUrl: rhythmDungeonRefImg,
     schematicKind: 'rhythm_rogue',
     accentColor: '#BE123C',
     caption: {
-      zh: '机制结构图解：底部双侧节拍判定线 × 同步方格地牢回合斩击',
-      en: 'Gameplay schematic: Dual-beat timing bar synced to grid-based dungeon slashes.',
+      zh: '原作《节奏地牢 / Crypt of the NecroDancer》实机参考（原作/同类玩法参考）：棋盘格地牢内角色与红龙等怪物同屏对峙，底部双侧青绿色节拍条向中央跳动红心汇聚。',
+      en: 'Original Crypt of the NecroDancer gameplay reference: grid-based dungeon room with red dragon and enemies while dual teal beat bars converge on the center heart.',
+      ja: '原作『Crypt of the NecroDancer』実機参考（原作/同類システム参考）：マス目状ダンジョンでレッドドラゴン等と対峙し、下部両側の拍子バーが中央の心臓へ集まる。',
     },
     subcaption: {
-      zh: '架构示意 · 单指点按节拍肉鸽 + 低美术像素风',
-      en: 'Architecture Schematic · One-Tap Beat Roguelike',
+      zh: '原作《节奏地牢 / Crypt of the NecroDancer》实机参考（原作/同类玩法参考）· 图源：Steam 商店页（Brace Yourself Games，https://steamcommunity.com/app/247080），按 4:3 居中裁切；非《节奏地牢：节拍斩》官方实机，非前 15 分钟实录。',
+      en: 'Original Crypt of the NecroDancer reference (source: Steam Store, Brace Yourself Games, https://steamcommunity.com/app/247080), center 4:3 crop. Not official footage of 节奏地牢：节拍斩; not first-15-minute footage.',
+      ja: '原作『Crypt of the NecroDancer』実機参考（原作/同類システム参考）· 出典：Steamストア（Brace Yourself Games、https://steamcommunity.com/app/247080）中央4:3トリミング。『节奏地牢：节拍斩』公式実機ではなく、冒頭15分の実録でもない。',
     },
     annotations: [
       {
         id: '01',
-        x: 50,
-        y: 78,
-        label: { zh: '单指宽容判定节拍轨', en: 'Forgiving One-Tap Beat Bar' },
+        x: 36,
+        y: 30,
+        label: { zh: '棋盘格地牢战斗区', en: 'Grid dungeon combat room', ja: 'マス目ダンジョン戦闘エリア' },
         detail: {
-          zh: '放宽 Perfect 窗口并弱化失误惩罚，让非音游玩家也能打出连击爽感。',
-          en: 'Generous timing windows let casual players chain satisfying beat combos.',
+          zh: '红龙与主角处于明暗相间的方格地牢内，每次移动与挥砍均需对齐节拍回合。',
+          en: 'Red dragon and hero stand on checkerboard tiles where movement and attacks lock to the beat.',
+          ja: '明暗のマス目上でレッドドラゴンと主人公が対峙し、全行動がビートに同期する。',
+        },
+      },
+      {
+        id: '02',
+        x: 50,
+        y: 88,
+        label: { zh: '底部双侧节拍轨与红心', en: 'Dual beat bars & heart', ja: '下部拍子バーと中央ハート' },
+        detail: {
+          zh: '左右青绿色节拍条向中央跳动红心汇聚，作为玩家踩点操作的视觉节拍器。',
+          en: 'Left and right teal markers converge onto the central pulsing heart as the timing cue.',
+          ja: '左右から中央の脈打つハートへ向かうマーカーが入力タイミングを示す。',
+        },
+      },
+      {
+        id: '03',
+        x: 84,
+        y: 6,
+        label: { zh: '右上角生命红心栏', en: 'Top-right HP hearts', ja: '右上のHPハート欄' },
+        detail: {
+          zh: '右上角显示红心血量，与左上角 BODY/HEAD/FEET/TORCH 装备槽分列顶部。',
+          en: 'Displays remaining HP hearts opposite the BODY/HEAD/FEET/TORCH gear slots at top left.',
+          ja: '右上のハート体力と左上のBODY/HEAD/FEET/TORCH装備枠が上端に並ぶ。',
         },
       },
     ],
@@ -528,25 +574,51 @@ export const GAME_VISUAL_ASSETS: GameVisualAsset[] = [
     key: 'swordsman_affix',
     gameName: '大侠坛说：词条构筑',
     slugs: ['swordsman-affix-build-micro-15m'],
+    imageUrl: swordsmanRefImg,
     schematicKind: 'ink_affix',
     accentColor: '#0F172A',
     caption: {
-      zh: '机制结构图解：水墨极简战报流 × 三选一武学词条连锁乘区',
-      en: 'Gameplay schematic: Minimal ink combat log paired with 3-choice martial affix synergies.',
+      zh: '《大侠坛说》同名武侠 MMO 画面参考（原作/同类玩法参考）：2.5D 俯视角多人武侠混战，画面可见“无名步法”光环、右上“长城以南”小地图与右下弧形技能轮盘。',
+      en: 'Namesake martial arts MMO reference (大侠坛说): 2.5D top-down multiplayer melee showing “无名步法” aura, top-right “长城以南” minimap, and bottom-right skill wheel.',
+      ja: '同名武侠MMO『大侠坛说』画面参考（原作/同類システム参考）：2.5D見下ろし型の乱戦画面に「无名步法」オーラ、右上の「长城以南」ミニマップと扇形スキル輪盤が映る。',
     },
     subcaption: {
-      zh: '架构示意 · 零重度美术门槛的纯词条构筑黑马',
-      en: 'Architecture Schematic · Zero-Art-Barrier Text Roguelike BD',
+      zh: '《大侠坛说》同名武侠 MMO 画面参考（原作/同类玩法参考）· 图源：TapTap《大侠坛说》（https://www.taptap.cn/app/770126），按 4:3 裁切；非《大侠坛说：词条构筑》官方实机，非前 15 分钟实录。',
+      en: 'Namesake martial MMO reference (source: TapTap 大侠坛说, https://www.taptap.cn/app/770126), 4:3-cropped. Not official footage of 大侠坛说：词条构筑; not first-15-minute footage.',
+      ja: '『大侠坛说』同名武侠MMO画面参考（原作/同類システム参考）· 出典：TapTap『大侠坛说』（https://www.taptap.cn/app/770126）4:3トリミング。『大侠坛说：词条构筑』公式実機ではなく、冒頭15分の実録でもない。',
     },
     annotations: [
       {
         id: '01',
-        x: 50,
-        y: 55,
-        label: { zh: '词条连锁乘法爆发面板', en: 'Multiplicative Affix Chains' },
+        x: 18,
+        y: 56,
+        label: { zh: '俯视角多人混战与招式光环', en: 'Top-down melee & skill auras', ja: '見下ろし乱戦と技オーラ' },
         detail: {
-          zh: '用极简文字高亮与震动反馈替代昂贵 3D 动作特效，研发成本压缩 80%。',
-          en: 'Crisp typography & hit-stop replace expensive 3D art, cutting production cost ~80%.',
+          zh: '可见角色“无名步法”及黄/青色技能范围圈；水墨文字词条三选一面板不在本参考图中。',
+          en: 'Shows “无名步法” and yellow/cyan combat auras; the 3-choice text affix panel is not in this reference frame.',
+          ja: '「无名步法」や黄・青の範囲オーラが見える。テキスト3択の詞条画面はこの参考図にはない。',
+        },
+      },
+      {
+        id: '02',
+        x: 76,
+        y: 16,
+        label: { zh: '顶部系统菜单与小地图', en: 'Top menu & minimap', ja: '上部メニューとミニマップ' },
+        detail: {
+          zh: '右上排布武馆、排行榜、挂机、武学、门派图标，并标出“长城以南”与战力 525,566。',
+          en: 'Upper-right bar hosts guild, rank, idle, martial arts, and sect tabs beside the “长城以南” minimap.',
+          ja: '右上に武館・ランキング・放置・武学・門派のアイコンと「长城以南」ミニマップが並ぶ。',
+        },
+      },
+      {
+        id: '03',
+        x: 84,
+        y: 82,
+        label: { zh: '右下角技能与打坐轮盘', en: 'Bottom-right skill wheel', ja: '右下スキル輪盤' },
+        detail: {
+          zh: '右下为扇形排布的技能按键与普攻操作区。',
+          en: 'Arc of martial skill buttons surrounding the primary attack trigger.',
+          ja: '通常攻撃キーを囲むように扇形の武学スキルボタンが配置されている。',
         },
       },
     ],
@@ -555,25 +627,51 @@ export const GAME_VISUAL_ASSETS: GameVisualAsset[] = [
     key: 'alloy_breakout',
     gameName: '合金突围：零号撤离',
     slugs: ['alloy-breakout-micro-15m'],
+    imageUrl: alloyBreakoutRefImg,
     schematicKind: 'topdown_extract',
     accentColor: '#1D4ED8',
     caption: {
-      zh: '机制结构图解：俯视角弹幕走位射击 × 撤离倒计时与保险箱格',
-      en: 'Gameplay schematic: Top-down bullet-dodge combat with extraction countdown & safe-box slots.',
+      zh: '《零号撤离》2.5D 搜打撤实机参考（原作/同类玩法参考）：中央为“南门军方前沿防线·停机坪”与 10 秒带货撤离提示，底部列出 Vector 13/∞ 与“零损耗隔离区”，右侧排布战术与开火键。',
+      en: '2.5D extraction reference (零号撤离): center helipad extraction zone with 10s exfil prompt, bottom Vector 13/∞ and zero-loss zone bar, and right tactical buttons.',
+      ja: '『零号撤离』2.5D脱出シューター実機参考（原作/同類システム参考）：中央に「南门军方前沿防线·停机坪」と10秒脱出案内、下部にVector 13/∞と無損失隔離区、右に戦術キーが並ぶ。',
     },
     subcaption: {
-      zh: '架构示意 · 俯视角弹幕射击融合撤离收益锁定',
-      en: 'Architecture Schematic · Top-Down Shooter × Extraction Safe-Box',
+      zh: '《零号撤离》2.5D 搜打撤实机参考（原作/同类玩法参考）· 图源：TapTap《零号撤离》（https://www.taptap.cn/app/1131901），按 4:3 裁切；非《合金突围：零号撤离》官方实机，非前 15 分钟实录。',
+      en: '2.5D extraction shooter reference (source: TapTap 零号撤离, https://www.taptap.cn/app/1131901), 4:3-cropped. Not official footage of 合金突围：零号撤离; not first-15-minute footage.',
+      ja: '『零号撤离』2.5D脱出実機参考（原作/同類システム参考）· 出典：TapTap『零号撤离』（https://www.taptap.cn/app/1131901）4:3トリミング。『合金突围：零号撤离』公式実機ではなく、冒頭15分の実録でもない。',
     },
     annotations: [
       {
         id: '01',
-        x: 48,
-        y: 48,
-        label: { zh: '局内保险箱格防挫败设计', en: 'Safe-Box Frustration Buffer' },
+        x: 34,
+        y: 52,
+        label: { zh: '停机坪撤离点与 2.5D 角色', en: 'Helipad exfil & 2.5D unit', ja: 'ヘリポート脱出地点' },
         detail: {
-          zh: '免费 2 格保险箱 + 月卡扩容 4 格，化解休闲用户撤离失败全损的弃坑痛点。',
-          en: '2 free safe-box slots + monthly pass expansion soften wipeout churn.',
+          zh: '标注“南门军方前沿防线·停机坪”及“点击触发 10s 随时带货撤离”，突出搜打撤核心决策点。',
+          en: 'Marks “南门军方前沿防线·停机坪” and “点击触发 10s 随时带货撤离” extraction trigger.',
+          ja: '「南门军方前沿防线·停机坪」と10秒脱出トリガーが中央の判断軸になっている。',
+        },
+      },
+      {
+        id: '02',
+        x: 38,
+        y: 86,
+        label: { zh: '底部枪械与零损耗提示栏', en: 'Weapon & zero-loss dock', ja: '下部武器・無損失バー' },
+        detail: {
+          zh: '显示 Vector 13/∞、T3 标记、“零损耗隔离区”及 4 格武器切换按钮。',
+          en: 'Shows Vector 13/∞, T3 tag, “零损耗隔离区”, and 4 weapon quick-switch tabs.',
+          ja: 'Vector 13/∞・T3表示・「零损耗隔离区」と4枠の武器切替タブを配置。',
+        },
+      },
+      {
+        id: '03',
+        x: 74,
+        y: 62,
+        label: { zh: '右侧战术操作与波次 HUD', en: 'Right tactical keys & wave HUD', ja: '右側の戦術キーとウェーブHUD' },
+        detail: {
+          zh: '右侧集中挥刀/换弹/医疗/打针/手雷按键，顶部显示“第1波·剩余丧尸4·击杀4·炮塔1/2”。',
+          en: 'Right cluster holds melee, reload, med, stim, and grenade keys under the wave counter.',
+          ja: '右側に近接・リロード・回復・注射・手榴弾ボタン、上部に第1波の残敵・タレット数が出る。',
         },
       },
     ],
@@ -1204,6 +1302,58 @@ export const GAME_VISUAL_ASSETS: GameVisualAsset[] = [
           zh: '底部格位以黄框标出当前选中的外观项，具体战力或属性加成数值未在图中列出。',
           en: 'A gold border highlights the selected slot item; exact stat bonuses are not shown on screen.',
           ja: '黄枠で選択中の項目を示している。具体的な能力値ボーナスはこの画面には記載されていない。',
+        },
+      },
+    ],
+  },
+  {
+    key: 'paper_bride_village',
+    gameName: '纸嫁衣·荒村旧梦',
+    slugs: ['paper-bride-village-micro-15m'],
+    imageUrl: paperBrideRefImg,
+    accentColor: '#991B1B',
+    caption: {
+      zh: '《纸嫁衣》系列原作实机参考（原作/同类玩法参考）：暗调中式旧屋解谜场景，红布八仙桌陈列供品与摊开的册页，背景供柜、青花瓷瓶与桌角火盆构成民俗交互线索。',
+      en: 'Paper Bride series original reference: dim Chinese folk-horror puzzle room with red-draped altar table, ritual offerings, open book, cabinet, porcelain vase, and floor brazier.',
+      ja: '『紙嫁衣』シリーズ原作実機参考（原作/同類システム参考）：薄暗い旧家の謎解き部屋に赤い八仙卓・供物・開いた書物・青花磁器・火鉢が配置された民俗ホラー探索場面。',
+    },
+    subcaption: {
+      zh: '《纸嫁衣》系列原作实机参考（原作/同类玩法参考）· 图源：Steam《纸嫁衣》（HeartBeat Plus，https://store.steampowered.com/app/1735950），按 4:3 居中裁切；非《纸嫁衣·荒村旧梦》官方实机，非前 15 分钟实录。',
+      en: 'Paper Bride series reference (source: Steam 纸嫁衣, HeartBeat Plus, https://store.steampowered.com/app/1735950), center 4:3 crop. Not official footage of 纸嫁衣·荒村旧梦; not first-15-minute footage.',
+      ja: '『紙嫁衣』シリーズ原作実機参考（原作/同類システム参考）· 出典：Steam『紙嫁衣』（HeartBeat Plus、https://store.steampowered.com/app/1735950）中央4:3トリミング。『纸嫁衣·荒村旧梦』公式実機ではなく、冒頭15分の実録でもない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 56,
+        y: 44,
+        label: { zh: '红布八仙桌与供品线索', en: 'Red altar table & offerings', ja: '赤い卓と供物の手がかり' },
+        detail: {
+          zh: '桌面摆着多盘供品与摊开的册页；具体道具栏与机关解法需局内交互触发。',
+          en: 'Holds ritual dishes and an open booklet; inventory bar and puzzle triggers appear during play.',
+          ja: '複数の供物皿と開かれた冊子が置かれている。道具欄や仕掛けの解法は探索で判明する。',
+        },
+      },
+      {
+        id: '02',
+        x: 36,
+        y: 20,
+        label: { zh: '背景木质供柜与青花瓷瓶', en: 'Wooden cabinet & porcelain vase', ja: '背景の木製棚と青花壺' },
+        detail: {
+          zh: '旧屋陈设与左侧虚掩木门构成民俗解谜空间内的可点击热区。',
+          en: 'Old room furnishings and the ajar wooden door form clickable investigation hotspots.',
+          ja: '奥の棚や青花壺、左側の木戸がポイント＆クリック探索のホットスポットになる。',
+        },
+      },
+      {
+        id: '03',
+        x: 78,
+        y: 92,
+        label: { zh: '桌角地面火盆', en: 'Floor brazier glow', ja: '卓下の床火鉢' },
+        detail: {
+          zh: '暗调室内唯一暖光焦点，强化中式民俗微恐叙事氛围与视觉层次。',
+          en: 'Single warm light source anchoring the dim folk-horror mood and depth.',
+          ja: '暗い室内の唯一の暖色光源として民俗ホラーの雰囲気と奥行きを際立たせる。',
         },
       },
     ],
