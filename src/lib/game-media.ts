@@ -557,6 +557,324 @@ export const GAME_VISUAL_ASSETS: GameVisualAsset[] = [
       },
     ],
   },
+  {
+    key: 'sheep_planet',
+    gameName: '羊了个羊：星球',
+    slugs: ['teardown-mxr727it-sm5eu'],
+    imageUrl:
+      'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ce/ac/9b/ceac9bf8-82a1-69dd-1f21-70df62c2e380/dcae26cb-2e1d-48a1-bc45-3266dbb1e894_5.5_U82f1_U5bf8_U663e_U793a_U5c4f03.jpg/900x1600bb.jpg',
+    accentColor: '#B45309',
+    caption: {
+      zh: '主页这一帧：顶部是今日挑战计数，中央卡片写着广东第 1 名，左侧有「俺de小星球」。',
+      en: 'This home frame shows the daily-challenge line, a Guangdong rank-1 card, and the “俺de小星球” entry.',
+      ja: 'このホーム画面には、今日の挑戦、広東1位のカード、左側の「俺de小星球」入口が見える。',
+    },
+    subcaption: {
+      zh: '图源：Apple App Store《羊了个羊：星球》商品截图（开发者：北京简游科技 Beijing Jianyou Technology Co., Ltd.，版本更新 2026-02-10）。iOS，非前 15 分钟实录。',
+      en: 'Source: Apple App Store screenshot for 羊了个羊：星球 (developer: Beijing Jianyou Technology Co., Ltd., version updated 2026-02-10). iOS; not first-15-minute footage.',
+      ja: '出典：App Store『羊了个羊：星球』のストア画像（開発：北京简游科技 Beijing Jianyou Technology Co., Ltd.、バージョン更新 2026-02-10）。iOS。冒頭15分の実録ではない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 50,
+        y: 8,
+        label: { zh: '今日挑战计数', en: 'Daily challenge line', ja: '今日の挑戦' },
+        detail: {
+          zh: '顶部写着今日挑战和通关。单张图不能说明每日是否重置，也看不到牌局本身。',
+          en: 'The top line is the daily challenge and clears. One frame does not show a midnight reset or the tile board.',
+          ja: '上部は今日の挑戦とクリア数。この1枚では、毎日リセットするかも牌面そのものも分からない。',
+        },
+      },
+      {
+        id: '02',
+        x: 50,
+        y: 74,
+        label: { zh: '广东第 1 名', en: 'Guangdong, rank 1', ja: '広東1位' },
+        detail: {
+          zh: '卡片写着第 1 名和广东。这是该画面的排名展示，不是省队规则说明。',
+          en: 'The card shows rank 1 and Guangdong. It is the ranking on this screen, not a rules explanation.',
+          ja: 'カードには1位と広東とある。この画面の順位表示であり、省チームの規則説明ではない。',
+        },
+      },
+      {
+        id: '03',
+        x: 14,
+        y: 55,
+        label: { zh: '俺de小星球', en: '俺de小星球 entry', ja: '「俺de小星球」入口' },
+        detail: {
+          zh: '左侧入口写着「俺de小星球」。点进去之后的关卡不在这一帧里。',
+          en: 'The left entry is labeled 俺de小星球. The stage behind that button is not in this frame.',
+          ja: '左側の入口に「俺de小星球」とある。入ったあとの面はこの画面にはない。',
+        },
+      },
+    ],
+  },
+  {
+    key: 'salted_fish_king',
+    gameName: '咸鱼之王',
+    slugs: ['salted-fish-king-micro-15m'],
+    imageUrl:
+      'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/30/ca/b7/30cab7a1-c73c-da76-6d9f-02e48d94fc17/543a9c4f-5776-4e77-ae8b-519ee75c9794__U54b8_U9c7c_U4e4b_U738b-app_U5ba3_U4f20_U56fe2.png/900x1600bb.png',
+    accentColor: '#B45309',
+    caption: {
+      zh: '战斗这一帧：左侧是上阵咸将，右侧是戴王冠的咸鱼，右上角有「首次充值」。',
+      en: 'This battle frame shows heroes on the left, a crowned fish on the right, and a “首次充值” button at the upper right.',
+      ja: 'この戦闘画面では、左に出陣中の咸将、右に王冠の咸魚、右上に「首次充值」がある。',
+    },
+    subcaption: {
+      zh: '图源：Apple App Store《咸鱼之王》商品截图（开发者：北京豪腾创想科技有限公司，版本更新 2026-10-12）。iOS，非前 15 分钟实录。',
+      en: 'Source: Apple App Store screenshot for 咸鱼之王 (developer: Beijing Haotengchuangxiang Technology Co., Ltd., version updated 2026-10-12). iOS; not first-15-minute footage.',
+      ja: '出典：App Store『咸鱼之王』のストア画像（開発：北京豪腾创想科技有限公司、バージョン更新 2026-10-12）。iOS。冒頭15分の実録ではない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 70,
+        y: 42,
+        label: { zh: '戴王冠的咸鱼', en: 'Crowned fish', ja: '王冠の咸魚' },
+        detail: {
+          zh: '右侧大鱼头顶有伤害数字。这一帧不能说明该数字是第几关或哪一套阵容打出的。',
+          en: 'A damage figure sits above the large fish. This frame does not say which stage or lineup produced it.',
+          ja: '大きな魚の上にダメージ数字がある。どの関門・どの編成の結果かは、この1枚では分からない。',
+        },
+      },
+      {
+        id: '02',
+        x: 34,
+        y: 36,
+        label: { zh: '上阵咸将', en: 'Heroes in the fight', ja: '出陣中の咸将' },
+        detail: {
+          zh: '左侧站着多名带血条的角色。画面上认不出拆解里点名的吕布。',
+          en: 'Several characters with health bars stand on the left. Lü Bu, named in the teardown, is not identifiable here.',
+          ja: '左側に体力バー付きのキャラがいる。解説で名指しされた呂布とは、この画面では同定できない。',
+        },
+      },
+      {
+        id: '03',
+        x: 76,
+        y: 20,
+        label: { zh: '首次充值', en: 'First-purchase button', ja: '初回チャージ' },
+        detail: {
+          zh: '右上角按钮写着「首次充值」。点开后的礼包内容不在这一帧里。',
+          en: 'The upper-right button reads 首次充值. The pack behind it is not shown.',
+          ja: '右上のボタンに「首次充值」とある。中身のパックはこの画面にはない。',
+        },
+      },
+    ],
+  },
+  {
+    key: 'top_war',
+    gameName: '口袋奇兵',
+    slugs: ['top-war-mini-micro-15m'],
+    imageUrl:
+      'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ea/5e/a2/ea5ea203-904a-5713-1a62-705ced9b4b27/1242x2208-7-_U4e2d.jpg/900x1600bb.jpg',
+    accentColor: '#1D4ED8',
+    caption: {
+      zh: '海岛基地这一帧同时摆着陆军载具、岸上建筑和海面舰船。看不到拖拽二合一的手势。',
+      en: 'This island-base frame shows army vehicles, shore buildings, and ships together. The drag-to-merge gesture is not in view.',
+      ja: 'この島基地の画面には陸軍車両、岸の建物、海の艦船が同時に見える。ドラッグ合成の操作は写っていない。',
+    },
+    subcaption: {
+      zh: '图源：Apple App Store《口袋奇兵》商品截图（开发者：北京江娱互动科技有限公司，版本更新 2026-12-10）。iOS，非前 15 分钟实录。',
+      en: 'Source: Apple App Store screenshot for 口袋奇兵 (developer: Beijing Rivergame Technology Co., Ltd., version updated 2026-12-10). iOS; not first-15-minute footage.',
+      ja: '出典：App Store『ポケット奇兵』のストア画像（開発：北京江娱互动科技有限公司、バージョン更新 2026-12-10）。iOS。冒頭15分の実録ではない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 28,
+        y: 48,
+        label: { zh: '沙滩上的陆军载具', en: 'Army vehicles on the sand', ja: '砂浜の陸軍車両' },
+        detail: {
+          zh: '同色载具成组停在沙滩上。这一帧没有显示把两个单位拖到一起合成。',
+          en: 'Matching vehicles sit in groups on the sand. This frame does not show two units being dragged together.',
+          ja: '同系の車両が砂浜にまとまっている。2体をドラッグして合成する動作はこの画面にない。',
+        },
+      },
+      {
+        id: '02',
+        x: 62,
+        y: 28,
+        label: { zh: '岸上建筑', en: 'Shore buildings', ja: '岸の建物' },
+        detail: {
+          zh: '沙滩上方是一排基地建筑。建筑等级和合成规则不在画面文字里。',
+          en: 'A row of base buildings sits above the beach. Levels and merge rules are not written on screen.',
+          ja: '砂浜の上に基地の建物が並ぶ。レベルや合成ルールは画面の文字にはない。',
+        },
+      },
+      {
+        id: '03',
+        x: 42,
+        y: 90,
+        label: { zh: '海面舰船', en: 'Ships offshore', ja: '沖の艦船' },
+        detail: {
+          zh: '近岸水面停着一排舰船，和陆上载具分开。这一帧看不到海战。',
+          en: 'A line of ships sits in the water, apart from the land vehicles. No naval battle is shown.',
+          ja: '岸近くに艦船が並び、陸上車両とは分かれている。海戦そのものは写っていない。',
+        },
+      },
+    ],
+  },
+  {
+    key: 'sanguo_ice_age',
+    gameName: '三国：冰河时代',
+    slugs: ['sanguo-ice-age-micro-15m'],
+    imageUrl:
+      'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/53/e3/47/53e3473b-0ac9-1375-55e3-c40bafd290cb/_U5546_U5e97_U56fe3-_U7b80.jpg/900x1600bb.jpg',
+    accentColor: '#0369A1',
+    caption: {
+      zh: '雪地木屋这一帧：居民在锯木，木材以绿色 +23、+10 飘字入账。火炉面板不在画面里。',
+      en: 'In this snowbound workshop frame, residents saw wood while green +23 and +10 labels mark timber gained. The furnace panel is not in view.',
+      ja: 'この雪中の木工作業場では、住民が木材を切り、緑の+23と+10が増加を示す。炉のパネルは写っていない。',
+    },
+    subcaption: {
+      zh: '图源：Apple App Store《三国：冰河时代》商品截图（上架方：EVISTA PTE. LTD.，版本更新 2026-12-15）。iOS，非前 15 分钟实录。',
+      en: 'Source: Apple App Store screenshot for 三国：冰河时代 (seller: EVISTA PTE. LTD., version updated 2026-12-15). iOS; not first-15-minute footage.',
+      ja: '出典：App Store『三国：冰河时代』のストア画像（販売：EVISTA PTE. LTD.、バージョン更新 2026-12-15）。iOS。冒頭15分の実録ではない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 58,
+        y: 8,
+        label: { zh: '木材 +23 飘字', en: 'Timber +23 labels', ja: '木材 +23 の表示' },
+        detail: {
+          zh: '多名居民头顶重复出现 +23。这是这一帧的飘字，不是各等级伐木场的固定产量。',
+          en: 'Several residents show +23 above them. That is this frame’s floater, not a fixed yield for every lumberyard level.',
+          ja: '複数の住民の上に+23が出ている。この画面の表示であり、伐採所の全レベルに共通する産出量ではない。',
+        },
+      },
+      {
+        id: '02',
+        x: 18,
+        y: 24,
+        label: { zh: '木材气泡', en: 'Timber bubble', ja: '木材の吹き出し' },
+        detail: {
+          zh: '左侧气泡里是一摞木材图标。看不到库存总数或升级条件。',
+          en: 'The left bubble holds a wood icon. Stock totals and upgrade costs are not shown.',
+          ja: '左の吹き出しは木材アイコン。在庫総量や強化条件は写っていない。',
+        },
+      },
+      {
+        id: '03',
+        x: 52,
+        y: 68,
+        label: { zh: '锯木台上的居民', en: 'Residents at the saw benches', ja: '鋸台の住民' },
+        detail: {
+          zh: '居民站在锯木台前作业。这一帧没有火炉、武将或建造队列。',
+          en: 'Residents work the saw benches. The furnace, heroes, and build queue are not in this frame.',
+          ja: '住民が鋸台で作業している。炉、武将、建築キューはこの画面にない。',
+        },
+      },
+    ],
+  },
+  {
+    key: 'zhecheng_farmland',
+    gameName: '这城有良田',
+    slugs: ['zhecheng-farmland-micro-15m'],
+    imageUrl:
+      'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/26/e5/fa/26e5fa6a-7c87-d7d3-ec98-016c5946c001/2.jpg/900x1600bb.jpg',
+    accentColor: '#15803D',
+    caption: {
+      zh: '田地这一帧：镰刀扫过作物，弹出 +99，周围是麦田、玉米和菜地。',
+      en: 'In this field frame a sickle passes over the crops, a +99 pops up, and wheat, corn, and vegetable plots surround it.',
+      ja: 'この畑の画面では、鎌が作物を横切り、+99がポップし、周囲に麦・トウモロコシ・野菜畑がある。',
+    },
+    subcaption: {
+      zh: '图源：Apple App Store《这城有良田》商品截图（开发者：益世界网络科技（上海）有限公司，版本更新 2026-09-24）。画面上方另有「开荒种田」标题，不在这张 4:3 裁切内。iOS，非前 15 分钟实录。',
+      en: 'Source: Apple App Store screenshot for 这城有良田 (developer: Eworld Network Technology Shanghai Co., Ltd., version updated 2026-09-24). A “开荒种田” headline sits above this 4:3 crop. iOS; not first-15-minute footage.',
+      ja: '出典：App Store『这城有良田』のストア画像（開発：益世界网络科技（上海）有限公司、バージョン更新 2026-09-24）。「开荒种田」の見出しは、この4:3トリミングの上側にある。iOS。冒頭15分の実録ではない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 48,
+        y: 38,
+        label: { zh: '收获 +99', en: 'Harvest +99', ja: '収穫 +99' },
+        detail: {
+          zh: '玉米图标旁弹出 +99。这是这一帧的收获数字，不是全作物的固定产量。',
+          en: 'A +99 pops beside the corn icon. That is this frame’s harvest number, not a fixed yield for every crop.',
+          ja: 'トウモロコシの横に+99が出る。この画面の収穫数であり、全作物に共通する固定産出ではない。',
+        },
+      },
+      {
+        id: '02',
+        x: 38,
+        y: 76,
+        label: { zh: '镰刀与手指', en: 'Sickle and hand', ja: '鎌と指' },
+        detail: {
+          zh: '一只手拿着镰刀扫过田地。升堂、僚属和招募不在这一帧里。',
+          en: 'A hand swings a sickle across the field. The court, staff, and recruitment screens are not in this frame.',
+          ja: '手が鎌で畑を払っている。昇堂、部下の招募はこの画面にない。',
+        },
+      },
+      {
+        id: '03',
+        x: 72,
+        y: 48,
+        label: { zh: '并列的作物田', en: 'Side-by-side crop plots', ja: '並んだ作物畑' },
+        detail: {
+          zh: '同一画面里能看到麦田、玉米和菜地。看不到县衙或人口数字。',
+          en: 'Wheat, corn, and vegetable plots are visible together. The county office and population figures are not.',
+          ja: '同じ画面に麦、トウモロコシ、野菜畑が見える。県衙や人口の数字はない。',
+        },
+      },
+    ],
+  },
+  {
+    key: 'haunted_dorm',
+    gameName: '猛鬼宿舍·终极防线',
+    slugs: ['haunted-dorm-defense-micro-15m'],
+    imageUrl:
+      'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource112/v4/b8/b6/92/b8b6928b-38fe-5b51-757e-4d50aaffc8f0/e8878066-29ed-401d-8d53-da9249e52028_Screen_Shot_2022-04-14_at_17.06.11.png/900x1600bb.png',
+    accentColor: '#4338CA',
+    caption: {
+      zh: '宿舍走廊这一帧：床上角色弹出金币 +32，走廊装置带升级箭头，地面有地刺。猛鬼和门不在这张裁切里。',
+      en: 'In this dorm-corridor frame a character in bed pops +32 coins, corridor devices show upgrade arrows, and floor spikes are visible. The ghost and the door are outside this crop.',
+      ja: 'この寮の廊下では、ベッドのキャラにコイン+32、廊下の装置に強化矢印、床に棘が見える。猛鬼と扉はこのトリミングの外。',
+    },
+    subcaption: {
+      zh: '图源：Apple App Store《猛鬼宿舍》商品截图（开发者：Beijing Mihuan Games Technology Co., Ltd.／北京蜜獾，文件名日期 2022-04-14；应用版本更新 2026-12-08）。商店标题是《猛鬼宿舍》，拆解标题另加了「终极防线」。iOS，非前 15 分钟实录。',
+      en: 'Source: Apple App Store screenshot for 猛鬼宿舍 (developer: Beijing Mihuan Games Technology Co., Ltd., filename date 2022-04-14; app version updated 2026-12-08). The store title is 猛鬼宿舍; the teardown title adds 终极防线. iOS; not first-15-minute footage.',
+      ja: '出典：App Store『猛鬼宿舍』のストア画像（開発：Beijing Mihuan Games Technology Co., Ltd.／北京蜜獾、ファイル名の日付 2022-04-14、アプリ更新 2026-12-08）。ストア名は『猛鬼宿舍』で、拆解タイトルは「终极防线」を足している。iOS。冒頭15分の実録ではない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 52,
+        y: 14,
+        label: { zh: '床位金币 +32', en: 'Bed income +32', ja: 'ベッドのコイン +32' },
+        detail: {
+          zh: '床上角色旁边弹出 +32。这是这一帧的产金数字，看不到每秒速率或床的等级。',
+          en: 'A +32 pops beside the character in bed. That is this frame’s coin pop, not a visible per-second rate or bed level.',
+          ja: 'ベッドのキャラの横に+32が出る。この画面の獲得数であり、毎秒レートやベッドのレベルは見えない。',
+        },
+      },
+      {
+        id: '02',
+        x: 52,
+        y: 42,
+        label: { zh: '走廊装置的升级箭头', en: 'Upgrade arrows on corridor devices', ja: '廊下の装置の強化矢印' },
+        detail: {
+          zh: '床下方的装置上有向上箭头。箭头指向升级，点下去会变成什么不在这一帧里。',
+          en: 'Devices below the bed carry up-arrows. The arrows mark an upgrade; the result of tapping them is not shown.',
+          ja: 'ベッド下の装置に上向き矢印がある。強化を示しているが、押したあとの結果はこの画面にない。',
+        },
+      },
+      {
+        id: '03',
+        x: 34,
+        y: 86,
+        label: { zh: '地面地刺', en: 'Floor spikes', ja: '床の棘' },
+        detail: {
+          zh: '走廊地砖上放着一圈地刺。猛鬼挠门的画面不在这张裁切里。',
+          en: 'A ring of spikes sits on the corridor tiles. The ghost scratching at the door is outside this crop.',
+          ja: '廊下の床に棘の輪がある。猛鬼が扉を引っかく場面は、このトリミングの外。',
+        },
+      },
+    ],
+  },
 ];
 
 export function getGameVisualBySlugOrName(
