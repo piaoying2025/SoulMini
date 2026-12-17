@@ -151,6 +151,17 @@ function initSchema(db: Database.Database): void {
       PRIMARY KEY (entity_type, entity_key, locale)
     );
 
+    -- 轻量匿名访问统计表（无 Cookie、不存真实 IP 原文）
+    CREATE TABLE IF NOT EXISTS page_views (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      view_date TEXT NOT NULL,
+      path TEXT NOT NULL,
+      referrer_host TEXT DEFAULT '(direct)',
+      ua_type TEXT DEFAULT 'desktop',
+      visitor_hash TEXT NOT NULL,
+      created_at TEXT DEFAULT (datetime('now'))
+    );
+
     -- 核心查询索引
     CREATE INDEX IF NOT EXISTS idx_rankings_date_board
       ON daily_rankings(snapshot_date DESC, board_type, rank_num);
@@ -164,5 +175,11 @@ function initSchema(db: Database.Database): void {
       ON ranking_reports(period_type, status, published_at DESC);
     CREATE INDEX IF NOT EXISTS idx_translations_lookup
       ON content_translations(entity_type, entity_key, locale);
+    CREATE INDEX IF NOT EXISTS idx_page_views_date
+      ON page_views(view_date DESC);
+    CREATE INDEX IF NOT EXISTS idx_page_views_path
+      ON page_views(view_date DESC, path);
+    CREATE INDEX IF NOT EXISTS idx_page_views_visitor
+      ON page_views(view_date, visitor_hash);
   `);
 }

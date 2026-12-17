@@ -18,6 +18,7 @@ interface TeardownReaderViewProps {
   onBack: () => void;
   onOpenGame: (gameId: number) => void;
   onSelectTag: (tag: string) => void;
+  onArticleChange?: (info: { slug: string; title: string } | null) => void;
 }
 
 export function TeardownReaderView({
@@ -25,6 +26,7 @@ export function TeardownReaderView({
   onBack,
   onOpenGame,
   onSelectTag,
+  onArticleChange,
 }: TeardownReaderViewProps) {
   const { locale, t, tGenre, tMonetization } = useI18n();
   const [article, setArticle] = useState<TeardownArticle | null>(null);
@@ -107,6 +109,19 @@ export function TeardownReaderView({
     }
   };
 
+  const useTranslated = Boolean(translation && !showOriginal && locale !== 'zh-CN');
+
+  useEffect(() => {
+    if (!article) {
+      onArticleChange?.(null);
+      return;
+    }
+    onArticleChange?.({
+      slug: article.slug,
+      title: useTranslated && translation ? translation.title : article.title,
+    });
+  }, [article, useTranslated, translation, onArticleChange]);
+
   const toggleSection = (key: string) => {
     setCollapsedKeys((prev) => ({ ...prev, [key]: !prev[key] }));
   };
@@ -138,7 +153,6 @@ export function TeardownReaderView({
     );
   }
 
-  const useTranslated = Boolean(translation && !showOriginal && locale !== 'zh-CN');
   const displayTitle = useTranslated ? translation!.title : article.title;
   const displayHook = useTranslated ? translation!.soul_hook : article.soul_hook;
   const displaySections = useTranslated ? translation!.sections_json : article.sections_json ?? [];

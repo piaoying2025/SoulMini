@@ -53,7 +53,6 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const meta = getLocaleMeta(locale);
     document.documentElement.lang = meta.htmlLang;
-    document.title = translate(locale, 'pageTitle');
   }, [locale]);
 
   const value = useMemo<I18nContextValue>(

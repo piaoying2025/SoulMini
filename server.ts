@@ -20,7 +20,9 @@ import {
 } from './src/lib/rules';
 import type { BoardType, ReportPeriodType, TeardownTier } from './src/lib/types';
 import { generateRadarBriefWithAI, generateTeardownDraftWithAI } from './src/server/ai';
+import { registerAnalyticsRoutes } from './src/server/analytics-routes';
 import { registerReportRoutes } from './src/server/report-routes';
+import { injectHtmlMeta, registerSeoRoutes, resolveSpaPageMeta } from './src/server/seo-routes';
 import { registerTranslationRoutes } from './src/server/translation-routes';
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -50,7 +52,10 @@ async function startServer() {
   seedDemoTranslationsIfMissing(db);
 
   const app = express();
+  app.set('trust proxy', 1);
   app.use(express.json({ limit: '2mb' }));
+  registerAnalyticsRoutes(app, db);
+  registerSeoRoutes(app, db);
   registerTranslationRoutes(app, db);
 
   // =========================================================================
@@ -1324,12 +1329,21 @@ async function startServer() {
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
     app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
+    app.get('*', (req, res) => {
+      if (req.path.startsWith('/api-soulmini/')) {
+        return res.status(404).json({ error: 'API endpoint not found.' });
+      }
       const indexFile = path.join(distDir, 'index.html');
-      if (fs.existsSync(indexFile)) {
+      if (!fs.existsSync(indexFile)) {
+        return res.status(404).send('Build output not found.');
+      }
+      try {
+        const rawHtml = fs.readFileSync(indexFile, 'utf-8');
+        const pageMeta = resolveSpaPageMeta(db, req.path);
+        const finalHtml = pageMeta ? injectHtmlMeta(rawHtml, pageMeta) : rawHtml;
+        res.type('text/html; charset=utf-8').send(finalHtml);
+      } catch {
         res.sendFile(indexFile);
-      } else {
-        res.status(404).send('Build output not found.');
       }
     });
   }

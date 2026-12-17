@@ -19,12 +19,16 @@ import { TranslationBanner } from './TranslationBanner';
 
 interface RankingReportsViewProps {
   initialReportCode?: string | null;
+  onSelectReport?: (reportCode: string) => void;
+  onActiveReportChange?: (info: { code: string; title: string } | null) => void;
   onOpenTeardown: (slug: string) => void;
   onOpenGame: (gameId: number) => void;
 }
 
 export function RankingReportsView({
   initialReportCode,
+  onSelectReport,
+  onActiveReportChange,
   onOpenTeardown,
   onOpenGame,
 }: RankingReportsViewProps) {
@@ -55,6 +59,13 @@ export function RankingReportsView({
     if (type === 'QUARTERLY') return t('periodQuarterly');
     return t('periodHalfYear');
   };
+
+  useEffect(() => {
+    if (initialReportCode) {
+      setActiveCode(initialReportCode);
+      setPeriodFilter('ALL');
+    }
+  }, [initialReportCode]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -88,6 +99,18 @@ export function RankingReportsView({
   }, [periodFilter, initialReportCode]);
 
   const activeReport = reports.find((r) => r.report_code === activeCode) ?? reports[0] ?? null;
+  const useTranslated = Boolean(translation && !showOriginal && locale !== 'zh-CN');
+
+  useEffect(() => {
+    if (!activeReport) {
+      onActiveReportChange?.(null);
+      return;
+    }
+    onActiveReportChange?.({
+      code: activeReport.report_code,
+      title: useTranslated && translation ? translation.title : activeReport.title,
+    });
+  }, [activeReport, useTranslated, translation, onActiveReportChange]);
 
   useEffect(() => {
     setTranslation(null);
@@ -265,7 +288,6 @@ export function RankingReportsView({
     );
   };
 
-  const useTranslated = Boolean(translation && !showOriginal && locale !== 'zh-CN');
   const reportVisuals = activeReport ? getReportVisualShowcase(activeReport) : [];
 
   return (
@@ -325,7 +347,10 @@ export function RankingReportsView({
                   <button
                     key={rep.id}
                     type="button"
-                    onClick={() => setActiveCode(rep.report_code)}
+                    onClick={() => {
+                      setActiveCode(rep.report_code);
+                      onSelectReport?.(rep.report_code);
+                    }}
                     className={`w-full text-left p-4 space-y-1 transition-colors cursor-pointer ${
                       isSelected ? 'bg-slate-50' : 'hover:bg-slate-50/60'
                     }`}
