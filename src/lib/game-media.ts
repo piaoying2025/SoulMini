@@ -557,6 +557,58 @@ export const GAME_VISUAL_ASSETS: GameVisualAsset[] = [
       },
     ],
   },
+  {
+    key: 'whiteout_survival',
+    gameName: '无尽冬日',
+    slugs: ['whiteout-survival-micro-15m'],
+    imageUrl: 'https://wjdrgl-static.centurygames.cn/wp-content/uploads/2024/08/%E5%A4%A7%E7%86%94%E7%82%89-1.png',
+    accentColor: '#0369A1',
+    caption: {
+      zh: '22 级大熔炉界面：在同一面板读取能量状态与耗煤，选择是否开启最大功率。',
+      en: 'Level 22 furnace: Read the energy status and coal use in the same panel before switching on maximum power.',
+      ja: 'レベル22の大溶鉱炉：エネルギーと石炭消費を同じ画面で見比べ、最大出力のオン・オフを判断する。',
+    },
+    subcaption: {
+      zh: '图源：《无尽冬日》官方 Wiki 玩家攻略，供稿：说不要没说停（2024-08-21）；平台未标注，非前 15 分钟实录。',
+      en: 'Source: Official Century Games Wiki player guide, contributed by 说不要没说停 (2024-08-21). Platform unspecified; not first-15-minute footage.',
+      ja: '出典：Century Games公式Wikiのプレイヤーガイド、投稿者：说不要没说停（2024-08-21）。機種不明、冒頭15分の実録ではない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 28,
+        y: 71,
+        label: { zh: '能量指针', en: 'Energy gauge', ja: 'エネルギーメーター' },
+        detail: {
+          zh: '用指针读能量状态，再与右侧的每分钟耗煤对照。单张图不能说明指针随时间如何变化。',
+          en: 'Read the energy gauge alongside the coal cost per minute. A single frame does not show how the needle moves over time.',
+          ja: 'メーターを右側の毎分消費量と見比べる。静止画だけでは針の時間変化は分からない。',
+        },
+      },
+      {
+        id: '02',
+        x: 75,
+        y: 48,
+        label: { zh: '此画面耗煤 −38／分钟', en: 'Coal: −38/min in this frame', ja: 'この画面の石炭消費：毎分−38' },
+        detail: {
+          zh: '负数表示当前煤炭消耗，不是所有熔炉等级或功率的固定费率。',
+          en: 'The negative number shows coal use for the pictured state, not a fixed rate for every level or setting.',
+          ja: '負の数は撮影時の石炭消費であり、すべてのレベルや出力に共通する値ではない。',
+        },
+      },
+      {
+        id: '03',
+        x: 78,
+        y: 93,
+        label: { zh: '最大功率开关', en: 'Maximum power toggle', ja: '最大出力スイッチ' },
+        detail: {
+          zh: '直接切换运行模式。操作前可先看耗煤，切换后的实际耗煤和升温需实机确认。',
+          en: 'This control switches operating mode. Check coal use before toggling; the actual change in coal and heat needs gameplay verification.',
+          ja: '運転モードを切り替える。操作前に石炭消費を確認し、切り替え後の消費や温度の変化は実機で検証する。',
+        },
+      },
+    ],
+  },
 ];
 
 export function getGameVisualBySlugOrName(
