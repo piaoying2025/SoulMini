@@ -4,6 +4,12 @@ import grabGooseImg from '../assets/images/screenshot_grab_goose_1796720555302.j
 import darkZoneLootImg from '../assets/images/screenshot_dark_zone_loot_1796720556816.jpg';
 import wastelandTrainImg from '../assets/images/screenshot_wasteland_train_1796720557347.jpg';
 import nightConvenienceImg from '../assets/images/screenshot_night_convenience_1796720561424.jpg';
+import hotpotOfficialImg from '../assets/images/screenshot_hotpot_official.jpg';
+import sheepOfficialImg from '../assets/images/screenshot_sheep_official.jpg';
+import xundaoOfficialImg from '../assets/images/screenshot_xundao_official.jpg';
+import protectSunflowerOfficialImg from '../assets/images/screenshot_protect_sunflower_official.jpg';
+import minionBrawlOfficialImg from '../assets/images/screenshot_minion_brawl_official.jpg';
+import slackingCultivatorOfficialImg from '../assets/images/screenshot_slacking_cultivator_official.jpg';
 import type { LocaleCode } from './i18n-types';
 import type { RankingReport } from './types';
 
@@ -366,36 +372,51 @@ export const GAME_VISUAL_ASSETS: GameVisualAsset[] = [
     key: 'protect_sunflower',
     gameName: '保卫向日葵',
     slugs: ['protect-sunflower-micro-15m'],
+    imageUrl: protectSunflowerOfficialImg,
     schematicKind: 'backpack_td',
     accentColor: '#15803D',
     caption: {
-      zh: '机制结构图解：4×4 植物背包合成格 × 顶部波次塔防路径',
-      en: 'Gameplay schematic: 4×4 plant backpack merge grid driving top-lane wave tower defense.',
-      ja: 'ゲーム構造図解：4×4植物バックパック合成グリッド×上部ウェーブ防衛。',
+      zh: '竖版塔防实机这一帧：左上角显示 150/500、11/11、0/2 三行计数，中央防线出现 4/4 目标与绿色范围光效，底部为发射位。下方背包合成格与“密语加身 曜光启程”宣传语已在 4:3 裁切外。',
+      en: 'This vertical tower-defense frame shows 150/500, 11/11, and 0/2 counters at top left, a 4/4 target with green range aura along the lane, and the bottom shooter. The lower backpack merge grid and promo slogan sit outside the 4:3 crop.',
+      ja: 'この縦画面タワーディフェンスのフレームでは、左上に150/500・11/11・0/2の数値、中央レーンに4/4目標と緑色の範囲光、下部に発射台が見える。下段のバックパック合成枠と宣伝コピーは4:3トリミングの外。',
     },
     subcaption: {
-      zh: '架构示意 · 植物题材吸量壳 + 背包合成微融合',
-      en: 'Architecture Schematic · Plant Theme UA + Backpack Merge Hybrid',
+      zh: '图源：Apple App Store《保卫向日葵》商品截图“密语加身 曜光启程”（开发者：Hainan Youye Technology Co., Ltd，版本更新 2026-12-10），按 4:3 裁切保留竖版塔防 HUD。iOS，非前 15 分钟实录。',
+      en: 'Source: Apple App Store screenshot “密语加身 曜光启程” for 保卫向日葵 (developer: Hainan Youye Technology Co., Ltd, updated 2026-12-10), 4:3-cropped to the vertical TD HUD. iOS; not first-15-minute footage.',
+      ja: '出典：App Store『保卫向日葵』ストア画像「密语加身 曜光启程」（開発：Hainan Youye Technology Co., Ltd、更新 2026-12-10）を縦型TD HUDに4:3トリミング。iOS。冒頭15分の実録ではない。',
     },
     annotations: [
       {
         id: '01',
-        x: 28,
-        y: 30,
-        label: { zh: '国民级植物攻防认知', en: 'Zero-Friction Plant TD' },
+        x: 16,
+        y: 16,
+        label: { zh: '左上三行竖版 HUD', en: 'Top-left 3-row HUD', ja: '左上3段HUD' },
         detail: {
-          zh: '借用成熟植物塔防视觉心智，大幅压低买量点击与首日教学成本。',
-          en: 'Leverages familiar plant-vs-wave visual language to reduce UA CPA.',
+          zh: '依次标出 150/500、11/11 与 0/2 计数；单帧截图不能说明各项数值的消耗与恢复规则。',
+          en: 'Displays 150/500, 11/11, and 0/2 counters; a single frame does not explain how each resource replenishes.',
+          ja: '150/500・11/11・0/2を表示。静止画1枚では各リソースの消費・回復規則までは分からない。',
         },
       },
       {
         id: '02',
-        x: 55,
-        y: 70,
-        label: { zh: '背包拼图解锁高阶杂交', en: 'Grid Merge Evolution' },
+        x: 50,
+        y: 44,
+        label: { zh: '竖版防线攻防区', en: 'Vertical lane combat zone', ja: '縦レーン攻防エリア' },
         detail: {
-          zh: '同级植物拖曳合成并叠加邻格阳光增益，串联 6 元杂交礼包。',
-          en: 'Drag-to-merge plants with adjacent buffs anchor starter IAP conversion.',
+          zh: '通道中央出现 4/4 标记目标与绿色范围光效，单帧看不到波次前后推进变化。',
+          en: 'A 4/4 marked target and green range aura appear mid-lane; wave progression before and after is not shown.',
+          ja: 'レーン中央に4/4表示の目標と緑色の範囲効果が出ている。ウェーブ前後の推移は写っていない。',
+        },
+      },
+      {
+        id: '03',
+        x: 50,
+        y: 91,
+        label: { zh: '底部防线发射位', en: 'Bottom lane defender', ja: '下部発射ポジション' },
+        detail: {
+          zh: '防线最下方为朝上攻击的发射位；拆解提及的下方植物背包格位于本次 4:3 裁切之外。',
+          en: 'The bottom defender fires upward along the lane; the lower plant backpack grid lies outside this 4:3 crop.',
+          ja: '最下部から上向きに攻撃する配置。下方の植物バックパック枠はこの4:3トリミング外。',
         },
       },
     ],
@@ -923,6 +944,266 @@ export const GAME_VISUAL_ASSETS: GameVisualAsset[] = [
           zh: '走廊地砖上放着一圈地刺。猛鬼挠门的画面不在这张裁切里。',
           en: 'A ring of spikes sits on the corridor tiles. The ghost scratching at the door is outside this crop.',
           ja: '廊下の床に棘の輪がある。猛鬼が扉を引っかく場面は、このトリミングの外。',
+        },
+      },
+    ],
+  },
+  {
+    key: 'hotpot_scoop',
+    gameName: '捞火锅啊',
+    slugs: ['teardown-mxr72dgb-tyaxd'],
+    imageUrl: hotpotOfficialImg,
+    accentColor: '#B45309',
+    caption: {
+      zh: '第 6 关（7%）实机 HUD：鸳鸯锅左右列出 4 组 ×3 菜品订单，中间是 7 格圆盘暂存位（左 2 格已占），底部露出待捞食材盘。',
+      en: 'Stage 6 (7%) gameplay HUD: four ×3 dish orders flank the split hotpot above a 7-slot plate tray (2 left slots filled) and lower ingredient dishes.',
+      ja: '第6ステージ（7%）実機HUD：二色鍋の左右に4組の×3注文が並び、中央に7枠の皿トレイ（左2枠使用中）、下部に食材皿が見える。',
+    },
+    subcaption: {
+      zh: '图源：TapTap《捞火锅啊》iOS 商品页无边框 9:16 实机截图（开发者：AkerSun，app/1147892?os=ios），按 4:3 裁切上部订单与盘位区。iOS，非前 15 分钟实录。',
+      en: 'Source: TapTap 捞火锅啊 iOS frameless 9:16 gameplay screenshot (developer: AkerSun, app/1147892?os=ios), 4:3-cropped to the upper order and tray zone. iOS; not first-15-minute footage.',
+      ja: '出典：TapTap『捞火锅啊』iOSページ枠なし9:16実機画像（開発：AkerSun、app/1147892?os=ios）の上部注文・トレイ領域を4:3トリミング。iOS。冒頭15分の実録ではない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 20,
+        y: 26,
+        label: { zh: '四组 ×3 菜品订单', en: 'Four ×3 dish orders', ja: '4組の ×3 注文' },
+        detail: {
+          zh: '鸳鸯锅两侧标出当前需要的四类食材与 ×3 数量，单帧不说明后续波次刷新规则。',
+          en: 'Both sides of the pot display four requested ingredients at ×3; one frame does not show later order refills.',
+          ja: '鍋の両側に4種類の必要食材と×3数が表示される。後続注文の補充規則はこの1枚では分からない。',
+        },
+      },
+      {
+        id: '02',
+        x: 50,
+        y: 71,
+        label: { zh: '7 格圆盘暂存位', en: '7-slot plate tray', ja: '7枠の皿トレイ' },
+        detail: {
+          zh: '中间横排共 7 个圆盘槽位，左侧 2 格已放入食材，右侧 5 格为空槽。',
+          en: 'Seven circular buffer slots span the middle row, with two filled on the left and five empty on the right.',
+          ja: '中央に7つの皿スロットがあり、左2枠に食材が入り右5枠が空いている。',
+        },
+      },
+      {
+        id: '03',
+        x: 38,
+        y: 94,
+        label: { zh: '待捞食材盘区', en: 'Lower ingredient plates', ja: '下部の食材皿エリア' },
+        detail: {
+          zh: '底部露出三文鱼、豆芽、腐竹等单盘；更下方的叠层盘堆与道具栏位于本次 4:3 裁切外。',
+          en: 'Top rows of salmon, sprouts, and tofu skin appear at bottom; deeper stacked plates and power-ups lie outside this 4:3 crop.',
+          ja: '下端にサーモンやもやし等の皿が見える。下層の山積みやアイテム欄は4:3トリミング外。',
+        },
+      },
+    ],
+  },
+  {
+    key: 'sheep_a_sheep',
+    gameName: '羊了个羊',
+    slugs: ['sheep-a-sheep-micro-15m'],
+    imageUrl: sheepOfficialImg,
+    accentColor: '#15803D',
+    caption: {
+      zh: '原版局内牌面与底栏：上方为明暗区分层级的多层叠压牌堆，下方 7 格木质底栏已占 6 格、仅余最右 1 格空位。',
+      en: 'Original board & tray: lit-vs-dimmed multi-layer stacked tiles above a 7-slot wooden dock with 6 slots filled and only the rightmost slot open.',
+      ja: 'オリジナル版の盤面とトレイ：明暗で重なりを示す多層牌の山の下に、7枠の木製トレイ（6枠埋まり・右端1枠のみ空き）が並ぶ。',
+    },
+    subcaption: {
+      zh: '图源：TapTap《羊了个羊》Android 商品页竖版实机截图（开发者：北京简游科技，app/238441?os=android），按 4:3 裁切保留叠层牌堆与 7 格底栏并去除底部宣传条。Android，非前 15 分钟实录。',
+      en: 'Source: TapTap 羊了个羊 Android portrait gameplay screenshot (developer: 北京简游科技, app/238441?os=android), 4:3-cropped to the stacked board and 7-slot dock without the bottom promo banner. Android; not first-15-minute footage.',
+      ja: '出典：TapTap『羊了个羊』Androidストア縦画面画像（開発：北京简游科技、app/238441?os=android）を下部バナー除外で4:3トリミング。Android。冒頭15分の実録ではない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 44,
+        y: 16,
+        label: { zh: '顶层亮色可点牌', en: 'Lit top-layer tiles', ja: '上層の明るい選択可能牌' },
+        detail: {
+          zh: '手套、剪刀、麦捆、玉米等牌面处于最上层呈亮色；单帧看不出本局剩余总层数。',
+          en: 'Gloves, shears, wheat, and corn sit uncovered in bright color; remaining deck depth is not visible in one frame.',
+          ja: '手袋やハサミ等の最上層牌が明るく表示されている。残りの総段数は静止画からは読めない。',
+        },
+      },
+      {
+        id: '02',
+        x: 18,
+        y: 44,
+        label: { zh: '底层暗灰被压牌', en: 'Dimmed occluded tiles', ja: '下層の暗い遮蔽牌' },
+        detail: {
+          zh: '被上层遮挡的牌呈暗灰色提示不可点击，但下层完整牌序不在这张图里。',
+          en: 'Occluded tiles render dimmed to signal lock state, though the full underlying order is hidden.',
+          ja: '上に牌が重なる下層は暗色で選択不可を示すが、下の全配列はこの画面では分からない。',
+        },
+      },
+      {
+        id: '03',
+        x: 88,
+        y: 82,
+        label: { zh: '7 格底栏最后空位', en: 'Last open slot in 7-slot dock', ja: '7枠トレイの最後の空き' },
+        detail: {
+          zh: '木质槽位前 6 格已占满水桶、玉米、剪刀等不同图案，仅余最右第 7 格。',
+          en: 'Six distinct tiles fill slots 1–6 of the wooden dock, leaving only the 7th slot open.',
+          ja: '木製トレイの左6枠が別絵柄で埋まり、右端の7枠目だけが残っている。',
+        },
+      },
+    ],
+  },
+  {
+    key: 'xundao_daqian',
+    gameName: '寻道大千',
+    slugs: ['xundao-daqian-micro-15m'],
+    imageUrl: xundaoOfficialImg,
+    accentColor: '#0369A1',
+    caption: {
+      zh: '双图 4:3 拼合实机：左侧为仙树与“今日次数：1/5 / 摇一摇，可锤炼掉落装备”，右侧补入“第 5 回合”灵兽回合制战斗与暴击 −1000 飘字。',
+      en: 'Composite 4:3 gameplay frame: left shows the spirit tree and “今日次数：1/5 / shake to temper gear”; right adds “Round 5” turn-based spirit-beast combat with crit −1000.',
+      ja: '2画面合成4:3実機図：左は仙樹と「今日次数：1/5／振って装備ドロップ」、右は「第5回合」霊獣ターン制戦闘と会心−1000表示。',
+    },
+    subcaption: {
+      zh: '图源：左图取自 Apple App Store《寻道大千》（Anhui Yingqu Network Technology Co., Ltd.，id6450645450，更新 2026-12-17），右图取自 TapTap《寻道大千》（app/577786?os=android），按 4:3 裁切拼合去除宣传边框。iOS／Android，非前 15 分钟实录。',
+      en: 'Source: Left from Apple App Store 寻道大千 (Anhui Yingqu Network Technology Co., Ltd., id6450645450, updated 2026-12-17); right from TapTap 寻道大千 (app/577786?os=android), 4:3-cropped diptych without promo borders. iOS/Android; not first-15-minute footage.',
+      ja: '出典：左はApp Store『寻道大千』（Anhui Yingqu Network Technology Co., Ltd.、id6450645450、更新 2026-12-17）、右はTapTap『寻道大千』（app/577786?os=android）を枠除外で4:3合成。iOS／Android。冒頭15分の実録ではない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 34,
+        y: 42,
+        label: { zh: '仙树与小妖砍树场景', en: 'Spirit tree & chopping scene', ja: '仙樹と伐採キャラ' },
+        detail: {
+          zh: '左半画面展示仙树与持械小妖；砍树后的装备属性对比弹窗不在这张拼图内。',
+          en: 'Left panel shows the spirit tree and weapon-bearing character; the gear comparison popup is not in this frame.',
+          ja: '左側に仙樹と武器を持つ小妖が写る。装備の性能比較ポップアップはこの画像にはない。',
+        },
+      },
+      {
+        id: '02',
+        x: 25,
+        y: 78,
+        label: { zh: '摇一摇与今日次数条', en: 'Shake prompt & 1/5 counter', ja: 'シェイク案内と本日回数 1/5' },
+        detail: {
+          zh: '进度条上方标出“今日次数：1/5”，下方手势图标写着“摇一摇，可锤炼掉落装备”。',
+          en: 'The bar reads “今日次数：1/5” above a shake icon labeled “摇一摇，可锤炼掉落装备”.',
+          ja: 'ゲージ上に「今日次数：1/5」、下に「摇一摇，可锤炼掉落装备」のガイドが表示されている。',
+        },
+      },
+      {
+        id: '03',
+        x: 78,
+        y: 38,
+        label: { zh: '第 5 回合灵兽战斗', en: 'Round 5 spirit-beast battle', ja: '第5回合の霊獣バトル' },
+        detail: {
+          zh: '右半画面顶部为“第5回合”，双方灵兽头像下方出现“暴击-1000”与“击晕”状态字。',
+          en: 'Right panel headers “第5回合” above turn-order portraits, displaying “暴击-1000” and “击晕” combat floaters.',
+          ja: '右側は上部に「第5回合」、霊獣アイコンの下に「暴击-1000」「击晕」の戦闘表示が出ている。',
+        },
+      },
+    ],
+  },
+  {
+    key: 'minion_brawl',
+    gameName: '小兵大作战',
+    slugs: ['minion-brawl-micro-15m'],
+    imageUrl: minionBrawlOfficialImg,
+    accentColor: '#1D4ED8',
+    caption: {
+      zh: '俯视角多人竞技战斗这一帧：多名带名牌与战力条的玩家小队在草地混战，战场弹出 EXP +6743 与 +5646 经验飘字。',
+      en: 'Top-down arena battle frame: named player squads with power bars clash on grass while EXP +6743 and +5646 popups appear.',
+      ja: '見下ろし対戦のフレーム：プレイヤー名と戦力バー付きの小隊が草原で乱戦し、EXP +6743 や +5646 が表示される。',
+    },
+    subcaption: {
+      zh: '图源：Apple App Store《小兵大作战》俯视角竞技战斗商品截图（开发者：Poyang County Weiru Information Technology Co., Ltd.，id6504609334，更新 2026-06-24），按 4:3 裁切保留局内对战区。iOS，非前 15 分钟实录。',
+      en: 'Source: Apple App Store top-down arena screenshot for 小兵大作战 (developer: Poyang County Weiru Information Technology Co., Ltd., id6504609334, updated 2026-06-24), 4:3-cropped to the battle arena. iOS; not first-15-minute footage.',
+      ja: '出典：App Store『小兵大作战』見下ろし対戦ストア画像（開発：Poyang County Weiru Information Technology Co., Ltd.、id6504609334、更新 2026-06-24）の対戦領域を4:3トリミング。iOS。冒頭15分の実録ではない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 25,
+        y: 26,
+        label: { zh: '红方阵营名牌与战力', en: 'Red squad nameplate & power', ja: '赤チーム名札と戦力値' },
+        detail: {
+          zh: '左上名牌写着“无敌多么寂寞 65.8K”，周围聚集多名随行小兵。',
+          en: 'Upper-left banner reads “无敌多么寂寞 65.8K” surrounded by following soldiers.',
+          ja: '左上の名札に「无敌多么寂寞 65.8K」と表示され、周囲に追従兵士が集まっている。',
+        },
+      },
+      {
+        id: '02',
+        x: 68,
+        y: 46,
+        label: { zh: '紫方兵团范围圈', en: 'Purple squad aura ring', ja: '紫チームの陣形リング' },
+        detail: {
+          zh: '“南风知我意 100K”周身标出半透明圆形范围圈；具体技能与武将星级不在此帧内。',
+          en: '“南风知我意 100K” displays a translucent circular ring; skill cards and hero tiers are not shown here.',
+          ja: '「南风知我意 100K」の周囲に半透明の円形リングが見える。スキル選択画面は写っていない。',
+        },
+      },
+      {
+        id: '03',
+        x: 78,
+        y: 22,
+        label: { zh: '战场经验飘字', en: 'Battlefield EXP popups', ja: '戦場の経験値表示' },
+        detail: {
+          zh: '混战区域弹出“EXP +6743”绿字；单帧不能说明单局时长倒计时或结算名次。',
+          en: 'Green “EXP +6743” floaters pop mid-clash; a single frame does not show match timer or final ranking.',
+          ja: '乱戦中に緑字の「EXP +6743」が出現。試合タイマーや最終順位はこの1枚では分からない。',
+        },
+      },
+    ],
+  },
+  {
+    key: 'slacking_cultivator',
+    gameName: '摸鱼修仙传',
+    slugs: ['slacking-cultivator-micro-15m'],
+    imageUrl: slackingCultivatorOfficialImg,
+    accentColor: '#4338CA',
+    caption: {
+      zh: '换装/背包面板这一帧：顶部显示角色 Lcc 与「元婴期 初期」，下方横排 11 个部位页签与当前选中的装备格。',
+      en: 'Outfit & inventory panel frame: shows character Lcc at “元婴期 初期” above an 11-slot gear category row and highlighted selection.',
+      ja: '着替え・バッグ画面：上部にキャラ名「Lcc」と「元婴期 初期」、下部に11種の部位タブと選択中スロットが表示されている。',
+    },
+    subcaption: {
+      zh: '图源：Steam《摸鱼修仙传》商店轮播第 3 位截图（开发者：Lcc，app/4122490，2026-03-22 发行），按 4:3 裁切去掉左侧壁纸留白。PC／Steam 版，非微信小游戏实录，非前 15 分钟实录。',
+      en: 'Source: Steam 摸鱼修仙传 store carousel #3 (developer: Lcc, app/4122490, released 2026-03-22), 4:3-cropped to remove left wallpaper padding. PC/Steam edition; not WeChat Mini-Game footage and not first-15-minute footage.',
+      ja: '出典：Steam『摸鱼修仙传』ストア画像3枚目（開発：Lcc、app/4122490、2026-03-22発売）から左余白を除き4:3トリミング。PC／Steam版でありWeChatミニゲーム実録ではなく、冒頭15分の実録でもない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 46,
+        y: 26,
+        label: { zh: '角色形象与境界', en: 'Avatar & cultivation realm', ja: 'キャラ表示と境界ランク' },
+        detail: {
+          zh: '面板上方显示角色“Lcc”与“元婴期 初期”；修为涨速与老板键快捷键不在本画面中。',
+          en: 'Displays character “Lcc” and realm “元婴期 初期”; idle exp rate and boss-key shortcuts are not visible here.',
+          ja: '「Lcc」と「元婴期 初期」を表示。修為増加速度やボスキー設定はこの画面には写っていない。',
+        },
+      },
+      {
+        id: '02',
+        x: 50,
+        y: 56,
+        label: { zh: '背包与外观部位页签', en: '11-tab gear & outfit bar', ja: '11種類の部位タブ' },
+        detail: {
+          zh: '横排列出背包、胡子、鞋子、裤子、眉毛、眼睛、手套、头发、帽子、嘴、眼镜 11 项分类。',
+          en: 'Lists 11 category tabs from bag, beard, and shoes through glasses.',
+          ja: 'バッグ・ヒゲ・靴・ズボン・眉・目・手袋・髪・帽子・口・眼鏡の11タブが並ぶ。',
+        },
+      },
+      {
+        id: '03',
+        x: 36,
+        y: 70,
+        label: { zh: '高亮选中外观槽', en: 'Highlighted slot item', ja: '選択中の装飾スロット' },
+        detail: {
+          zh: '底部格位以黄框标出当前选中的外观项，具体战力或属性加成数值未在图中列出。',
+          en: 'A gold border highlights the selected slot item; exact stat bonuses are not shown on screen.',
+          ja: '黄枠で選択中の項目を示している。具体的な能力値ボーナスはこの画面には記載されていない。',
         },
       },
     ],
