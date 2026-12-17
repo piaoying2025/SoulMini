@@ -9,6 +9,68 @@ import type {
   TranslatedTeardownPayload,
 } from '../lib/types';
 
+function getGeminiModel(): string {
+  const model = (process.env.GEMINI_MODEL || 'gemini-flash-lite-latest').trim();
+  return model || 'gemini-flash-lite-latest';
+}
+
+async function generateContentText(params: {
+  systemInstruction: string;
+  contents: string;
+}): Promise<string> {
+  const relayBase = (process.env.RELAY_BASE_URL || '').trim().replace(/\/$/, '');
+  const relayKey = (process.env.RELAY_API_KEY || '').trim();
+
+  if (relayBase && relayKey) {
+    const configured = (process.env.RELAY_MODEL || process.env.GEMINI_MODEL || 'gemini-flash-lite-latest').trim();
+    const model = configured.includes('/')
+      ? configured
+      : ('google/' + (configured || 'gemini-flash-lite-latest'));
+    const response = await fetch(relayBase + '/chat/completions', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + relayKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model,
+        messages: [
+          { role: 'system', content: params.systemInstruction },
+          { role: 'user', content: params.contents },
+        ],
+        temperature: 0.2,
+      }),
+    });
+    if (!response.ok) {
+      const errText = await response.text().catch(() => '');
+      throw new Error('Relay AI 调用失败 (' + response.status + '): ' + errText.slice(0, 300));
+    }
+    const data = (await response.json()) as {
+      choices?: Array<{ message?: { content?: string } }>;
+    };
+    const text = (data.choices?.[0]?.message?.content ?? '').trim();
+    if (!text) {
+      throw new Error('AI 未返回有效文本，请稍后重试。');
+    }
+    return text;
+  }
+
+  const ai = getAiClient();
+  const response = await ai.models.generateContent({
+    model: getGeminiModel(),
+    contents: params.contents,
+    config: {
+      thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+      systemInstruction: params.systemInstruction,
+    },
+  });
+  const text = (response.text ?? '').trim();
+  if (!text) {
+    throw new Error('AI 未返回有效文本，请稍后重试。');
+  }
+  return text;
+}
+
 function getAiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
@@ -38,25 +100,14 @@ export async function generateRadarBriefWithAI(params: {
     divergence_label: string | null;
   }>;
 }): Promise<string> {
-  const ai = getAiClient();
   const locale = resolveLocale(params.locale);
   const meta = getLocaleMeta(locale);
 
-  const response = await ai.models.generateContent({
-    model: 'gemini-4-hydrogen',
+  return generateContentText({
     contents: JSON.stringify(params),
-    config: {
-      thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-      systemInstruction:
-        `You are the L1 automated daily radar briefer for SoulMini Intelligence. Write ONE concise, high-density factual movement brief (about 90-140 words/characters) strictly in ${meta.englishName} (${meta.nativeName}) based ONLY on the provided JSON ranking facts. Never invent gameplay details, revenue numbers, or studio claims. Output plain prose with no heading or bullet points.`,
-    },
+    systemInstruction:
+      'You are the L1 automated daily radar briefer for SoulMini Intelligence. Write ONE concise, high-density factual movement brief (about 90-140 words/characters) strictly in ' + meta.englishName + ' (' + meta.nativeName + ') based ONLY on the provided JSON ranking facts. Never invent gameplay details, revenue numbers, or studio claims. Output plain prose with no heading or bullet points.',
   });
-
-  const text = (response.text ?? '').trim();
-  if (!text) {
-    throw new Error('AI 未返回有效快评文本，请稍后重试。');
-  }
-  return text;
 }
 
 export interface GeneratedTeardownDraft {
@@ -83,7 +134,7 @@ export async function generateTeardownDraftWithAI(params: {
   const tierLabel = params.tier === 'DEEP_DIVE' ? 'L3 Deep-Dive Teardown' : 'L2 First-15m Micro Teardown';
 
   const response = await ai.models.generateContent({
-    model: 'gemini-4-hydrogen',
+    model: getGeminiModel(),
     contents: `Game: ${params.gameName}\nPublisher: ${params.publisher}\nGenre: ${params.genre}\nMonetization (observed): ${params.monetizationType}\nTarget Tier: ${tierLabel}\nRecent Dual-Board Facts: ${params.rankingSummary}\n\nDeveloper Raw Playtest Notes:\n${params.playtestNotes}`,
     config: {
       thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },
@@ -142,7 +193,7 @@ export async function translateTeardownWithAI(params: {
   const meta = getLocaleMeta(params.locale);
 
   const response = await ai.models.generateContent({
-    model: 'gemini-4-hydrogen',
+    model: getGeminiModel(),
     contents: JSON.stringify({
       title: params.title,
       soul_hook: params.soul_hook,
@@ -210,7 +261,7 @@ export async function translateReportWithAI(params: {
   const meta = getLocaleMeta(params.locale);
 
   const response = await ai.models.generateContent({
-    model: 'gemini-4-hydrogen',
+    model: getGeminiModel(),
     contents: JSON.stringify({
       title: params.title,
       summary: params.summary,
