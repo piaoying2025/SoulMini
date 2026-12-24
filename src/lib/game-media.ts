@@ -15,6 +15,12 @@ import screwBattleRefImg from '../assets/images/screenshot_screw_battle_ref.jpg'
 import rhythmDungeonRefImg from '../assets/images/screenshot_rhythm_dungeon_ref.jpg';
 import paperBrideRefImg from '../assets/images/screenshot_paper_bride_ref.jpg';
 import alloyBreakoutRefImg from '../assets/images/screenshot_alloy_breakout_ref.jpg';
+import ghostTdRefImg from '../assets/images/screenshot_ghost_td_ref.jpg';
+import starfleetMatchRefImg from '../assets/images/screenshot_starfleet_match_ref.jpg';
+import blockMergeLordRefImg from '../assets/images/screenshot_block_merge_lord_ref.jpg';
+import deepSeaSalvageRefImg from '../assets/images/screenshot_deep_sea_salvage_ref.jpg';
+import fingertipBallsRefImg from '../assets/images/screenshot_fingertip_balls_ref.jpg';
+import wildMinerRefImg from '../assets/images/screenshot_wild_miner_ref.jpg';
 import type { LocaleCode } from './i18n-types';
 import type { RankingReport } from './types';
 
@@ -483,36 +489,51 @@ export const GAME_VISUAL_ASSETS: GameVisualAsset[] = [
     key: 'ghost_td',
     gameName: '幽冥塔防：魂器觉醒',
     slugs: ['ghost-td-soul-awakening-micro-15m'],
+    imageUrl: ghostTdRefImg,
     schematicKind: 'coop_td',
     accentColor: '#4338CA',
     caption: {
-      zh: '机制结构图解：上下双人联机共享外圈赛道 × 随机魂器合成召唤',
-      en: 'Gameplay schematic: Split-screen 2P co-op shared perimeter track with random relic summoning.',
-      ja: 'ゲーム構造図解：上下2人協力の共有外周トラック×ランダム召喚合成。',
+      zh: '原作《Lucky Defense!》双人合作 LDlike 实机参考（原作/同类玩法参考）：上下分屏共享外圈绿色怪物赛道，左侧推进怪潮弹出 1095.6K 伤害数字，下屏单位向赛道发射光束，右上角为 Hunt 入口。',
+      en: 'Original Lucky Defense! 2P co-op LDlike reference: split-screen boards share a perimeter track with green mobs streaming down the left lane (1095.6K damage popups), lower hero firing a beam, and Hunt icon at top right.',
+      ja: '原作『Lucky Defense!』2人協力LDlike実機参考（原作/同類システム参考）：上下2人の陣地が外周レーンを共有し、左道を進む敵に1095.6Kダメージ表示、下陣地からの光線攻撃と右上のHunt入口が見える。',
     },
     subcaption: {
-      zh: '架构示意 · 国风暗黑 LDlike 双人协作随机塔防',
-      en: 'Architecture Schematic · Co-op LDlike Random Summon TD',
+      zh: '原作《Lucky Defense!》实机参考（原作/同类玩法参考）· 图源：Apple App Store《Lucky Defense!》（Crater Co., Ltd.，id6482291732，更新 2026-12-19），按 4:3 裁切去除底部宣传标语；非《幽冥塔防：魂器觉醒》官方实机，非前 15 分钟实录。',
+      en: 'Original Lucky Defense! reference (source: Apple App Store, Crater Co., Ltd., id6482291732, updated 2026-12-19), 4:3-cropped to remove the bottom slogan. Not official footage of 幽冥塔防：魂器觉醒; not first-15-minute footage.',
+      ja: '原作『Lucky Defense!』実機参考（原作/同類システム参考）· 出典：App Store（Crater Co., Ltd.、id6482291732、更新 2026-12-19）下部コピー除外で4:3トリミング。『幽冥塔防：魂器觉醒』公式実機ではなく、冒頭15分の実録でもない。',
     },
     annotations: [
       {
         id: '01',
-        x: 50,
-        y: 32,
-        label: { zh: '双人同屏协作防爆怪压力', en: 'Shared Monster Cap Tension' },
+        x: 6,
+        y: 40,
+        label: { zh: '左侧共享外圈怪物赛道', en: 'Shared left perimeter lane', ja: '左側の共有外周レーン' },
         detail: {
-          zh: '100 只场上怪物上限让队友出红卡时全屏欢呼，强社交情绪拉动次留。',
-          en: 'Shared 100-mob cap creates intense co-op excitement when mythics drop.',
+          zh: '绿色敌群沿外周左道推进，上下两名玩家共同承担清怪压力与怪物上限。',
+          en: 'Green mobs travel the shared outer lane while both players contribute firepower.',
+          ja: '緑色の敵が共有の外周レーンを進み、上下2人のプレイヤーが共同で迎え撃つ。',
         },
       },
       {
         id: '02',
-        x: 50,
-        y: 78,
-        label: { zh: '赌狗祈愿概率博弈按钮', en: 'High-Variance Summon Gamble' },
+        x: 59,
+        y: 76,
+        label: { zh: '下屏核心单位与光束攻击', en: 'Lower board hero beam', ja: '下陣地の主力ユニットと光線' },
         detail: {
-          zh: '高风险高回报的魂器祈愿替代平稳升级，放大情绪过山车体验。',
-          en: 'High-variance epic gambles create emotional peaks and replay loops.',
+          zh: '下方阵地单位朝左侧怪潮发射直线激光；上方玩家阵地同步输出并显示 1095.6K 伤害数字。',
+          en: 'A unit on the lower board beams the left wave while the upper board fires in tandem.',
+          ja: '下陣地のユニットが左側の敵群へ直線光線を放ち、上陣地と同時に火力を集中する。',
+        },
+      },
+      {
+        id: '03',
+        x: 88,
+        y: 13,
+        label: { zh: '右上角 Hunt 入口', en: 'Top-right Hunt trigger', ja: '右上のHuntボタン' },
+        detail: {
+          zh: '右上角标有 Hunt 图标入口；具体精英悬赏消耗与奖励规则不在本单帧画面内。',
+          en: 'Hunt button sits in the upper-right corner; reward/cost rules are not shown in this single frame.',
+          ja: '右上にHuntアイコンがある。消費条件や報酬の詳細は静止画1枚では分からない。',
         },
       },
     ],
@@ -1354,6 +1375,266 @@ export const GAME_VISUAL_ASSETS: GameVisualAsset[] = [
           zh: '暗调室内唯一暖光焦点，强化中式民俗微恐叙事氛围与视觉层次。',
           en: 'Single warm light source anchoring the dim folk-horror mood and depth.',
           ja: '暗い室内の唯一の暖色光源として民俗ホラーの雰囲気と奥行きを際立たせる。',
+        },
+      },
+    ],
+  },
+  {
+    key: 'starfleet_match',
+    gameName: '消除星际舰队',
+    slugs: ['starfleet-match-micro-15m'],
+    imageUrl: starfleetMatchRefImg,
+    accentColor: '#1D4ED8',
+    caption: {
+      zh: '《Puzzle Quest: Galactrix》科幻三消战舰实机参考（原作/同类玩法参考）：中央六边形能量晶体消除盘匹配红宝石后，多道金色激光同步轰向右上方 Pirate Warship 敌舰。',
+      en: 'Sci-fi match-3 reference (Puzzle Quest: Galactrix): matching red gems on the central hex board fires multiple energy beams straight into the Pirate Warship at top right.',
+      ja: '『Puzzle Quest: Galactrix』SFマッチ3実機参考（原作/同類システム参考）：中央の六角盤面で赤ジェムを揃えると、右上の敵艦へ複数のエネルギー光線が飛ぶ。',
+    },
+    subcaption: {
+      zh: '科幻三消战舰实机参考（原作/同类玩法参考）· 图源：Steam《Puzzle Quest: Galactrix》（Infinite Interactive，https://store.steampowered.com/app/23500），居中 4:3 裁切；非《消除星际舰队》官方实机，非前 15 分钟实录。',
+      en: 'Sci-fi match-3 reference (source: Steam Puzzle Quest: Galactrix, Infinite Interactive, https://store.steampowered.com/app/23500), center 4:3 crop. Not official footage of 消除星际舰队; not first-15-minute footage.',
+      ja: 'SFマッチ3実機参考（原作/同類システム参考）· 出典：Steam『Puzzle Quest: Galactrix』（Infinite Interactive、https://store.steampowered.com/app/23500）中央4:3トリミング。『消除星际舰队』公式実機ではなく、冒頭15分の実録でもない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 50,
+        y: 48,
+        label: { zh: '六边形能量晶体消除盘', en: 'Hexagonal gem board', ja: '六角形エナジー結晶盤面' },
+        detail: {
+          zh: '红、黄、蓝、绿、紫多色晶体紧密排布，形成清晰的因果消除反馈区域。',
+          en: 'Multi-color hex gems anchor the tactical board driving weapons and energy bars.',
+          ja: '多色の六角結晶が並び、連鎖消しがそのまま武装発射へ直結する。',
+        },
+      },
+      {
+        id: '02',
+        x: 84,
+        y: 24,
+        label: { zh: '敌舰受击与多束激光齐射', en: 'Enemy warship beam volley', ja: '敵艦への複数光線斉射' },
+        detail: {
+          zh: '消除红色晶体直接触发多束激光命中 Pirate Warship；具体伤害数值不在单帧说明。',
+          en: 'Matched red gems discharge converging beams onto the Pirate Warship.',
+          ja: '赤結晶の消去から敵艦へ複数の光線が収束する視覚フィードバック。',
+        },
+      },
+      {
+        id: '03',
+        x: 16,
+        y: 24,
+        label: { zh: '己方舰船头像与状态条', en: 'Player ship status HUD', ja: '自艦ステータスHUD' },
+        detail: {
+          zh: '左上角并列己方舰长与护盾/血量条，与右侧敌舰形成对称对轰 HUD。',
+          en: 'Top-left captain portrait and bars mirror the enemy ship across the board.',
+          ja: '左上の自艦ゲージが右上の敵艦と対になり、戦況を直感把握できる。',
+        },
+      },
+    ],
+  },
+  {
+    key: 'block_merge_lord',
+    gameName: '方块合成大领主',
+    slugs: ['block-merge-lord-micro-15m'],
+    imageUrl: blockMergeLordRefImg,
+    accentColor: '#4338CA',
+    caption: {
+      zh: '《Coop TD: Together》双人合作随机合成塔防实机参考（原作/同类玩法参考）：网格阵地内按格部署单位，右侧传送门处出现倒计时 5 与 322/430 伤害数字，底部列阵单位同步输出。',
+      en: 'Co-op random-merge TD reference (Coop TD: Together): gridded player boards hold units around the shared lane, with portal countdown 5 and 322/430 hits on the right and a dense lower unit row.',
+      ja: '『Coop TD: Together』2人協力ランダム合成TD実機参考（原作/同類システム参考）：グリッド陣地にユニットを配置し、右端ポータルで5秒カウントと322/430表示、下段に密集編成が並ぶ。',
+    },
+    subcaption: {
+      zh: '双人随机合成塔防实机参考（原作/同类玩法参考）· 图源：Apple App Store《Coop TD: Together》（Supermagic Inc.，id6503702666，更新 2026-12-22），按 4:3 裁切去除底部标语；非《方块合成大领主》官方实机，非前 15 分钟实录。',
+      en: 'Co-op merge TD reference (source: Apple App Store Coop TD: Together, Supermagic Inc., id6503702666, updated 2026-12-22), 4:3-cropped without bottom banner. Not official footage of 方块合成大领主; not first-15-minute footage.',
+      ja: '協力合成TD実機参考（原作/同類システム参考）· 出典：App Store『Coop TD: Together』（Supermagic Inc.、id6503702666、更新 2026-12-22）下部コピー除外で4:3トリミング。『方块合成大领主』公式実機ではなく、冒頭15分の実録でもない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 48,
+        y: 38,
+        label: { zh: '分格阵地与中央出怪通道', en: 'Grid slots & shared lane', ja: 'マス目陣地と共有通路' },
+        detail: {
+          zh: '上方与中央格位承接随机召唤与站位布局；俄块拼合光环机制不在本参考帧内。',
+          en: 'Square grid hosts unit deployment around the winding lane; tetromino aura mechanics are not in this reference.',
+          ja: '方眼グリッドでユニット配置を管理。テトリス型光環システムは本参考図には含まれない。',
+        },
+      },
+      {
+        id: '02',
+        x: 84,
+        y: 43,
+        label: { zh: '右侧传送门倒计时与伤害', en: 'Portal timer 5 & hit pops', ja: '右端ポータルとダメージ表示' },
+        detail: {
+          zh: '右侧传送门显示倒计时 5，通道内可见 430 与 322 连续受击数字。',
+          en: 'Portal marker shows 5 with clustered 430 and 322 damage pops along the path.',
+          ja: '右端ポータルにカウント5、通路上に430・322のダメージ数値が連続表示される。',
+        },
+      },
+      {
+        id: '03',
+        x: 35,
+        y: 80,
+        label: { zh: '下方密集单位与血条列阵', en: 'Dense lower unit formation', ja: '下部の密集ユニット隊列' },
+        detail: {
+          zh: '底部横排大量同系单位并带绿色血条，体现中后期弹幕清线压力。',
+          en: 'Row of allied units with HP bars reflects mid-wave density along the lower track.',
+          ja: '緑色の体力バー付きユニットが横一列に展開し、中盤の密度感を示す。',
+        },
+      },
+    ],
+  },
+  {
+    key: 'deep_sea_salvage',
+    gameName: '海底捞宝模拟器',
+    slugs: ['deep-sea-salvage-micro-15m'],
+    imageUrl: deepSeaSalvageRefImg,
+    accentColor: '#0369A1',
+    caption: {
+      zh: '《潜水员戴夫 / DAVE THE DIVER》深海探索实机参考（原作/同类玩法参考）：潜水员下潜至蓝洞中层，左侧是多层珊瑚岩架，右侧为沉船遗迹结构与深邃海谷边界。',
+      en: 'Deep-sea diving reference (DAVE THE DIVER): diver descends into the Blue Hole between layered coral ledges on the left and sunken ruin structures on the right.',
+      ja: '『デイヴ・ザ・ダイバー』深海探索実機参考（原作/同類システム参考）：ブルーホール中層を潜水し、左に多層のサンゴ岩棚、右に沈没遺跡の構造が広がる。',
+    },
+    subcaption: {
+      zh: '深海探索实机参考（原作/同类玩法参考）· 图源：Steam《潜水员戴夫 DAVE THE DIVER》（MINTROCKET，https://store.steampowered.com/app/1868140），居中 4:3 裁切；非《海底捞宝模拟器》官方实机，非前 15 分钟实录。',
+      en: 'Deep-sea diving reference (source: Steam DAVE THE DIVER, MINTROCKET, https://store.steampowered.com/app/1868140), center 4:3 crop. Not official footage of 海底捞宝模拟器; not first-15-minute footage.',
+      ja: '深海探索実機参考（原作/同類システム参考）· 出典：Steam『DAVE THE DIVER』（MINTROCKET、https://store.steampowered.com/app/1868140）中央4:3トリミング。『海底捞宝模拟器』公式実機ではなく、冒頭15分の実録でもない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 56,
+        y: 56,
+        label: { zh: '潜水员纵向深潜视野', en: 'Diver descent sightline', ja: '潜水員の縦探索視界' },
+        detail: {
+          zh: '人物居于明暗过渡带，向下延伸的海水深度自然引导「继续下潜还是返航」。',
+          en: 'Central diver placement emphasizes vertical depth for risk-vs-return exploration.',
+          ja: '中央配置と水深グラデーションが「潜り続けるか戻るか」の判断を促す。',
+        },
+      },
+      {
+        id: '02',
+        x: 22,
+        y: 62,
+        label: { zh: '左侧多层珊瑚岩架地形', en: 'Left coral shelf terrain', ja: '左側の多層サンゴ岩棚' },
+        detail: {
+          zh: '分层岩台提供可读的潜行路径与局部盲区；鉴宝拍卖厅界面不在本帧内。',
+          en: 'Layered shelves shape diving routes; auction-house screens are not in this frame.',
+          ja: '階層状の岩棚が経路視認性を高める。オークション画面はこの参考図外。',
+        },
+      },
+      {
+        id: '03',
+        x: 84,
+        y: 34,
+        label: { zh: '右侧遗迹边界结构', en: 'Right sunken ruin boundary', ja: '右側の沈没遺跡構造' },
+        detail: {
+          zh: '冷暖明暗对比强化深海遗迹的神秘期待感与探索目标锚点。',
+          en: 'High-contrast vertical structure anchors curiosity and deep-sea treasure cues.',
+          ja: '明暗対比のある遺跡構造が未知の探索目標としての期待感を演出する。',
+        },
+      },
+    ],
+  },
+  {
+    key: 'fingertip_balls',
+    gameName: '指尖球球大乱斗',
+    slugs: ['fingertip-balls-micro-15m'],
+    imageUrl: fingertipBallsRefImg,
+    accentColor: '#B45309',
+    caption: {
+      zh: '《Bubble Buster 2048》物理弹球数字合成实机参考（原作/同类玩法参考）：竖版容器内 2/4/8/16 彩球与木桶障碍混合堆积，上方悬停待落 2 号球，碰撞可融合升阶并震碎木桶。',
+      en: 'Physics ball-merge reference (Bubble Buster 2048): numbered 2/4/8/16 balls mix with breakable barrels in a vertical bin while a preview 2 ball hovers above for the next drop.',
+      ja: '『Bubble Buster 2048』物理ボール合成実機参考（原作/同類システム参考）：縦容器内で2/4/8/16球と木樽障害物が混在し、上部に次の2番ボールが待機している。',
+    },
+    subcaption: {
+      zh: '物理弹球数字合成实机参考（原作/同类玩法参考）· 图源：Apple App Store《Bubble Buster 2048》（Voodoo，id1517377916，更新 2026-12-23），按 4:3 裁切保留主容器区；非《指尖球球大乱斗》官方实机，非前 15 分钟实录。',
+      en: 'Physics ball-merge reference (source: Apple App Store Bubble Buster 2048, Voodoo, id1517377916, updated 2026-12-23), 4:3-cropped to the bin area. Not official footage of 指尖球球大乱斗; not first-15-minute footage.',
+      ja: '物理ボール合成実機参考（原作/同類システム参考）· 出典：App Store『Bubble Buster 2048』（Voodoo、id1517377916、更新 2026-12-23）容器領域4:3トリミング。『指尖球球大乱斗』公式実機ではなく、冒頭15分の実録でもない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 50,
+        y: 34,
+        label: { zh: '顶部待落 2 号预览球', en: 'Next-drop 2 ball preview', ja: '上部の待機2番ボール' },
+        detail: {
+          zh: '容器上方标出即将下落的 2 号球与中线参考，直观降低瞄准门槛。',
+          en: 'A faint 2 ball marks the drop point, giving instant zero-tutorial readability.',
+          ja: '次に落とす2番ボールの位置を示し、説明なしで狙いを付けられる。',
+        },
+      },
+      {
+        id: '02',
+        x: 45,
+        y: 52,
+        label: { zh: '数字球与木桶混合碰撞区', en: 'Ball-and-barrel physics stack', ja: '数字球と木樽の物理衝突域' },
+        detail: {
+          zh: '16 号蓝球与木桶障碍紧密咬合；底部发射栏与顶部关卡计数位于本次 4:3 裁切外。',
+          en: 'Numbered balls wedge against breakable barrels; bottom launcher and top counter sit outside this 4:3 crop.',
+          ja: '16番球と木樽が密接して重なる。下部ランチャーや上部回数表示は4:3トリミング外。',
+        },
+      },
+      {
+        id: '03',
+        x: 65,
+        y: 68,
+        label: { zh: '高密度堆积与合成反馈', en: 'High-density merge zone', ja: '高密度の合成ゾーン' },
+        detail: {
+          zh: '相同数字相撞融合腾出空间，逼近容器上限时自然放大解压与重开张力。',
+          en: 'Matching merges free space inside the tight lower pile and sustain chain-reaction tension.',
+          ja: '同数合成で隙間を生む連鎖と容器上限への緊張感が継続動機を作る。',
+        },
+      },
+    ],
+  },
+  {
+    key: 'wild_miner_core_extract',
+    gameName: '荒野矿工：地心掘金',
+    slugs: ['wild-miner-core-extract-micro-15m'],
+    imageUrl: wildMinerRefImg,
+    accentColor: '#15803D',
+    caption: {
+      zh: '《Dome Keeper / 穹顶守护者》地下挖矿与搜打撤实机参考（原作/同类玩法参考）：矿工深入暗色分层岩层，以光束开采绿色矿脉，左侧可见埋藏遗物格点，底部散落更密集矿石簇。',
+      en: 'Mining-and-return reference (Dome Keeper): miner tunnels through dark rock strata firing a beam at green ore clusters, with a buried relic pod on the left and richer veins below.',
+      ja: '『Dome Keeper』採掘＆帰還ループ実機参考（原作/同類システム参考）：暗色の地層で光線採掘を行い、左側に埋蔵遺物、下層により高密度な鉱石群が見える。',
+    },
+    subcaption: {
+      zh: '地底挖矿搜打撤实机参考（原作/同类玩法参考）· 图源：Steam《Dome Keeper 穹顶守护者》（Bippinbits，https://store.steampowered.com/app/1637320），居中 4:3 裁切；非《荒野矿工：地心掘金》官方实机，非前 15 分钟实录。',
+      en: 'Mining extraction reference (source: Steam Dome Keeper, Bippinbits, https://store.steampowered.com/app/1637320), center 4:3 crop. Not official footage of 荒野矿工：地心掘金; not first-15-minute footage.',
+      ja: '採掘＆帰還実機参考（原作/同類システム参考）· 出典：Steam『Dome Keeper』（Bippinbits、https://store.steampowered.com/app/1637320）中央4:3トリミング。『荒野矿工：地心掘金』公式実機ではなく、冒頭15分の実録でもない。',
+    },
+    annotations: [
+      {
+        id: '01',
+        x: 57,
+        y: 46,
+        label: { zh: '矿工激光束与拖带矿石', en: 'Miner beam & towed ore', ja: '採掘光線と運搬鉱石' },
+        detail: {
+          zh: '矿工以牵引光束拖回绿色矿石；地表穹顶防御波次与撤离倒计时不在本帧内。',
+          en: 'Miner tractor-beams green ores through dug tunnels; surface defense waves sit above this crop.',
+          ja: '光線で緑鉱石を牽引する。地上の防衛ウェーブ画面はこのトリミング外。',
+        },
+      },
+      {
+        id: '02',
+        x: 23,
+        y: 44,
+        label: { zh: '左侧埋藏遗物/装置格点', en: 'Buried relic chamber', ja: '左側の埋蔵遺物ポイント' },
+        detail: {
+          zh: '分层岩块中嵌入发光方形遗物点，激励玩家冒险横向与纵向扩挖。',
+          en: 'Glowing buried chamber rewards deeper exploration away from the central shaft.',
+          ja: '地層内の発光ポイントが、より深い探索とリスク判断を促す。',
+        },
+      },
+      {
+        id: '03',
+        x: 68,
+        y: 82,
+        label: { zh: '深层高密度矿石簇', en: 'Deep high-density ore vein', ja: '下層の高密度鉱石群' },
+        detail: {
+          zh: '越往深处矿石簇越明显，构成「继续贪矿还是及时升井」的核心搜打撤博弈。',
+          en: 'Richer clusters lower down visually communicate the greedy-vs-safe return loop.',
+          ja: '下層ほど鉱石が密集し、「欲張って掘るか早めに帰るか」の駆け引きを視覚化。',
         },
       },
     ],
